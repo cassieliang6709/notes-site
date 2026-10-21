@@ -2,7 +2,7 @@
 title: FlashAttention 1–4 演进 · online softmax 到 Hopper、Blackwell
 description: online softmax 推导，FA1–FA4 各代针对的瓶颈与改动
 type: 学习笔记
-updated: 2026-10-22
+updated: 2026-10-21
 source: FlashAttention 1–4 论文（arXiv:2205.14135、2307.08691、2407.08608、2603.05451）
 tags:
   - 学习笔记
@@ -14,7 +14,7 @@ tags:
 
 # FlashAttention 1–4 演进 · online softmax 到 Hopper、Blackwell
 
-> **前置知识**：attention 的计算 $O=\text{softmax}(QK^\top/\sqrt d)\,V$；FlashAttention 的基本思路（分块、重计算）见 [[03 AI & LLM/概念速记/FlashAttention · 分块 + online softmax + 重计算|FlashAttention]]；HBM（GPU 显存）、SRAM / shared memory（SM 上的片上高速存储）、warp（32 个线程组成的调度单位）等硬件概念见 [[03 AI & LLM/概念速记/GPU 硬件结构与内存层级 · SM、HBM、L1 与 Shared Memory|GPU 硬件结构]]。
+> **前置知识**：attention 的计算 $O=\operatorname{softmax}\!\left(QK^\top/\sqrt{d_k}\right)V$；FlashAttention 的基本思路（分块、重计算）见 [[03 AI & LLM/概念速记/FlashAttention · 分块 + online softmax + 重计算|FlashAttention]]；HBM（GPU 显存）、SRAM / shared memory（SM 上的片上高速存储）、warp（32 个线程组成的调度单位）等硬件概念见 [[03 AI & LLM/概念速记/GPU 硬件结构与内存层级 · SM、HBM、L1 与 Shared Memory|GPU 硬件结构]]。
 
 > [!abstract] 要点
 > - safe softmax 要读 3 遍；online softmax 边扫边用 $e^{m_{old}-m_{new}}$ 修正，降到 2 遍；再把 $\tilde O$ 也在线累加，K/V 只读 1 遍
@@ -72,29 +72,34 @@ $$
 最后 $O = \tilde O / \ell$。$\tilde O$ 和 $\ell$ 用同一个缩放因子，因为 $\tilde O$ 就是"用 $V$ 加权的 $\ell$"。
 
 ```python
+import torch
+
+# 教学版：二维 Q/K/V、非空 KV、无 mask；不是 GPU 优化 kernel。
 def online_attention(q, k, v, block=16):
     scale = q.shape[-1] ** -0.5
-    m = torch.full((q.shape[0], 1), float("-inf"))
-    l = torch.zeros(q.shape[0], 1)
-    o = torch.zeros_like(q)
-    for s in range(0, k.shape[0], block):
-        kj, vj = k[s:s+block], v[s:s+block]
-        S = q @ kj.T * scale
-        m_new = torch.maximum(m, S.amax(-1, keepdim=True))
-        P = torch.exp(S - m_new)
-        alpha = torch.exp(m - m_new)          # 旧状态的缩放因子
-        l = l * alpha + P.sum(-1, keepdim=True)
-        o = o * alpha + P @ vj
+    # 在 float32 中维护统计量和输出累加器，避免低精度下累计舍入误差。
+    qf, kf, vf = q.float(), k.float(), v.float()
+    m = qf.new_full((q.shape[0], 1), float("-inf"))
+    l = qf.new_zeros((q.shape[0], 1))
+    o = qf.new_zeros((q.shape[0], v.shape[-1]))  # 输出维度由 V 决定，不是 Q
+    for start in range(0, k.shape[0], block):
+        kj, vj = kf[start:start + block], vf[start:start + block]
+        scores = (qf @ kj.T) * scale
+        m_new = torch.maximum(m, scores.amax(-1, keepdim=True))
+        p = torch.exp(scores - m_new)
+        alpha = torch.exp(m - m_new)  # 旧状态换到新最大值基准
+        l = l * alpha + p.sum(-1, keepdim=True)
+        o = o * alpha + p @ vj
         m = m_new
     return o / l
 
-q, k, v = torch.randn(8, 64), torch.randn(100, 64), torch.randn(100, 64)
-ref = torch.softmax(q @ k.T / 8, -1) @ v
+q, k, v = torch.randn(8, 64), torch.randn(100, 64), torch.randn(100, 32)
+ref = torch.softmax(q @ k.T / 8, dim=-1) @ v
 print(torch.allclose(online_attention(q, k, v), ref, atol=1e-5))  # True
 ```
 
 ### 1.5 实现中的坑
-1. **整行被 mask**：$m_{\text{new}}=-\infty$ 时 $e^{-\infty-(-\infty)}$ = NaN。先判断，把 $-\infty$ 换成 0 再算
+1. **整行被 mask**：$m_{\text{new}}=-\infty$ 时 $e^{-\infty-(-\infty)}$ = NaN。必须同时安全处理差值与该行输出：可将无有效 key 的行定义为零输出，并确保 $\ell=0$ 时不执行 $\tilde O/\ell$；不能仅替换最大值而不处理分母
 2. **用 exp2**：GPU 上更快，把 $\log_2 e$ 预先乘进 scale：$e^x = 2^{x\log_2 e}$
 3. **保存 LSE**：反向只需每行 $\text{lse}=m+\log\ell$，用 $P=e^{S-\text{lse}}$ 重算；split-KV 合并也靠 LSE
 4. **累加器用 fp32**：即使输入是 fp16 / bf16
@@ -152,10 +157,10 @@ K、V 沿序列切成 $T=N/B_c$ 块，**$j=1..T$ 是 KV 块编号**；Q 也切�
 
 ### FA1：IO-aware
 - **问题**：标准 attention 把 $S$、$P$ 写回 HBM 再读出，瓶颈在显存读写
-- **分块**：Q/K/V 切成能放进 SRAM 的块，用 online softmax 累加，显存 $O(N^2)\to O(N)$。块大小 $B_c=\lceil M/4d\rceil$、$B_r=\min(B_c,d)$（M 为 SRAM 能放的元素数）
+- **分块**：Q/K/V 切成能放进 SRAM 的块，用 online softmax 累加，避免显式存储 $N\times N$ 注意力矩阵，使该矩阵相关的额外显存从 $O(N^2)$ 降至 $O(N)$ 级别（固定 head 维度时）；这与 HBM IO 复杂度不是一回事。块大小 $B_c=\lceil M/4d\rceil$、$B_r=\min(B_c,d)$（M 为 SRAM 能放的元素数）
 - **循环顺序**：外层 KV 块 $j$、内层 Q 块 $i$。每个内层步要从 HBM 读 $O_i, m_i, \ell_i$，更新后写回
 - **重计算**：前向只存 $m$、$\ell$（或 LSE），反向从 Q、K 重算 $P$。多出的是 Tensor Core 上的矩阵乘，省掉的是 $\Theta(N^2)$ 的 HBM 读写
-- HBM 访问 $\Theta(Nd+N^2)\to\Theta(N^2d^2/M)$；A100 上只达到峰值的 25%–40%
+- 原论文给出的 HBM IO 复杂度为 $\Theta(N^2d^2/M)$（在论文的 SRAM 容量与维度假设下）；普通 attention 的 IO 复杂度为 $\Theta(Nd+N^2)$，二者不是无条件可直接相除的固定加速比；A100 上只达到峰值的 25%–40%
 - 推导、实测数据见 [[03 AI & LLM/概念速记/FlashAttention · 分块 + online softmax + 重计算|FlashAttention]] §3、§5、§6
 
 ### FA2：并行与分工
@@ -206,19 +211,19 @@ FA1 在 A100 上只跑到峰值的 25%–40%，原因不在访存，而在 GPU �
 ### FA4：Blackwell
 **瓶颈变化**：B200 的 Tensor Core 吞吐比 H100 再翻一倍，但 shared memory 带宽和 exp 单元没有同步增长，**exp 和 shared memory 读写成为主要瓶颈**。论文《FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling》（2026），实现全部用 Python 里的 CuTe-DSL 写成。
 1. **软件模拟 exp2**：一部分 exp 不走 SFU，交给 FMA 单元用多项式近似算。做法是 $2^x$ 拆成整数部分和小数部分：小数部分用低次多项式近似，整数部分直接写进浮点数的指数位。Modal 的逆向分析给出的是三次多项式
-2. **有条件 rescale**：只有最大值增长超过阈值才 rescale $\tilde O$，否则沿用旧 $m$。最后除以 $\ell$ 时基准一致，结果仍精确；阈值只防溢出
+2. **有条件 rescale**：只有最大值增长超过阈值才 rescale $\tilde O$，否则沿用旧 $m$。分子与分母必须使用一致的指数基准；在实数精确运算下，改变基准不改变 softmax 结果，但浮点实现中的近似指数与舍入仍产生数值误差。阈值帮助限制指数范围、兼顾数值稳定性与 rescale 成本
 3. **更深的异步流水 + 更大的 tile**：累加器放在 TMEM（Blackwell 上专给 Tensor Core 用的片上内存），用 tcgen05 指令发 MMA；warp 分工拆成 load、MMA、softmax、correction（负责 rescale）几类
 4. **反向**：用 TMEM 和 2-CTA MMA 模式（两个 CTA 合作做一个更大的矩阵乘）减少 shared memory 流量和 atomic add
 - 效果（B200，BF16）：最高 1613 TFLOPs（71% 利用率），比 cuDNN 9.13 快最多 1.3×，比 Triton 实现快最多 2.7×
 
 ```quiz
-单选：FA4 的"有条件 rescale"在最大值增长不大时沿用旧的 `m`，不去缩放 `Õ`。为什么最终结果仍然精确？
+单选：FA4 的“有条件 rescale”在最大值增长不大时沿用旧基准。为什么这样在数学上仍可得到同一个 softmax？
 - [ ] 因为增长很小时误差可以忽略，结果是近似的
-- [x] 因为 `Õ` 和 `l` 始终用同一个基准累加，最后相除时基准抵消；阈值只用来防止数值溢出
+- [x] 因为分子 `Õ` 和分母 `l` 使用同一个指数基准，归一化时基准抵消；实际浮点计算仍有近似误差
 - [ ] 因为 FA4 会在最后再从头重算一遍 softmax
 - [ ] 因为 Blackwell 的 Tensor Core 自动处理了缩放
-> 正确：softmax 的结果和减去哪个基准无关，只要分子 `Õ` 和分母 `l` 用的是同一个 `m`。不及时换成真正的最大值，唯一风险是 exp 变大溢出，所以只在增长超过阈值时才 rescale。
-> 错项：这不是近似；没有从头重算；缩放是 kernel 软件逻辑，不是 Tensor Core 自动完成的。
+> 正确：实数数学中 softmax 与共同的指数基准无关，但实际浮点数的 exp 近似和舍入会引入误差。阈值是在重缩放开销和指数数值范围间折中，并非保证逐位精确。
+> 错项：不能因此断言浮点实现完全精确；没有从头重算；缩放由 kernel 控制，而不是 Tensor Core 自动完成。
 ```
 
 ---

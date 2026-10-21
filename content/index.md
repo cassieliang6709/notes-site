@@ -102,3 +102,5 @@ title: CS 与 LLM 学习知识库
   - [[03 AI & LLM/动手学深度学习v2 · 李沐/00 · P1-P29 要点|P1-P29 要点]] — d2l 基础篇：张量操作、线代、线性回归、SGD、Softmax 回归与交叉熵
   - [[03 AI & LLM/动手学深度学习v2 · 李沐/04 · 矩阵计算与自动求导|矩阵计算与自动求导]] — 矩阵求导的形状规则、正反向自动微分与 PyTorch autograd
 - [[03 AI & LLM/LLM 训练全链路学习清单 · 林恩推荐|LLM 训练全链路资源导读]] — 评测、SFT、GRPO 工具链，及在 Qwen2.5-0.5B 上的实测与踩坑
+- **Karpathy**
+  - [[03 AI & LLM/Karpathy/GPT-2 124M · 从 checkpoint 到分布式预训练|GPT-2 124M · 从 checkpoint 到分布式预训练]] — 31 章详解模型、训练、GPU 优化、DDP 与评测机制
