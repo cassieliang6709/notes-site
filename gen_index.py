@@ -48,7 +48,7 @@ def walk(rel_dir, depth, out):
 
 out = ["---", "title: CS 与 LLM 学习知识库", "---", "",
        "面向计算机专业新生的中文知识库：从 CS 基础课程，到大语言模型（LLM）的训练与推理系统。每篇笔记都配有可作答的选择题。算法刷题见 [NudgeCode](https://nudgecode.liangyue.site)。", "",
-       ("**从哪里开始**：先看 [[00 · 学习路线|学习路线]]，它把每门课对应到下面的笔记。每个概念只在一篇里讲透，其他地方用链接指过去。" if os.environ.get("KB") else "**从哪里开始**：刚学编程 → Python 基础、CS50；想系统学 CS → CS 自学路线；想读 AI 框架源码 → AI Infra 前置知识；想了解大模型 → AI 方向总览、CS336。"), ""]
+       ("**从哪里开始**：先看 [[00 · 学习路线|学习路线]]，它把每门课对应到下面的笔记。每个概念只在一篇里讲透，其他地方用链接指过去。收藏的小节和高亮见 [[收藏|我的收藏]]。" if os.environ.get("KB") else "**从哪里开始**：刚学编程 → Python 基础、CS50；想系统学 CS → CS 自学路线；想读 AI 框架源码 → AI Infra 前置知识；想了解大模型 → AI 方向总览、CS336。"), ""]
 for d, name in SECTIONS:
     if os.path.isdir(os.path.join(CONTENT, d)):
         out += [f"## {name}", ""]
