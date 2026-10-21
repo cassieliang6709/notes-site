@@ -143,10 +143,35 @@
     return r
   }
 
+  // 收藏页用：记下高亮所在的 h2（id + 标题）和页面标题，才能跳回那一节
+  const context = (r, range) => {
+    const h2 = [...r.querySelectorAll(":scope > h2")]
+      .filter((h) => h.compareDocumentPosition(range.startContainer) & Node.DOCUMENT_POSITION_FOLLOWING)
+      .at(-1)
+    return {
+      section: h2?.id || "",
+      sectionTitle: h2 ? h2.textContent.replace(/^#\s*/, "").trim() : "",
+      pageTitle: (document.querySelector(".article-title")?.textContent || document.title).trim(),
+    }
+  }
+  // 网址带 ?hl=<id>（从收藏页跳过来）：等逐节阅读切好小节，再滚到这条高亮
+  const focusFromUrl = () => {
+    const id = new URLSearchParams(location.search).get("hl")
+    if (!id) return
+    setTimeout(() => {
+      const range = ranges.get(id)
+      if (!range) return
+      const rect = range.getBoundingClientRect()
+      if (!rect.height) return
+      // 跳转落点直接定位，不走 CSS 的平滑滚动
+      scrollTo({ top: scrollY + rect.top - innerHeight / 3, behavior: "instant" })
+    }, 0)
+  }
+
   document.addEventListener("mouseup", (e) => {
     if (e.target.closest?.(".hl-menu")) return
     const r = root()
-    if (!r || !r.contains(e.target)) return closeMenu()
+    if (!r || !r.contains(e.target) || e.target.closest?.("#saved-root")) return closeMenu()
     // 选择题、按钮、代码块里的点击不触发高亮菜单
     if (e.target.closest?.(".inline-quiz, button, select, input")) return closeMenu()
     const sel = getSelection()
@@ -156,7 +181,7 @@
       if (!quote) return closeMenu()
       const rect = range.getBoundingClientRect()
       return openMenu(rect.left + rect.width / 2, rect.top, "高亮", true, () => {
-        update([...list, { id: newId(), ...quote }])
+        update([...list, { id: newId(), ...quote, ...context(r, range), created: Date.now() }])
         getSelection()?.removeAllRanges()
       })
     }
@@ -167,8 +192,9 @@
   })
   addEventListener("scroll", closeMenu, { passive: true })
   // SPA 跳转后正文换了：重新读这一页的高亮并重画；逐节学习切换小节时也会派发 nav-lesson
-  document.addEventListener("nav", () => { closeMenu(); list = load(); paint() })
+  document.addEventListener("nav", () => { closeMenu(); list = load(); paint(); focusFromUrl() })
   document.addEventListener("lesson-change", paint)
   list = load()
   paint()
+  focusFromUrl()
 })()

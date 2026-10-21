@@ -8,6 +8,8 @@
   const PREFIX = "notes.reader:"
   const MODE_KEY = "notes.reader.mode"
   const MIN_LESSONS = 3
+  const BOOKMARKS = "notes.bookmarks"
+  const SAVED_PAGE = "/收藏"
 
   const read = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback } catch { return fallback } }
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch { return false } }
@@ -25,6 +27,11 @@
   }
 
   let state = null // 当前页面的阅读器状态
+
+  // 收藏本节：[{ page, section, sectionTitle, pageTitle, created }]，收藏页（saved.client.js）读同一个 key
+  const page = () => decodeURIComponent(location.pathname).replace(/\/$/, "") || "/"
+  const readBookmarks = () => { const v = read(BOOKMARKS, []); return Array.isArray(v) ? v : [] }
+  const isMarked = (id) => readBookmarks().some((b) => b.page === page() && b.section === id)
 
   function teardown(root) {
     root.querySelectorAll(".course-reader-ui").forEach((n) => n.remove())
@@ -65,11 +72,17 @@
     const bFull = el("button", { type: "button" }, "阅读全文")
     modes.append(bLesson, bFull)
     const count = el("span")
-    toolbar.append(modes, count)
+    const savedLink = el("a", { class: "course-saved-link", href: SAVED_PAGE }, "我的收藏")
+    const right = el("span", { class: "course-toolbar-right" })
+    right.append(count, savedLink)
+    toolbar.append(modes, right)
     const progress = el("progress", { class: "course-progress", "aria-label": "阅读进度，不代表掌握程度" })
     const select = el("select", { class: "course-select", "aria-label": "选择小节" })
+    const eyebrowRow = el("div", { class: "course-eyebrow-row" })
     const eyebrow = el("p", { class: "course-eyebrow" })
-    top.append(toolbar, progress, select, eyebrow)
+    const bMark = el("button", { type: "button", class: "course-bookmark" })
+    eyebrowRow.append(eyebrow, bMark)
+    top.append(toolbar, progress, select, eyebrowRow)
     heads[0].before(top)
 
     // ---- 底部：上一节 / 标记读完 / 下一节 ----
@@ -104,8 +117,11 @@
         el("option", { value: String(i) }, `${s.done[l.id] === l.fp ? "✓ " : ""}${/^\d+[.、．]/.test(l.title) ? "" : `${i + 1}. `}${l.title}`)))
       select.value = String(s.index)
       select.hidden = !lessonMode
-      eyebrow.hidden = !lessonMode
+      eyebrowRow.hidden = !lessonMode
       eyebrow.textContent = `第 ${s.index + 1} 节 / 共 ${s.lessons.length} 节`
+      const marked = isMarked(lesson.id)
+      bMark.setAttribute("aria-pressed", String(marked))
+      bMark.textContent = marked ? "★ 已收藏" : "☆ 收藏本节"
       footer.hidden = !lessonMode
       const isDone = s.done[lesson.id] === lesson.fp
       bDone.setAttribute("aria-pressed", String(isDone))
@@ -128,6 +144,18 @@
     select.addEventListener("change", () => s.go(Number(select.value)))
     bPrev.addEventListener("click", () => s.go(s.index - 1))
     bNext.addEventListener("click", () => s.go(s.index + 1))
+    bMark.addEventListener("click", () => {
+      const l = s.lessons[s.index]
+      const rest = readBookmarks().filter((b) => !(b.page === page() && b.section === l.id))
+      if (!isMarked(l.id)) {
+        rest.unshift({
+          page: page(), section: l.id, sectionTitle: l.title, created: Date.now(),
+          pageTitle: (document.querySelector(".article-title")?.textContent || document.title).trim(),
+        })
+      }
+      write(BOOKMARKS, rest)
+      render()
+    })
     bDone.addEventListener("click", () => {
       const l = s.lessons[s.index]
       s.done = { ...s.done, [l.id]: s.done[l.id] === l.fp ? null : l.fp }
@@ -136,7 +164,11 @@
     })
 
     render()
-    if (location.hash) reveal(decodeURIComponent(location.hash.slice(1)))
+    // Quartz 在 nav 之前就按全文布局滚到了锚点，切节后位置已经不对，要重新滚（收藏页跳过来时也走这里）
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1))
+      if (reveal(id)) document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" })
+    }
   }
 
   // 锚点（右栏目录、页内链接、搜索结果）指向隐藏小节时，先切到那一节，再交给浏览器滚动
