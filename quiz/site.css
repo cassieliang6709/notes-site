@@ -126,3 +126,21 @@ article pre { border-radius: var(--nc-radius); }
 /* 逐节模式下隐藏不在当前节的内容 */
 article.lesson-mode [data-lesson]:not(.lesson-current) { display: none !important; }
 @media (max-width: 600px) { .course-footer button { padding: 8px; font-size: 12px; } }
+
+/* ---- 语音收听（tts.client.js） ---- */
+.tts-start, .tts-ui button, .tts-ui select {
+  font: inherit; font-size: 0.85rem; cursor: pointer;
+  border: 1px solid var(--nc-line); background: var(--nc-surface); color: var(--nc-ink);
+  border-radius: 999px; padding: 0.25rem 0.75rem;
+}
+.tts-start:hover, .tts-ui button:hover { border-color: var(--nc-blue); color: var(--nc-blue); }
+.tts-ui-inline { margin: 0 0 1rem; }
+.tts-ui {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center;
+  max-width: calc(100vw - 32px); padding: 0.5rem 0.75rem;
+  background: var(--nc-surface); border: 1px solid var(--nc-line); border-radius: 999px; box-shadow: var(--nc-shadow);
+}
+.tts-voice { font-size: 0.75rem; color: var(--nc-ink-3); max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tts-current { background: color-mix(in srgb, var(--nc-blue) 9%, transparent); border-radius: 6px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--nc-blue) 9%, transparent); transition: background 0.2s; }
+@media (max-width: 600px) { .tts-voice { display: none; } }
