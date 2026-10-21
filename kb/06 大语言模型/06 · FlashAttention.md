@@ -228,7 +228,7 @@ decode 阶段只有一个 query，序列方向切不出多个 Q 块，FA2 的并
 
 **FA3（2024，H100）：让 Tensor Core 和 exp 同时工作。**H100 SXM5 的 BF16 矩阵乘是 989 TFLOP/s，而算 exp 的 SFU 只有约 3.9 TFLOP/s（每 SM 每周期 16 次 × 132 个 SM × 1.83 GHz），差约 250 倍。head dim 128 时，矩阵乘的 FLOPs 约是 exp 次数的 512 倍，算下来 exp 的耗时能达到矩阵乘的一半。FA2 的写法是"读数据 → GEMM → softmax → GEMM"依次执行，softmax 时 Tensor Core 闲着，GEMM 时 SFU 闲着。FA3 用上 Hopper 的异步硬件：TMA 单元负责 HBM 和 shared memory 之间的块搬运，WGMMA 异步发出矩阵乘；warp 特化成生产者（只发 TMA）和消费者（只计算）；两个消费者 warpgroup 用 ping-pong 错开，一个做 softmax 时另一个正好在做 GEMM。它还支持 FP8，用 Hadamard 变换打散离群值降低量化误差。论文报告 BF16 约 740 TFLOP/s（约 75% 利用率），比 FA2 快 1.5–2 倍。
 
-**FA4（B200）：exp 本身成了最大瓶颈。**Blackwell 的 Tensor Core 吞吐又翻了一倍，SFU 和 shared memory 带宽却没有同步增长。FA4 把一部分 `exp2` 交给普通的 FMA 单元用多项式近似算（整数部分直接写进浮点指数位，小数部分用低次多项式）；并且只在最大值增长超过阈值时才 rescale O。后者仍是精确的：O 和 l 始终用同一个基准累加，最后相除时基准抵消，阈值只是为了防止 exp 溢出。累加器放进 Blackwell 新增的 TMEM（专给 Tensor Core 用的片上内存）。论文报告 B200 上 BF16 最高约 1613 TFLOP/s（约 71% 利用率）。
+**FA4（B200）：exp 本身成了最大瓶颈。**Blackwell 的 Tensor Core 吞吐又翻了一倍，SFU 和 shared memory 带宽却没有同步增长。FA4 把一部分 `exp2` 交给普通的 FMA 单元用多项式近似算（整数部分直接写进浮点指数位，小数部分用低次多项式）；并且只在最大值增长超过阈值时才 rescale O。数学上这仍是同一个 softmax：O 和 l 始终用同一个指数基准累加，最后相除时基准抵消；但浮点实现里近似 exp 和舍入仍会带来误差。阈值是在 rescale 开销和指数的数值范围之间折中。累加器放进 Blackwell 新增的 TMEM（专给 Tensor Core 用的片上内存）。论文报告 B200 上 BF16 最高约 1613 TFLOP/s（约 71% 利用率）。
 
 | 版本 | 硬件 | 新瓶颈 | 核心改动 |
 |---|---|---|---|
