@@ -115,8 +115,9 @@ export const InlineQuiz = () => ({
       css: [
         { content: readFileSync(join(here, "quiz.css"), "utf-8"), inline: true },
         { content: readFileSync(join(here, "site.css"), "utf-8"), inline: true },
+        { content: readFileSync(join(here, "saved.css"), "utf-8"), inline: true },
       ],
-      js: ["quiz.client.js", "highlighter.client.js", "reader.client.js"].map((f) => ({
+      js: ["quiz.client.js", "highlighter.client.js", "reader.client.js", "saved.client.js"].map((f) => ({
         script: readFileSync(join(here, f), "utf-8"),
         contentType: "inline" as const,
         loadTime: "afterDOMReady" as const,
