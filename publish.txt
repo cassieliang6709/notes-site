@@ -19,3 +19,6 @@
 05 Learning/03 AI & LLM/动手学深度学习v2 · 李沐/00 · P1-P29 要点.md
 05 Learning/03 AI & LLM/动手学深度学习v2 · 李沐/04 · 矩阵计算与自动求导.md
 05 Learning/03 AI & LLM/MiniMind · 从零训练 LLM/视频稿 · MiniMind 从 0 到 1 · 第一季.md
+
+# GPT-2 完整课程笔记（面向已具备 CS 基础的读者，保留31章映射）
+05 Learning/03 AI & LLM/Karpathy
