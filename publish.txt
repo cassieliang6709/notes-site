@@ -1,0 +1,21 @@
+# 白名单：只有这里列出的文件 / 目录会被 sync.sh 拷进 content/
+# 路径相对于 rewrite/ 根目录（与 vault 结构一致）；保留原目录结构，vault 里的全路径 [[wikilink]] 才能解析
+# 目录 = 整个目录（递归）；以 # 开头是注释
+
+# ---- 01 CS 基础 ----
+05 Learning/01 CS 基础/自学路线
+05 Learning/01 CS 基础/课程笔记
+05 Learning/01 CS 基础/Python 基础
+05 Learning/01 CS 基础/多线程与线程同步｜美团文章阅读笔记.md
+05 Learning/01 CS 基础/AI Infra 前置知识
+
+# ---- 03 AI & LLM ----
+05 Learning/03 AI & LLM/00 AI 方向总览.md
+05 Learning/03 AI & LLM/LLM 训练全链路学习清单.md
+05 Learning/03 AI & LLM/CS336
+05 Learning/03 AI & LLM/概念速记
+05 Learning/03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析
+05 Learning/03 AI & LLM/vLLM
+05 Learning/03 AI & LLM/动手学深度学习v2 · 李沐/00 · P1-P29 要点.md
+05 Learning/03 AI & LLM/动手学深度学习v2 · 李沐/04 · 矩阵计算与自动求导.md
+05 Learning/03 AI & LLM/MiniMind · 从零训练 LLM/视频稿 · MiniMind 从 0 到 1 · 第一季.md
