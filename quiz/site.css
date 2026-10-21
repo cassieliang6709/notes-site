@@ -1,0 +1,128 @@
+/* ===== NudgeCode 风格：灰白底 + 白色正文卡片 + 三列（导航 | 正文 | 本页目录） ===== */
+:root {
+  --nc-paper: #f5f5f7;
+  --nc-surface: #ffffff;
+  --nc-surface-2: #fafafc;
+  --nc-line: #e5e5ea;
+  --nc-ink: #1d1d1f;
+  --nc-ink-2: #515154;
+  --nc-ink-3: #86868b;
+  --nc-blue: #0066cc;
+  --nc-green: #1e7b45;
+  --nc-radius: 10px;
+  --nc-radius-lg: 18px;
+  --nc-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  /* 系统字体：PingFang 本地就有，不用再从 Google Fonts 拉几 MB 的 Noto Sans SC */
+  --headerFont: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --bodyFont: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --codeFont: "SF Mono", "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root[saved-theme="dark"] {
+  --nc-paper: #161618;
+  --nc-surface: #1f1f22;
+  --nc-surface-2: #26262a;
+  --nc-line: #36363b;
+  --nc-ink: #ebebec;
+  --nc-ink-2: #c4c4c7;
+  --nc-ink-3: #8e8e93;
+  --nc-blue: #5ba3ec;
+  --nc-green: #4cc27a;
+  --nc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+body { background: var(--nc-paper); }
+
+/* 列宽按 NudgeCode：210 | 正文最宽 760 | 210，整体居中 */
+body .page > #quartz-body {
+  max-width: 1400px;
+  margin: 0 auto;
+  column-gap: 40px;
+}
+@media (min-width: 1200px) {
+  body .page > #quartz-body { grid-template-columns: 230px minmax(0, 1fr) 210px; }
+}
+@media (min-width: 800px) and (max-width: 1200px) {
+  body .page > #quartz-body { grid-template-columns: 230px minmax(0, 1fr); }
+}
+body .page > #quartz-body .sidebar { padding: 1.5rem 0.25rem 2rem; }
+body .page > #quartz-body .sidebar.left { padding-left: 1rem; }
+body .page > #quartz-body .center { max-width: 820px; }
+body .page > #quartz-body .page-header { margin-top: 1.5rem; }
+
+/* 正文卡片 */
+body .page > #quartz-body .center > article {
+  background: var(--nc-surface);
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow);
+  padding: 32px 40px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--nc-ink-2);
+}
+@media (max-width: 800px) {
+  body .page > #quartz-body .center > article { padding: 20px 18px; border-radius: 12px; }
+}
+article h1, article h2, article h3 { color: var(--nc-ink); letter-spacing: 0; }
+article h2 { font-size: 1.35rem; margin-top: 2.2rem; }
+article strong { color: var(--nc-ink); }
+article a.internal { background: transparent; color: var(--nc-blue); padding: 0; }
+article pre { border-radius: var(--nc-radius); }
+
+/* 左栏：像 Notion 一样全部展开平铺。explorer 插件的客户端代码忽略 folderDefaultState，只能用 CSS 强制展开 */
+.explorer .folder-outer { visibility: visible; grid-template-rows: 1fr; transition: none; }
+.explorer .folder-container > svg.folder-icon { display: none; }
+.explorer .folder-container { cursor: default; }
+.explorer .folder-title, .explorer .folder-button {
+  font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--nc-ink-3);
+}
+.explorer li > a {
+  display: block; padding: 0.22rem 0.5rem; border-radius: 6px;
+  font-size: 0.86rem; line-height: 1.4; color: var(--nc-ink-2);
+}
+.explorer li > a:hover { background: rgba(0, 0, 0, 0.04); color: var(--nc-ink); }
+.explorer li > a.active { background: var(--nc-surface); color: var(--nc-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.explorer .folder-outer > ul { margin-left: 2px; padding-left: 0.5rem; border-left: 0; }
+
+/* 右栏：本页目录 */
+.toc .toc-content a { color: var(--nc-ink-3); font-size: 0.84rem; }
+.toc .toc-content a.in-view { color: var(--nc-ink); font-weight: 500; }
+
+/* ===== 局部高亮（移植自 NudgeCode Highlighter） ===== */
+::highlight(nudge-highlight) { background-color: rgba(255, 213, 0, 0.45); color: inherit; }
+.hl-menu {
+  position: fixed; z-index: 40; transform: translate(-50%, calc(-100% - 8px));
+  display: flex; padding: 4px; border-radius: 999px; background: #1d1d1f;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+.hl-menu button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 0; border-radius: 999px;
+  background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer;
+}
+.hl-menu button:hover { background: rgba(255, 255, 255, 0.12); }
+.hl-swatch { width: 10px; height: 10px; border-radius: 50%; background: #ffd500; }
+
+/* ===== 逐节学习（移植自 NudgeCode CourseReader） ===== */
+.course-toolbar, .course-footer {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px; margin: 16px 0; font-size: 13px; color: var(--nc-ink-3);
+}
+.course-modes { display: flex; gap: 6px; }
+.course-reader-ui button { font: inherit; cursor: pointer; }
+.course-modes button, .course-footer button {
+  padding: 8px 13px; border-radius: 7px; border: 1px solid var(--nc-line);
+  background: var(--nc-surface); color: var(--nc-ink-2); font-size: 13px;
+}
+.course-modes button[aria-pressed="true"], .course-footer button[aria-pressed="true"] {
+  background: #284e3a; border-color: #284e3a; color: #fff;
+}
+.course-reader-ui button:disabled { opacity: 0.45; cursor: default; }
+.course-progress { width: 100%; height: 6px; accent-color: #456b4c; display: block; margin: 0 0 14px; }
+.course-select {
+  width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--nc-line); border-radius: 8px;
+  background: var(--nc-surface); color: var(--nc-ink); font: inherit; font-size: 14px; text-overflow: ellipsis;
+}
+.course-eyebrow { color: #516850; font-size: 12px; letter-spacing: 0.03em; margin: 0 0 4px; }
+.course-note { font-size: 12px; color: var(--nc-ink-3); margin: 8px 0 0; }
+.course-footer { border-top: 1px solid var(--nc-line); padding-top: 16px; margin-top: 28px; }
+/* 逐节模式下隐藏不在当前节的内容 */
+article.lesson-mode [data-lesson]:not(.lesson-current) { display: none !important; }
+@media (max-width: 600px) { .course-footer button { padding: 8px; font-size: 12px; } }
