@@ -6,6 +6,8 @@ CONTENT = sys.argv[1]
 ORDER = ["自学路线", "课程笔记", "Python 基础", "AI Infra 前置知识",
          "00 AI 方向总览", "CS336", "概念速记", "vLLM", "生产级 RAG", "MiniMind", "动手学深度学习", "LLM 训练全链路"]
 SECTIONS = [("01 CS 基础", "CS 基础"), ("03 AI & LLM", "AI & LLM")]
+if os.environ.get("KB"):  # 第三轮按知识组织：每个顶层目录是一节
+    SECTIONS = [(d, re.sub(r"^\d+\s*", "", d)) for d in sorted(os.listdir(CONTENT)) if os.path.isdir(os.path.join(CONTENT, d))]
 
 
 def rank(name):
@@ -46,7 +48,7 @@ def walk(rel_dir, depth, out):
 
 out = ["---", "title: CS 与 LLM 学习知识库", "---", "",
        "面向计算机专业新生的中文知识库：从 CS 基础课程，到大语言模型（LLM）的训练与推理系统。每篇笔记都配有可作答的选择题。算法刷题见 [NudgeCode](https://nudgecode.liangyue.site)。", "",
-       "**从哪里开始**：刚学编程 → Python 基础、CS50；想系统学 CS → CS 自学路线；想读 AI 框架源码 → AI Infra 前置知识；想了解大模型 → AI 方向总览、CS336。", ""]
+       ("**从哪里开始**：先看 [[00 · 学习路线|学习路线]]，它把每门课对应到下面的笔记。每个概念只在一篇里讲透，其他地方用链接指过去。" if os.environ.get("KB") else "**从哪里开始**：刚学编程 → Python 基础、CS50；想系统学 CS → CS 自学路线；想读 AI 框架源码 → AI Infra 前置知识；想了解大模型 → AI 方向总览、CS336。"), ""]
 for d, name in SECTIONS:
     if os.path.isdir(os.path.join(CONTENT, d)):
         out += [f"## {name}", ""]
