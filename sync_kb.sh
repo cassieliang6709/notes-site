@@ -26,6 +26,14 @@ for r, _, fs in os.walk(c):
             p = os.path.join(r, f); t = open(p, encoding="utf-8").read()
             # 表格行里的竖线要转义成 \\|，否则会把表格切断
             n = "\n".join(pat.sub(lambda x: fix(x, "\\|" if l.lstrip().startswith("|") else "|"), l) for l in t.split("\n"))
+            # Quartz 已经用 frontmatter 的 title 渲染页面标题，正文里同名的 H1 会重复，删掉
+            fm = re.match(r"---\n(.*?)\n---\n", n, re.S)
+            tm = fm and re.search(r"^title:\s*(.+?)\s*$", fm.group(1), re.M)
+            if tm:
+                body = n[fm.end():]
+                h1 = re.search(r"^# (.+?)\s*$\n?", body, re.M)
+                if h1 and h1.group(1) == tm.group(1).strip("\"'"):
+                    n = n[:fm.end()] + body[:h1.start()] + body[h1.end():].lstrip("\n")
             if n != t: open(p, "w", encoding="utf-8").write(n)
 PY
 echo "✅ 同步完成：$(find "$CONTENT" -name '*.md' | wc -l | tr -d ' ') 篇"
