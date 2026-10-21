@@ -37,5 +37,14 @@ for r, _, fs in os.walk(c):
             if n != t: open(p, "w", encoding="utf-8").write(n)
 PY
 echo "✅ 同步完成：$(find "$CONTENT" -name '*.md' | wc -l | tr -d ' ') 篇"
+# 收藏页：内容由 quiz/saved.client.js 从 localStorage 渲染，不是知识内容，所以不放进 kb/
+cat > "$CONTENT/收藏.md" <<'MD'
+---
+title: 我的收藏
+description: 收藏的小节和高亮，保存在此浏览器
+---
+
+<div id="saved-root"></div>
+MD
 /usr/bin/python3 "$ROOT/unlink_private.py" "$CONTENT"
 KB=1 /usr/bin/python3 "$ROOT/gen_index.py" "$CONTENT"
