@@ -1,14 +1,14 @@
 /* ===== 收藏本节按钮 + 「我的收藏」链接（reader.client.js） ===== */
 .course-toolbar-right { display: flex; align-items: center; gap: 12px; }
-.course-saved-link { font-size: 13px; color: var(--nc-ink-2); }
-.course-eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 4px; }
+.course-saved-link { font-size: 13px; color: var(--nc-ink-2); font-weight: 400; }
+.course-eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .course-eyebrow-row[hidden] { display: none; }
-.course-eyebrow-row .course-eyebrow { margin: 0; }
 .course-bookmark {
-  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--nc-line);
-  background: var(--nc-surface); color: var(--nc-ink-2); font-size: 12px;
+  flex: none; padding: 7px 6px; border: 0; border-radius: 8px;
+  background: none; color: var(--nc-ink-2); font-size: 13px;
 }
-.course-bookmark[aria-pressed="true"] { border-color: #c99a00; color: #8a6a00; background: #fff7d6; }
+.course-bookmark:hover { color: var(--nc-blue); }
+.course-bookmark[aria-pressed="true"] { color: #8a6a00; }
 
 /* ===== 收藏页（saved.client.js） ===== */
 #saved-root { margin-top: 8px; }
