@@ -8,7 +8,6 @@
 
 ```bash
 npm ci
-npx quartz plugin install
 npx quartz build --serve
 ```
 
