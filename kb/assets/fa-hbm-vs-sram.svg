@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-old { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .panel-new { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .sec-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .sec-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .kbox { fill: #ffffff; stroke: #f87171; stroke-width: 1.2; }
+      .hbm-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; }
+      .hbm-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; }
+      .sram-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .stage-box { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.2; }
+      .txt-b { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .txt-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .lbl-red { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .lbl-blue { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .lbl-green { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .arr-r { stroke: #dc2626; stroke-width: 1.8; fill: none; marker-end: url(#ar); }
+      .arr-b { stroke: #2563eb; stroke-width: 1.8; fill: none; marker-end: url(#ab); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.8; fill: none; marker-end: url(#ag); }
+      .arr-s { stroke: #3b82f6; stroke-width: 1.5; fill: none; marker-end: url(#as); }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#dc2626"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#3b82f6"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="29">标准注意力 3 趟 HBM 往返 vs FlashAttention 片上 SRAM 分块一次算完</text>
+  <text class="sub" x="24" y="47">长序列下 N 远大于单头维度 d，决定耗时的瓶颈落在 N×N 中间矩阵的显存搬运</text>
+
+  <!-- TOP PANEL: Standard Attention -->
+  <rect class="panel-old" x="24" y="60" width="672" height="150" rx="8"/>
+  <text class="sec-red" x="38" y="81">标准注意力：3 个独立 Kernel，N×N 分数与概率矩阵在 HBM 反复读写</text>
+
+  <!-- 3 Kernels -->
+  <rect class="kbox" x="38" y="92" width="186" height="40" rx="6"/>
+  <text class="txt-b" x="131" y="109" text-anchor="middle">Kernel 1 · 算分数</text>
+  <text class="mono" x="131" y="124" text-anchor="middle">S = Q Kᵀ / √d</text>
+
+  <rect class="kbox" x="267" y="92" width="186" height="40" rx="6"/>
+  <text class="txt-b" x="360" y="109" text-anchor="middle">Kernel 2 · 归一化</text>
+  <text class="mono" x="360" y="124" text-anchor="middle">P = softmax(S)</text>
+
+  <rect class="kbox" x="496" y="92" width="186" height="40" rx="6"/>
+  <text class="txt-b" x="589" y="109" text-anchor="middle">Kernel 3 · 加权求和</text>
+  <text class="mono" x="589" y="124" text-anchor="middle">O = P V</text>
+
+  <!-- Round-trip arrows between Kernels and HBM -->
+  <line class="arr-r" x1="131" y1="132" x2="131" y2="168"/>
+  <rect fill="#ffffff" opacity="0.92" x="140" y="140" width="76" height="20" rx="4"/>
+  <text class="lbl-red" x="178" y="154" text-anchor="middle">写 S (N×N)</text>
+
+  <line class="arr-r" x1="316" y1="170" x2="316" y2="134"/>
+  <rect fill="#ffffff" opacity="0.92" x="252" y="140" width="56" height="20" rx="4"/>
+  <text class="lbl-red" x="280" y="154" text-anchor="middle">读 S</text>
+
+  <line class="arr-r" x1="404" y1="132" x2="404" y2="168"/>
+  <rect fill="#ffffff" opacity="0.92" x="412" y="140" width="56" height="20" rx="4"/>
+  <text class="lbl-red" x="440" y="154" text-anchor="middle">写 P</text>
+
+  <line class="arr-r" x1="589" y1="170" x2="589" y2="134"/>
+  <rect fill="#ffffff" opacity="0.92" x="598" y="140" width="76" height="20" rx="4"/>
+  <text class="lbl-red" x="636" y="154" text-anchor="middle">读 P (N×N)</text>
+
+  <!-- HBM Bar -->
+  <rect class="hbm-red" x="38" y="172" width="644" height="28" rx="6"/>
+  <text class="lbl-red" x="360" y="190" text-anchor="middle">大显存 HBM（慢）：读写 Θ(N² + Nd)，额外显存 O(N²)；A100 实测搬运 40.3 GB、耗时 41.7 ms</text>
+
+  <!-- BOTTOM PANEL: FlashAttention -->
+  <rect class="panel-new" x="24" y="222" width="672" height="164" rx="8"/>
+  <text class="sec-blue" x="38" y="243">FlashAttention：单融合 Kernel，按小块搬进片上 SRAM 一次算完，S 与 P 永不写回 HBM</text>
+
+  <!-- Left HBM box -->
+  <rect class="hbm-box" x="38" y="256" width="144" height="116" rx="7"/>
+  <text class="txt-b" x="110" y="276" text-anchor="middle">大显存 HBM</text>
+  <text class="txt-s" x="110" y="296" text-anchor="middle">按块读出 Qᵢ, Kⱼ, Vⱼ</text>
+  <text class="txt-s" x="110" y="314" text-anchor="middle">写回 Oᵢ 与行统计 L</text>
+  <rect fill="#dcfce7" stroke="#86efac" x="48" y="328" width="124" height="34" rx="5"/>
+  <text class="lbl-green" x="110" y="343" text-anchor="middle">额外显存仅 O(N)</text>
+  <text class="txt-s" x="110" y="357" text-anchor="middle">读写 4.4 GB · 7.3 ms</text>
+
+  <!-- Channel between HBM (x=182) and SRAM (x=266): 84px gap -->
+  <line class="arr-b" x1="184" y1="292" x2="262" y2="292"/>
+  <text class="lbl-blue" x="223" y="284" text-anchor="middle">搬入小块</text>
+
+  <line class="arr-g" x1="264" y1="336" x2="186" y2="336"/>
+  <text class="lbl-green" x="223" y="353" text-anchor="middle">只写回 Oᵢ</text>
+
+  <!-- Right SRAM box -->
+  <rect class="sram-box" x="266" y="256" width="416" height="116" rx="7"/>
+  <text class="sec-blue" x="280" y="276">片上高速缓存 SRAM（紧贴计算核心，单核约百 KB）</text>
+
+  <!-- 3 stages inside SRAM -->
+  <rect class="stage-box" x="280" y="288" width="110" height="46" rx="5"/>
+  <text class="txt-b" x="335" y="306" text-anchor="middle">1. 算分块 Sⱼ</text>
+  <text class="mono" x="335" y="324" text-anchor="middle">Qᵢ Kⱼᵀ / √d</text>
+
+  <line class="arr-s" x1="391" y1="311" x2="409" y2="311"/>
+
+  <rect class="stage-box" x="412" y="288" width="122" height="46" rx="5"/>
+  <text class="txt-b" x="473" y="306" text-anchor="middle">2. Online Softmax</text>
+  <text class="mono" x="473" y="324" text-anchor="middle">更新 m, l 与 Pⱼ</text>
+
+  <line class="arr-s" x1="535" y1="311" x2="553" y2="311"/>
+
+  <rect class="stage-box" x="556" y="288" width="112" height="46" rx="5"/>
+  <text class="txt-b" x="612" y="306" text-anchor="middle">3. 累加输出 Oᵢ</text>
+  <text class="mono" x="612" y="324" text-anchor="middle">α·Oᵢ + Pⱼ Vⱼ</text>
+
+  <text class="txt-s" x="474" y="357" text-anchor="middle">逐块扫完所有 KV 块后统一除以 l；多算 13% FLOPs，实测快 5.7 倍</text>
+</svg>

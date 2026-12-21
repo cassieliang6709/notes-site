@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card-t { fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; }
+      .card-i { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .card-m { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .box-w { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .box-opt { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+      .box-kv { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .box-step { fill: #ffffff; stroke: #7c3aed; stroke-width: 1.2; }
+      .box-cause { fill: #ffffff; stroke: #fb923c; stroke-width: 1.1; }
+      .box-fix { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.1; }
+      .h-t { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .h-i { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-m { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-p { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #6d28d9; }
+      .txt-g { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #047857; }
+      .txt-s { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .arr { stroke: #7c3aed; stroke-width: 1.8; fill: none; marker-end: url(#av); }
+    </style>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="403" rx="10"/>
+  <text class="title" x="24" y="30">训练态到推理态：显存切换、逐层权重重分片（Resharding）与不一致排查</text>
+  <text class="sub" x="24" y="48">两侧并行切分与算子布局异构，不能直接裸拷权重；同步后仍须排查四类训推 Logprob 漂移</text>
+
+  <!-- LEFT: TRAINING STATE -->
+  <rect class="card-t" x="24" y="64" width="206" height="178" rx="8"/>
+  <text class="h-t" x="127" y="85" text-anchor="middle">训练态（FSDP / Megatron）</text>
+
+  <rect class="box-w" x="34" y="96" width="186" height="36" rx="5"/>
+  <text class="txt" x="127" y="112" text-anchor="middle">BF16 权重分片 (2Φ) + Ref</text>
+  <text class="mono" x="127" y="126" text-anchor="middle">独立矩阵 W_q, W_k, W_v</text>
+
+  <rect class="box-opt" x="34" y="138" width="186" height="42" rx="5"/>
+  <text class="txt" x="127" y="155" text-anchor="middle">梯度 (2Φ) + 优化器 (12Φ)</text>
+  <text class="txt-s" x="127" y="172" text-anchor="middle">采样前 offload 到 CPU 腾显存</text>
+
+  <text class="txt-s" x="127" y="201" text-anchor="middle">8 卡 FSDP 切 9B 模型：</text>
+  <text class="mono" x="127" y="217" text-anchor="middle">静态底座每卡 ~20 GB</text>
+  <text class="txt-s" x="127" y="232" text-anchor="middle">余量 ~58 GB 给前反向激活</text>
+
+  <!-- CENTER: RESHARDING PIPELINE -->
+  <line class="arr" x1="230" y1="152" x2="256" y2="152"/>
+  <line class="arr" x1="460" y1="152" x2="486" y2="152"/>
+
+  <rect class="box-step" x="260" y="68" width="200" height="48" rx="6"/>
+  <text class="txt-p" x="360" y="88" text-anchor="middle">1. 逐层 all_gather(layer)</text>
+  <text class="txt-s" x="360" y="106" text-anchor="middle">按层或 Bucket 流水，防整模型 OOM</text>
+
+  <line class="arr" x1="360" y1="116" x2="360" y2="127"/>
+
+  <rect class="box-step" x="260" y="130" width="200" height="48" rx="6"/>
+  <text class="txt-p" x="360" y="150" text-anchor="middle">2. 权重融合 + TP_infer 重切</text>
+  <text class="mono" x="360" y="168" text-anchor="middle">W_q/k/v → qkv_proj（跳过冻结层）</text>
+
+  <line class="arr" x1="360" y1="178" x2="360" y2="189"/>
+
+  <rect class="box-step" x="260" y="192" width="200" height="48" rx="6"/>
+  <text class="txt-p" x="360" y="212" text-anchor="middle">3. CUDA IPC / NCCL 推送</text>
+  <text class="txt-s" x="360" y="230" text-anchor="middle">同卡 HBM 零拷贝，跨机走 Bucket 广播</text>
+
+  <!-- RIGHT: INFERENCE STATE -->
+  <rect class="card-i" x="490" y="64" width="206" height="178" rx="8"/>
+  <text class="h-i" x="593" y="85" text-anchor="middle">推理态（vLLM / SGLang）</text>
+
+  <rect class="box-w" x="500" y="96" width="186" height="36" rx="5"/>
+  <text class="txt" x="593" y="112" text-anchor="middle">融合权重（更小 TP_infer）</text>
+  <text class="mono" x="593" y="126" text-anchor="middle">qkv_proj / gate_up_proj</text>
+
+  <rect class="box-kv" x="500" y="138" width="186" height="42" rx="5"/>
+  <text class="txt" x="593" y="155" text-anchor="middle">KV 物理块池 + Prefix Cache</text>
+  <text class="txt-s" x="593" y="172" text-anchor="middle">训练前 sleep() + empty_cache()</text>
+
+  <text class="txt-s" x="593" y="201" text-anchor="middle">同卡腾出 ~60 GB 显存：</text>
+  <text class="mono" x="593" y="217" text-anchor="middle">G=8 组内共享前缀 KV</text>
+  <text class="txt-s" x="593" y="232" text-anchor="middle">支撑高并发长序列 Rollout</text>
+
+  <!-- BOTTOM: TRAIN-INFERENCE MISMATCH DIAGNOSTIC -->
+  <rect class="card-m" x="24" y="256" width="672" height="132" rx="8"/>
+  <text class="h-m" x="38" y="276">同步完成后的训推不一致（Train-Inference Mismatch）：四大高频根因与门禁纠偏</text>
+
+  <rect class="box-cause" x="38" y="287" width="152" height="50" rx="6"/>
+  <text class="txt" x="114" y="306" text-anchor="middle">1. 精度与量化差</text>
+  <text class="txt-s" x="114" y="324" text-anchor="middle">FP8 采样 vs BF16 训练</text>
+
+  <rect class="box-cause" x="202" y="287" width="152" height="50" rx="6"/>
+  <text class="txt" x="278" y="306" text-anchor="middle">2. 算子与 TP 累加</text>
+  <text class="txt-s" x="278" y="324" text-anchor="middle">PagedAttn vs FlashAttn</text>
+
+  <rect class="box-cause" x="366" y="287" width="152" height="50" rx="6"/>
+  <text class="txt" x="442" y="306" text-anchor="middle">3. MoE 路由跳变</text>
+  <text class="txt-s" x="442" y="324" text-anchor="middle">临界点选错专家致雪崩</text>
+
+  <rect class="box-cause" x="530" y="287" width="152" height="50" rx="6"/>
+  <text class="txt" x="606" y="306" text-anchor="middle">4. 模板与预处理差</text>
+  <text class="txt-s" x="606" y="324" text-anchor="middle">BPE 重编码 / 视听缩放</text>
+
+  <rect class="box-fix" x="38" y="347" width="644" height="29" rx="5"/>
+  <text class="txt-g" x="360" y="366" text-anchor="middle">门禁与纠偏：透传 token_ids 禁重编码 ｜ 核对单样本 logprob 差 ｜ 开 TIS 截断 min(π_train/π_infer, C)</text>
+</svg>

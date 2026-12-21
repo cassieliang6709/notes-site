@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .col { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .col-hi { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .col-ok { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+      .ch { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .ch-blue { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .ch-green { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .doc-a { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .doc-b { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .doc-d { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; }
+      .band-hit { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.3; }
+      .band-miss { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .bkt-hit { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.3; }
+      .bkt-norm { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .txt-sm { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt-or { font: 600 10.8px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-b { font: 700 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .badge-ok { fill: #16a34a; }
+      .badge-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .arr { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#a1); }
+      .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+      .curve { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+      .thresh { stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="409" rx="10"/>
+  <text class="title" x="24" y="30">MinHash + LSH 模糊去重：把近似文档投进同一个桶</text>
+  <text class="sub" x="24" y="48">签名切分成 b 个 Band、每 Band 含 r 个哈希：Band 内全等（AND），Band 间任中（OR）</text>
+
+  <!-- Stage 1: Shingles -->
+  <rect class="col" x="24" y="64" width="146" height="208" rx="8"/>
+  <text class="ch" x="97" y="85" text-anchor="middle">1. 切 3-gram 词组</text>
+
+  <rect class="doc-a" x="34" y="96" width="126" height="46" rx="5"/>
+  <text class="txt" x="42" y="113">文档 A</text>
+  <text class="mono" x="42" y="131">...bank today</text>
+
+  <rect class="doc-b" x="34" y="150" width="126" height="46" rx="5"/>
+  <text class="txt" x="42" y="167">文档 B（改末词）</text>
+  <text class="mono" x="42" y="185">...bank tonight</text>
+
+  <rect class="doc-d" x="34" y="204" width="126" height="46" rx="5"/>
+  <text class="txt" x="42" y="221">文档 D（无关）</text>
+  <text class="mono" x="42" y="239">permission is...</text>
+
+  <text class="txt-sm" x="97" y="264" text-anchor="middle">J(A,B)=0.857</text>
+
+  <line class="arr" x1="170" y1="168" x2="188" y2="168"/>
+
+  <!-- Stage 2: MinHash Signature Matrix -->
+  <rect class="col-hi" x="190" y="64" width="176" height="208" rx="8"/>
+  <text class="ch-blue" x="278" y="85" text-anchor="middle">2. MinHash 签名切段</text>
+
+  <!-- Band 1 (hit) -->
+  <rect class="band-hit" x="200" y="96" width="156" height="47" rx="5"/>
+  <text class="txt-or" x="208" y="110">Band 1（r=2，A=B 命中）</text>
+  <text class="mono-b" x="208" y="124">h1: A=14  B=14  D=82</text>
+  <text class="mono-b" x="208" y="137">h2: A=73  B=73  D=05</text>
+
+  <!-- Band 2 (miss) -->
+  <rect class="band-miss" x="200" y="149" width="156" height="47" rx="5"/>
+  <text class="txt-sm" x="208" y="163">Band 2（末词不同，A≠B）</text>
+  <text class="mono" x="208" y="177">h3: A=29  B=29  D=41</text>
+  <text class="mono" x="208" y="190">h4: A=61  B=90  D=17</text>
+
+  <!-- Band 3 (hit) -->
+  <rect class="band-hit" x="200" y="202" width="156" height="47" rx="5"/>
+  <text class="txt-or" x="208" y="216">Band 3（r=2，A=B 命中）</text>
+  <text class="mono-b" x="208" y="230">h5: A=08  B=08  D=54</text>
+  <text class="mono-b" x="208" y="243">h6: A=45  B=45  D=63</text>
+
+  <text class="txt-sm" x="278" y="264" text-anchor="middle">单行相等概率 = Jaccard</text>
+
+  <line class="arr" x1="366" y1="168" x2="384" y2="168"/>
+
+  <!-- Stage 3: LSH Buckets -->
+  <rect class="col" x="386" y="64" width="166" height="208" rx="8"/>
+  <text class="ch" x="469" y="85" text-anchor="middle">3. LSH 按 Band 分桶</text>
+
+  <rect class="bkt-hit" x="396" y="96" width="146" height="42" rx="5"/>
+  <text class="mono-b" x="404" y="113">B1 (14,73) → [A, B]</text>
+  <text class="txt-or" x="404" y="130">同桶碰撞：生成候选对</text>
+
+  <rect class="bkt-norm" x="396" y="144" width="146" height="26" rx="5"/>
+  <text class="mono" x="404" y="161">B1 (82,05) → [D]</text>
+
+  <rect class="bkt-norm" x="396" y="175" width="146" height="38" rx="5"/>
+  <text class="mono" x="404" y="190">B2 (29,61) → [A]</text>
+  <text class="mono" x="404" y="205">B2 (29,90) → [B]</text>
+
+  <rect class="bkt-hit" x="396" y="219" width="146" height="30" rx="5"/>
+  <text class="mono-b" x="404" y="238">B3 (08,45) → [A, B]</text>
+
+  <text class="txt-sm" x="469" y="264" text-anchor="middle">任一 Band 同桶即入候选</text>
+
+  <line class="arr" x1="552" y1="168" x2="570" y2="168"/>
+
+  <!-- Stage 4: Verify & Dedup -->
+  <rect class="col-ok" x="572" y="64" width="124" height="208" rx="8"/>
+  <text class="ch-green" x="634" y="85" text-anchor="middle">4. 复核与保留</text>
+
+  <rect class="bkt-norm" x="582" y="98" width="104" height="84" rx="5"/>
+  <text class="txt" x="634" y="116" text-anchor="middle">候选对 (A, B)</text>
+  <text class="txt-sm" x="634" y="133" text-anchor="middle">精确 Jaccard</text>
+  <text class="mono" x="634" y="149" text-anchor="middle">0.857 ≥ 0.74</text>
+  <rect class="badge-ok" x="590" y="156" width="88" height="20" rx="10"/>
+  <text class="badge-txt" x="634" y="170" text-anchor="middle">留 A，删 B</text>
+
+  <rect class="doc-d" x="582" y="194" width="104" height="54" rx="5"/>
+  <text class="txt" x="634" y="214" text-anchor="middle">文档 D</text>
+  <text class="txt-sm" x="634" y="232" text-anchor="middle">无碰撞 → 保留</text>
+
+  <text class="txt-sm" x="634" y="264" text-anchor="middle">免两两全量比较</text>
+
+  <!-- Bottom Panel: S-curve for b=20, r=10 -->
+  <rect class="col" x="24" y="284" width="672" height="114" rx="8"/>
+
+  <!-- Mini plot axes (s in [0,1] -> x in [72, 312], P in [0,1] -> y in [372, 308]) -->
+  <line class="grid" x1="72" y1="308" x2="312" y2="308"/>
+  <line class="grid" x1="72" y1="340" x2="312" y2="340"/>
+  <line class="axis" x1="72" y1="304" x2="72" y2="372"/>
+  <line class="axis" x1="72" y1="372" x2="316" y2="372"/>
+
+  <!-- Threshold s* = 0.741 -> x = 72 + 240*0.741 = 249.8 -->
+  <line class="thresh" x1="250" y1="304" x2="250" y2="372"/>
+
+  <!-- S-curve polyline for b=20, r=10 -->
+  <polyline class="curve" points="72,372 144,372 192,370.8 216,364.7 240,344.1 250,331.0 264,314.6 288,308.0 312,308.0"/>
+
+  <!-- Sample data points matching Python output -->
+  <circle cx="192" cy="370.8" r="3" fill="#2563eb"/>
+  <circle cx="240" cy="344.1" r="3" fill="#2563eb"/>
+  <circle cx="264" cy="314.6" r="3" fill="#2563eb"/>
+  <circle cx="288" cy="308.0" r="3" fill="#2563eb"/>
+
+  <!-- Axis ticks & labels -->
+  <text class="mono" x="66" y="312" text-anchor="end">1.0</text>
+  <text class="mono" x="66" y="344" text-anchor="end">0.5</text>
+  <text class="mono" x="66" y="375" text-anchor="end">0.0</text>
+  <text class="mono" x="72" y="388" text-anchor="middle">0</text>
+  <text class="mono" x="192" y="388" text-anchor="middle">0.5</text>
+  <text class="mono" x="250" y="388" text-anchor="middle" fill="#c2410c">0.74</text>
+  <text class="mono" x="312" y="388" text-anchor="middle">1.0</text>
+  <text class="txt-sm" x="34" y="299">碰撞概率 P</text>
+
+  <!-- Callout pill to the left of steep rise (clear of curve) -->
+  <rect fill="#ffffff" opacity="0.92" stroke="#fdba74" stroke-width="1" x="104" y="314" width="122" height="22" rx="4"/>
+  <text class="txt-or" x="165" y="329" text-anchor="middle">阈值 s* ≈ (1/b)^(1/r)</text>
+
+  <!-- Right side formula & tuning explanation -->
+  <text class="ch" x="346" y="308">LSH 把线性碰撞掰成阶跃曲线（b = 20, r = 10）</text>
+  <text class="mono" x="346" y="330">P(候选) = 1-(1-s^r)^b  (s=0.5: 0.019, s=0.8: 0.897)</text>
+  <text class="txt" x="346" y="353">• 增大 r：Band 内要求全等的哈希更多，曲线右移，减少误删</text>
+  <text class="txt" x="346" y="374">• 增大 b：增加 Band 数量给更多 OR 机会，曲线左移，抓得更全</text>
+</svg>

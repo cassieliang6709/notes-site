@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 385" width="720" height="385">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .stage-t { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; }
+      .stage-d { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.5; }
+      .stage-v { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; }
+      .sub-attn { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .sub-lin { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .sub-op { fill: #f1f5f9; stroke: #64748b; stroke-width: 1; }
+      .h-dark { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .h-org { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-grn { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-blu { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-pur { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #6d28d9; }
+      .txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .txt-s { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt-w { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .mono-o { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .mono-p { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6d28d9; }
+      .mono-g { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .arr { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#ar1); }
+      .c1 { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .c2 { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .c3 { fill: #f5f3ff; stroke: #c4b5fd; stroke-width: 1.2; }
+      .c4 { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+    </style>
+    <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="384" rx="10"/>
+  <text class="title" x="24" y="30">视频生成 DiT 扩散全链路耗时分布与四大加速点</text>
+  <text class="sub" x="24" y="48">以 720p 多秒视频（7.5 万时空 token × 50 步去噪）或 4K 图像为例，90% 以上耗时落在去噪主干</text>
+
+  <!-- Stage 1: Text Encoder -->
+  <rect class="stage-t" x="24" y="68" width="136" height="104" rx="8"/>
+  <text class="h-dark" x="92" y="90" text-anchor="middle">1. 文本编码器</text>
+  <text class="mono" x="92" y="109" text-anchor="middle">T5 / Qwen-VL</text>
+  <text class="txt-s" x="92" y="127" text-anchor="middle">每条请求只跑 1 次</text>
+  <rect class="pill" x="50" y="139" width="84" height="22" rx="11"/>
+  <text class="txt" x="92" y="154" text-anchor="middle">占比 &lt; 2%</text>
+
+  <line class="arr" x1="162" y1="120" x2="196" y2="120"/>
+
+  <!-- Stage 2: DiT Backbone -->
+  <rect class="stage-d" x="200" y="64" width="324" height="112" rx="8"/>
+  <text class="h-org" x="362" y="86" text-anchor="middle">2. DiT 多步去噪主干（串行 30–50 步）</text>
+
+  <rect class="sub-attn" x="212" y="98" width="106" height="66" rx="6"/>
+  <text class="h-org" x="265" y="117" text-anchor="middle">3D 自注意力</text>
+  <text class="txt-s" x="265" y="135" text-anchor="middle">O(N^2) 算力大头</text>
+  <text class="mono-o" x="265" y="153" text-anchor="middle">~48%</text>
+
+  <rect class="sub-lin" x="326" y="98" width="106" height="66" rx="6"/>
+  <text class="h-blu" x="379" y="117" text-anchor="middle">QKV / FFN 线性</text>
+  <text class="txt-s" x="379" y="135" text-anchor="middle">大矩阵乘加</text>
+  <text class="mono-b" x="379" y="153" text-anchor="middle">~38%</text>
+
+  <rect class="sub-op" x="440" y="98" width="72" height="66" rx="6"/>
+  <text class="txt" x="476" y="117" text-anchor="middle">小算子</text>
+  <text class="txt-s" x="476" y="135" text-anchor="middle">带宽受限</text>
+  <text class="mono" x="476" y="153" text-anchor="middle">~6%</text>
+
+  <line class="arr" x1="526" y1="120" x2="560" y2="120"/>
+
+  <!-- Stage 3: 3D VAE -->
+  <rect class="stage-v" x="564" y="68" width="132" height="104" rx="8"/>
+  <text class="h-grn" x="630" y="90" text-anchor="middle">3. 3D VAE 解码</text>
+  <text class="txt-s" x="630" y="109" text-anchor="middle">潜变量还原像素</text>
+  <text class="txt-s" x="630" y="127" text-anchor="middle">整解易爆峰值显存</text>
+  <rect class="pill" x="588" y="139" width="84" height="22" rx="11"/>
+  <text class="txt" x="630" y="154" text-anchor="middle">占比 ~6%</text>
+
+  <!-- Stacked Timing Bar -->
+  <text class="sec" x="24" y="204">典型端到端耗时构成（按 100% 归一化）</text>
+  <rect x="24" y="214" width="14" height="26" rx="3" fill="#94a3b8"/>
+  <rect x="38" y="214" width="322" height="26" fill="#ea580c"/>
+  <text class="txt-w" x="199" y="231" text-anchor="middle">3D 自注意力 ~48%</text>
+  <rect x="360" y="214" width="255" height="26" fill="#2563eb"/>
+  <text class="txt-w" x="487" y="231" text-anchor="middle">DiT 线性层 ~38%</text>
+  <rect x="615" y="214" width="40" height="26" fill="#64748b"/>
+  <rect x="655" y="214" width="41" height="26" rx="3" fill="#16a34a"/>
+
+  <text class="txt-s" x="24" y="256">文本 &lt;2%</text>
+  <text class="txt-s" x="612" y="256" text-anchor="middle">Norm/RoPE ~6%</text>
+  <text class="txt-s" x="696" y="256" text-anchor="end">VAE ~6%</text>
+
+  <!-- Bottom: 4 Optimization Levers -->
+  <rect class="c1" x="24" y="274" width="159" height="90" rx="8"/>
+  <text class="h-blu" x="103" y="295" text-anchor="middle">1. 砍去噪步数</text>
+  <text class="txt-s" x="103" y="315" text-anchor="middle">步数蒸馏 / 特征缓存</text>
+  <text class="txt-s" x="103" y="333" text-anchor="middle">50 步压至 6 步或跳半</text>
+  <text class="mono-b" x="103" y="352" text-anchor="middle">提速 2x - 8x</text>
+
+  <rect class="c2" x="195" y="274" width="159" height="90" rx="8"/>
+  <text class="h-org" x="274" y="295" text-anchor="middle">2. 压缩 3D 注意力</text>
+  <text class="txt-s" x="274" y="315" text-anchor="middle">稀疏块 / 低比特注意力</text>
+  <text class="mono" x="274" y="333" text-anchor="middle">STA / Radial / Sage</text>
+  <text class="mono-o" x="274" y="352" text-anchor="middle">算力降至 1/3 - 1/4</text>
+
+  <rect class="c3" x="366" y="274" width="159" height="90" rx="8"/>
+  <text class="h-pur" x="445" y="295" text-anchor="middle">3. 量化与多卡并行</text>
+  <text class="txt-s" x="445" y="315" text-anchor="middle">FP8 / NVFP4 + 序列切分</text>
+  <text class="mono" x="445" y="333" text-anchor="middle">CFG / Ulysses / MC2</text>
+  <text class="mono-p" x="445" y="352" text-anchor="middle">算力翻倍并隐藏通信</text>
+
+  <rect class="c4" x="537" y="274" width="159" height="90" rx="8"/>
+  <text class="h-grn" x="616" y="295" text-anchor="middle">4. 融合与分块解码</text>
+  <text class="txt-s" x="616" y="315" text-anchor="middle">VAE 滑窗分块防爆显存</text>
+  <text class="txt-s" x="616" y="333" text-anchor="middle">AdaLN 预计算 + 融合核</text>
+  <text class="mono-g" x="616" y="352" text-anchor="middle">峰值显存降半</text>
+</svg>

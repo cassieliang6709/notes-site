@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 372" width="700" height="372">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #64748b; }
+      .card { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; }
+      .card-title { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .badge-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1; }
+      .badge-green { fill: #f0fdf4; stroke: #bbf7d0; stroke-width: 1; }
+      .badge-text-blue { font: 500 11px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; fill: #1d4ed8; }
+      .badge-text-green { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .node-base { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .node-mid { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .node-hyp { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; }
+      .node-goal { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; }
+      .strong-group { fill: #fff7ed; fill-opacity: 0.55; stroke: #ea580c; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .pill { fill: #ffffff; stroke: #fdba74; stroke-width: 1.1; }
+      .pill-text { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .node-main { font: 600 12px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; fill: #0f172a; }
+      .node-main-blue { font: 600 12px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; fill: #1d4ed8; }
+      .node-main-orange { font: 600 12px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; fill: #c2410c; }
+      .node-main-green { font: 600 12px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; fill: #15803d; }
+      .node-sub { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .dots { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .note { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .arrow-gray { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+      .arrow-orange { stroke: #ea580c; stroke-width: 2.2; fill: none; }
+      .arrow-green { stroke: #16a34a; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="ah-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="699" height="371" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="29">数学归纳法与强归纳法：用有限两步锁住无穷</text>
+  <text class="subtitle" x="24" y="47">相同点：都必须先证基例 ｜ 区别：递推步能借用前面多少项作为已知条件</text>
+
+  <!-- Card 1: Ordinary Induction -->
+  <rect class="card" x="24" y="62" width="652" height="134" rx="8"/>
+  <text class="card-title" x="40" y="84">1. 普通数学归纳法（单步传递）</text>
+  <rect class="badge-blue" x="454" y="68" width="206" height="22" rx="11"/>
+  <text class="badge-text-blue" x="557" y="83" text-anchor="middle">例：1 + 2 + … + n = n(n+1)/2</text>
+
+  <!-- Chain 1: y=106..154, center y=130 -->
+  <rect class="node-base" x="40" y="106" width="76" height="48" rx="6"/>
+  <text class="node-main-blue" x="78" y="126" text-anchor="middle">基例 P(0)</text>
+  <text class="node-sub" x="78" y="143" text-anchor="middle">直接证真</text>
+
+  <line class="arrow-gray" x1="116" y1="130" x2="146" y2="130" marker-end="url(#ah-gray)"/>
+
+  <rect class="node-mid" x="148" y="106" width="54" height="48" rx="6"/>
+  <text class="node-main" x="175" y="134" text-anchor="middle">P(1)</text>
+
+  <line class="arrow-gray" x1="202" y1="130" x2="230" y2="130" marker-end="url(#ah-gray)"/>
+  <text class="dots" x="245" y="134" text-anchor="middle">…</text>
+  <line class="arrow-gray" x1="260" y1="130" x2="286" y2="130" marker-end="url(#ah-gray)"/>
+
+  <rect class="node-hyp" x="288" y="106" width="88" height="48" rx="6"/>
+  <text class="node-main-orange" x="332" y="126" text-anchor="middle">假设 P(n)</text>
+  <text class="node-sub" x="332" y="143" text-anchor="middle">单步已知</text>
+
+  <!-- Induction step channel: x=376..474 (width 98px) -->
+  <rect class="pill" x="394" y="104" width="62" height="20" rx="10"/>
+  <text class="pill-text" x="425" y="118" text-anchor="middle">递推步</text>
+  <line class="arrow-orange" x1="376" y1="136" x2="471" y2="136" marker-end="url(#ah-orange)"/>
+
+  <rect class="node-goal" x="474" y="106" width="98" height="48" rx="6"/>
+  <text class="node-main-green" x="523" y="126" text-anchor="middle">推出 P(n+1)</text>
+  <text class="node-sub" x="523" y="143" text-anchor="middle">链条续接</text>
+
+  <line class="arrow-green" x1="572" y1="130" x2="604" y2="130" marker-end="url(#ah-green)"/>
+  <text class="dots" x="636" y="134" text-anchor="middle">… → ∞</text>
+
+  <text class="note" x="40" y="181">只要基例 P(0) 成立，且对每个 n 都有 P(n) → P(n+1)，无穷链条就全部成立；任意一个 n 断链则整条证明失效。</text>
+
+  <!-- Card 2: Strong Induction -->
+  <rect class="card" x="24" y="210" width="652" height="138" rx="8"/>
+  <text class="card-title" x="40" y="232">2. 强归纳法（借用前面全部项）</text>
+  <rect class="badge-green" x="442" y="216" width="218" height="22" rx="11"/>
+  <text class="badge-text-green" x="551" y="231" text-anchor="middle">例：大于 1 的整数可拆成质数之积</text>
+
+  <!-- Strong hypothesis dashed box: x=40..376, y=252..314 -->
+  <rect class="strong-group" x="40" y="252" width="336" height="62" rx="7"/>
+  <rect class="pill" x="114" y="242" width="188" height="20" rx="10"/>
+  <text class="pill-text" x="208" y="256" text-anchor="middle">假设 P(0), P(1), …, P(n) 全真</text>
+
+  <!-- Inner nodes inside strong group: y=270..304 -->
+  <rect class="node-base" x="52" y="270" width="54" height="34" rx="5"/>
+  <text class="node-main-blue" x="79" y="291" text-anchor="middle">P(0)</text>
+
+  <rect class="node-mid" x="114" y="270" width="52" height="34" rx="5"/>
+  <text class="node-main" x="140" y="291" text-anchor="middle">P(1)</text>
+
+  <text class="dots" x="180" y="291" text-anchor="middle">…</text>
+
+  <rect class="node-hyp" x="194" y="270" width="98" height="34" rx="5"/>
+  <text class="node-main-orange" x="243" y="291" text-anchor="middle">P(a), P(b)</text>
+
+  <rect class="node-mid" x="302" y="270" width="62" height="34" rx="5"/>
+  <text class="node-main" x="333" y="291" text-anchor="middle">P(n)</text>
+
+  <!-- Strong induction step channel: x=376..474 (width 98px) -->
+  <rect class="pill" x="388" y="256" width="74" height="20" rx="10"/>
+  <text class="pill-text" x="425" y="270" text-anchor="middle">强递推步</text>
+  <line class="arrow-orange" x1="376" y1="287" x2="471" y2="287" marker-end="url(#ah-orange)"/>
+
+  <rect class="node-goal" x="474" y="261" width="98" height="48" rx="6"/>
+  <text class="node-main-green" x="523" y="281" text-anchor="middle">推出 P(n+1)</text>
+  <text class="node-sub" x="523" y="298" text-anchor="middle">如 n+1 = a · b</text>
+
+  <line class="arrow-green" x1="572" y1="285" x2="604" y2="285" marker-end="url(#ah-green)"/>
+  <text class="dots" x="636" y="289" text-anchor="middle">… → ∞</text>
+
+  <text class="note" x="40" y="335">把合数拆成 n+1 = a × b 时，因子 a、b 小于 n+1 但未必等于 n，强归纳允许直接调用前面任意更小规模的结论。</text>
+</svg>

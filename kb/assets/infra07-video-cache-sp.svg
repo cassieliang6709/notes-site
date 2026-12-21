@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-l { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .panel-r { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .h-org { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-blu { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .step-run { fill: #2563eb; stroke: #1d4ed8; stroke-width: 1.2; }
+      .step-skip { fill: #ffffff; stroke: #16a34a; stroke-width: 1.4; stroke-dasharray: 4 2; }
+      .card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.1; }
+      .gpu0 { fill: #ffffff; stroke: #2563eb; stroke-width: 1.3; }
+      .gpu1 { fill: #ffffff; stroke: #ea580c; stroke-width: 1.3; }
+      .gpu0-hi { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .gpu1-hi { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.3; }
+      .txt-w { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .txt-ws { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #dbeafe; }
+      .txt-g { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-s { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .mono-o { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .mono-r { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+      .pill-g { fill: #ffffff; stroke: #16a34a; stroke-width: 1.1; }
+      .pill-o { fill: #ffffff; stroke: #ea580c; stroke-width: 1.1; }
+      .pill-r { fill: #ffffff; stroke: #fca5a5; stroke-width: 1; }
+      .arr-g { stroke: #16a34a; stroke-width: 1.6; fill: none; marker-end: url(#ag); }
+      .arr-o { stroke: #ea580c; stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+      .arr-b { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+      .dash-r { stroke: #b91c1c; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    </style>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#ea580c"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">时间轴跳步（特征缓存）与空间轴切分（Ulysses 序列并行）</text>
+  <text class="sub" x="24" y="48">特征缓存跳过变化极小的去噪步，Ulysses 用 All-to-All 把长序列切分转成多头本地并行</text>
+
+  <!-- LEFT PANEL: TeaCache / SeaCache -->
+  <rect class="panel-l" x="24" y="64" width="324" height="306" rx="8"/>
+  <text class="h-org" x="40" y="88">去噪步间特征缓存（TeaCache / SeaCache）</text>
+
+  <!-- 5 timestep cards -->
+  <rect class="step-run" x="36" y="102" width="52" height="54" rx="6"/>
+  <text class="txt-w" x="62" y="120" text-anchor="middle">t0</text>
+  <text class="txt-ws" x="62" y="135" text-anchor="middle">全算</text>
+  <text class="txt-ws" x="62" y="149" text-anchor="middle">存 R0</text>
+
+  <rect class="step-skip" x="98" y="102" width="52" height="54" rx="6"/>
+  <text class="txt-g" x="124" y="120" text-anchor="middle">t1</text>
+  <text class="txt-s" x="124" y="135" text-anchor="middle">跳过</text>
+  <text class="txt-s" x="124" y="149" text-anchor="middle">用 R0</text>
+
+  <rect class="step-skip" x="160" y="102" width="52" height="54" rx="6"/>
+  <text class="txt-g" x="186" y="120" text-anchor="middle">t2</text>
+  <text class="txt-s" x="186" y="135" text-anchor="middle">跳过</text>
+  <text class="txt-s" x="186" y="149" text-anchor="middle">用 R0</text>
+
+  <rect class="step-run" x="222" y="102" width="52" height="54" rx="6"/>
+  <text class="txt-w" x="248" y="120" text-anchor="middle">t3</text>
+  <text class="txt-ws" x="248" y="135" text-anchor="middle">超阈值</text>
+  <text class="txt-ws" x="248" y="149" text-anchor="middle">重算 R3</text>
+
+  <rect class="step-skip" x="284" y="102" width="52" height="54" rx="6"/>
+  <text class="txt-g" x="310" y="120" text-anchor="middle">t4</text>
+  <text class="txt-s" x="310" y="135" text-anchor="middle">跳过</text>
+  <text class="txt-s" x="310" y="149" text-anchor="middle">用 R3</text>
+
+  <!-- Cache reuse curves -->
+  <path class="arr-g" d="M 62 158 C 62 178, 124 178, 124 160"/>
+  <path class="arr-g" d="M 62 158 C 62 186, 186 186, 186 160"/>
+  <path class="arr-g" d="M 248 158 C 248 178, 310 178, 310 160"/>
+  <rect class="pill-g" x="94" y="176" width="144" height="20" rx="10"/>
+  <text class="txt-g" x="166" y="190" text-anchor="middle">累计漂移低 -> 复用残差</text>
+
+  <!-- Drift threshold mini-chart -->
+  <rect class="card" x="36" y="206" width="300" height="80" rx="6"/>
+  <text class="txt-s" x="46" y="222">步间累计漂移量</text>
+  <line class="dash-r" x1="46" y1="240" x2="326" y2="240"/>
+  <rect class="pill-r" x="260" y="211" width="66" height="18" rx="9"/>
+  <text class="mono-r" x="293" y="224" text-anchor="middle">重算阈值</text>
+
+  <!-- Bars aligned under t0..t4 -->
+  <rect x="52" y="274" width="20" height="4" rx="2" fill="#94a3b8"/>
+  <rect x="114" y="262" width="20" height="16" rx="2" fill="#16a34a"/>
+  <rect x="176" y="248" width="20" height="30" rx="2" fill="#16a34a"/>
+  <rect x="238" y="231" width="20" height="47" rx="2" fill="#ea580c"/>
+  <rect x="300" y="260" width="20" height="18" rx="2" fill="#16a34a"/>
+  <line x1="44" y1="278" x2="328" y2="278" stroke="#cbd5e1" stroke-width="1"/>
+
+  <text class="txt-s" x="40" y="308">• 首末步强制全算，中段常可跳过 50% 以上步数</text>
+  <text class="txt-s" x="40" y="328">• SeaCache 用频域维纳滤波去噪，免离线拟合</text>
+  <text class="txt-s" x="40" y="348">• 多卡 TP 须先 AllReduce(MAX) 统一跳步决策</text>
+
+  <!-- RIGHT PANEL: Ulysses SP -->
+  <rect class="panel-r" x="372" y="64" width="324" height="306" rx="8"/>
+  <text class="h-blu" x="388" y="88">Ulysses 序列并行（以 2 卡切长序列为例）</text>
+
+  <!-- Stage 1: Sharded by Sequence T -->
+  <text class="txt-s" x="388" y="108">线性层 / FFN：按序列长度 T 切分</text>
+  <rect class="gpu0" x="388" y="114" width="136" height="42" rx="6"/>
+  <text class="txt" x="456" y="131" text-anchor="middle">GPU 0</text>
+  <text class="mono-b" x="456" y="148" text-anchor="middle">[T/2, 全部 H 头]</text>
+
+  <rect class="gpu1" x="544" y="114" width="136" height="42" rx="6"/>
+  <text class="txt" x="612" y="131" text-anchor="middle">GPU 1</text>
+  <text class="mono-o" x="612" y="148" text-anchor="middle">[T/2, 全部 H 头]</text>
+
+  <!-- All-to-All 1 -->
+  <line class="arr-b" x1="432" y1="158" x2="432" y2="196"/>
+  <line class="arr-o" x1="636" y1="158" x2="636" y2="196"/>
+  <line class="arr-b" x1="478" y1="158" x2="590" y2="196"/>
+  <line class="arr-o" x1="590" y1="158" x2="478" y2="196"/>
+  <rect class="pill-o" x="458" y="167" width="152" height="22" rx="11"/>
+  <text class="mono-o" x="534" y="182" text-anchor="middle">All-to-All 换切分维</text>
+
+  <!-- Stage 2: Sharded by Heads H -->
+  <rect class="gpu0-hi" x="388" y="200" width="136" height="46" rx="6"/>
+  <text class="txt" x="456" y="218" text-anchor="middle">GPU 0 本地注意力</text>
+  <text class="mono-b" x="456" y="236" text-anchor="middle">[完整 T, H/2 头]</text>
+
+  <rect class="gpu1-hi" x="544" y="200" width="136" height="46" rx="6"/>
+  <text class="txt" x="612" y="218" text-anchor="middle">GPU 1 本地注意力</text>
+  <text class="mono-o" x="612" y="236" text-anchor="middle">[完整 T, H/2 头]</text>
+
+  <!-- All-to-All 2 -->
+  <line class="arr-g" x1="432" y1="248" x2="432" y2="284"/>
+  <line class="arr-g" x1="636" y1="248" x2="636" y2="284"/>
+  <line class="arr-g" x1="478" y1="248" x2="590" y2="284"/>
+  <line class="arr-g" x1="590" y1="248" x2="478" y2="284"/>
+  <rect class="pill-g" x="458" y="255" width="152" height="22" rx="11"/>
+  <text class="txt-g" x="534" y="270" text-anchor="middle">All-to-All 切回 T/2</text>
+
+  <text class="txt-s" x="388" y="308">• 通信量随序列 T 线性增长，不随 T^2 膨胀</text>
+  <text class="txt-s" x="388" y="328">• 直接复用标准本地 FlashAttention，无环状等待</text>
+  <text class="txt-s" x="388" y="348">• 卡数受注意力头数 H 限制；超限改用 Ring SP</text>
+</svg>

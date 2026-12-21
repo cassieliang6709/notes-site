@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .sec { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .part { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .part-h { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .sched { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .reg { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .core { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .sram { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .l2 { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.2; }
+      .hbm { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .txt-sm { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .txt-body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .txt-red { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .h-blue { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-green { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-amber { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #a16207; }
+      .h-orange { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .pill-txt { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .pill-cn { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .arr { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#ad); }
+    </style>
+    <marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="30">GPU SM 内部 4 分区、Warp 调度与四级存储层级（H100 SXM5）</text>
+  <text class="sub" x="24" y="48">全卡共 132 个 SM，单个 SM 最多驻留 64 个 Warp（每组 32 线程），靠切换就绪 Warp 藏住显存等待</text>
+
+  <!-- Left Panel: Inside 1 SM -->
+  <rect class="panel" x="24" y="64" width="368" height="316" rx="8"/>
+  <text class="sec" x="38" y="86">单个 SM 内部结构（4 个独立计算分区）</text>
+
+  <!-- Partition 0 -->
+  <rect class="part" x="38" y="98" width="162" height="96" rx="6"/>
+  <text class="part-h" x="48" y="115">分区 0</text>
+  <rect class="sched" x="46" y="122" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="119" y="136" text-anchor="middle">Warp 调度器 (32 线程)</text>
+  <rect class="reg" x="46" y="146" width="146" height="19" rx="4"/>
+  <text class="txt-sm" x="119" y="159" text-anchor="middle">寄存器堆 64 KB</text>
+  <rect class="core" x="46" y="169" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="119" y="183" text-anchor="middle">Tensor Core + CUDA 核</text>
+
+  <!-- Partition 1 -->
+  <rect class="part" x="216" y="98" width="162" height="96" rx="6"/>
+  <text class="part-h" x="226" y="115">分区 1</text>
+  <rect class="sched" x="224" y="122" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="297" y="136" text-anchor="middle">Warp 调度器 (32 线程)</text>
+  <rect class="reg" x="224" y="146" width="146" height="19" rx="4"/>
+  <text class="txt-sm" x="297" y="159" text-anchor="middle">寄存器堆 64 KB</text>
+  <rect class="core" x="224" y="169" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="297" y="183" text-anchor="middle">Tensor Core + CUDA 核</text>
+
+  <!-- Partition 2 -->
+  <rect class="part" x="38" y="204" width="162" height="96" rx="6"/>
+  <text class="part-h" x="48" y="221">分区 2</text>
+  <rect class="sched" x="46" y="228" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="119" y="242" text-anchor="middle">Warp 调度器 (32 线程)</text>
+  <rect class="reg" x="46" y="252" width="146" height="19" rx="4"/>
+  <text class="txt-sm" x="119" y="265" text-anchor="middle">寄存器堆 64 KB</text>
+  <rect class="core" x="46" y="275" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="119" y="289" text-anchor="middle">Tensor Core + CUDA 核</text>
+
+  <!-- Partition 3 -->
+  <rect class="part" x="216" y="204" width="162" height="96" rx="6"/>
+  <text class="part-h" x="226" y="221">分区 3</text>
+  <rect class="sched" x="224" y="228" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="297" y="242" text-anchor="middle">Warp 调度器 (32 线程)</text>
+  <rect class="reg" x="224" y="252" width="146" height="19" rx="4"/>
+  <text class="txt-sm" x="297" y="265" text-anchor="middle">寄存器堆 64 KB</text>
+  <rect class="core" x="224" y="275" width="146" height="20" rx="4"/>
+  <text class="txt-sm" x="297" y="289" text-anchor="middle">Tensor Core + CUDA 核</text>
+
+  <!-- Shared SRAM inside SM -->
+  <rect class="sram" x="38" y="310" width="340" height="58" rx="6"/>
+  <text class="h-green" x="208" y="332" text-anchor="middle">片上统一 SRAM：256 KB（4 个分区共享）</text>
+  <text class="txt-body" x="208" y="353" text-anchor="middle">L1 缓存（硬件自动管）+ 共享内存（程序显式管，最多 228 KB）</text>
+
+  <!-- Right Panel: 4-Level Storage Hierarchy -->
+  <rect class="panel" x="412" y="64" width="284" height="316" rx="8"/>
+  <text class="sec" x="426" y="86">四级存储层级（越往上越近越快）</text>
+
+  <!-- Level 1: Registers -->
+  <rect class="reg" x="426" y="98" width="256" height="54" rx="6"/>
+  <text class="h-blue" x="438" y="119">1. 寄存器</text>
+  <rect fill="#2563eb" x="594" y="105" width="78" height="20" rx="10"/>
+  <text class="pill-cn" x="633" y="119" text-anchor="middle">片上最快</text>
+  <text class="txt-body" x="438" y="141">每 SM 256 KB（64K×32 位）· 编译器管</text>
+
+  <line class="arr" x1="554" y1="152" x2="554" y2="165"/>
+
+  <!-- Level 2: L1 / Shared Memory -->
+  <rect class="sram" x="426" y="166" width="256" height="54" rx="6"/>
+  <text class="h-green" x="438" y="187">2. L1 / 共享内存</text>
+  <rect fill="#16a34a" x="594" y="173" width="78" height="20" rx="10"/>
+  <text class="pill-txt" x="633" y="187" text-anchor="middle">~33 TB/s</text>
+  <text class="txt-body" x="438" y="209">每 SM 256 KB · 同块物理 SRAM</text>
+
+  <line class="arr" x1="554" y1="220" x2="554" y2="233"/>
+
+  <!-- Level 3: L2 Cache -->
+  <rect class="l2" x="426" y="234" width="256" height="54" rx="6"/>
+  <text class="h-amber" x="438" y="255">3. L2 缓存</text>
+  <rect fill="#ca8a04" x="594" y="241" width="78" height="20" rx="10"/>
+  <text class="pill-txt" x="633" y="255" text-anchor="middle">~12 TB/s</text>
+  <text class="txt-body" x="438" y="277">全芯片共享 50 MB · 硬件自动管</text>
+
+  <line class="arr" x1="554" y1="288" x2="554" y2="301"/>
+
+  <!-- Level 4: HBM3 -->
+  <rect class="hbm" x="426" y="302" width="256" height="66" rx="6"/>
+  <text class="h-orange" x="438" y="322">4. HBM3 显存</text>
+  <rect fill="#ea580c" x="594" y="308" width="78" height="20" rx="10"/>
+  <text class="pill-txt" x="633" y="322" text-anchor="middle">3.35 TB/s</text>
+  <text class="txt-body" x="438" y="342">芯片旁 80 GB · 程序分配（cudaMalloc）</text>
+  <text class="txt-red" x="438" y="359">读写延迟数百周期，带宽瓶颈所在</text>
+</svg>

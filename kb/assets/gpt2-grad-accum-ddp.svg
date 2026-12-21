@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-bad { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .panel-good { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .h-bad { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-good { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .lane { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .fwd { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .bwd { fill: #e0e7ff; stroke: #6366f1; stroke-width: 1; }
+      .sync-bad { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.1; }
+      .sync-good { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .opt { fill: #fef3c7; stroke: #d97706; stroke-width: 1.1; }
+      .box-t { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .box-r { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+      .box-g { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .mid-bad { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .mid-good { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .note { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .arr-r { stroke: #dc2626; stroke-width: 1.5; fill: none; marker-start: url(#ar-s); marker-end: url(#ar-e); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.8; fill: none; marker-start: url(#ag-s); marker-end: url(#ag-e); }
+    </style>
+    <marker id="ar-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#dc2626"/></marker>
+    <marker id="ar-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M10 1L2 5L10 9Z" fill="#dc2626"/></marker>
+    <marker id="ag-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ag-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 1L2 5L10 9Z" fill="#16a34a"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="395" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="30">梯度累积（A = 4）与 8 卡 DDP 同步时序对照</text>
+  <text class="sub" x="24" y="48">目标全局批次 524,288 token（B = 16, T = 1024, P = 8），每卡连算 4 次微批次再做 1 次参数更新</text>
+
+  <!-- TOP PANEL: Naive DDP (sync every microstep) -->
+  <rect class="panel-bad" x="24" y="64" width="672" height="142" rx="8"/>
+  <text class="h-bad" x="38" y="84">默认 DDP：每次微步反向都做全量 All-Reduce（4 次通信，前 3 次多余）</text>
+
+  <!-- Lane labels -->
+  <text class="lane" x="38" y="114">GPU 0</text>
+  <text class="lane" x="38" y="170">GPU 7</text>
+
+  <!-- Microstep 1 (x=88..214) -->
+  <rect class="fwd" x="88" y="96" width="34" height="24" rx="4"/><text class="box-t" x="105" y="112" text-anchor="middle">F1</text>
+  <rect class="bwd" x="124" y="96" width="44" height="24" rx="4"/><text class="box-t" x="146" y="112" text-anchor="middle">B1</text>
+  <rect class="sync-bad" x="170" y="96" width="44" height="24" rx="4"/><text class="box-r" x="192" y="112" text-anchor="middle">Sync</text>
+
+  <rect class="fwd" x="88" y="152" width="34" height="24" rx="4"/><text class="box-t" x="105" y="168" text-anchor="middle">F1</text>
+  <rect class="bwd" x="124" y="152" width="44" height="24" rx="4"/><text class="box-t" x="146" y="168" text-anchor="middle">B1</text>
+  <rect class="sync-bad" x="170" y="152" width="44" height="24" rx="4"/><text class="box-r" x="192" y="168" text-anchor="middle">Sync</text>
+  <line class="arr-r" x1="192" y1="122" x2="192" y2="150"/>
+
+  <!-- Microstep 2 (x=222..348) -->
+  <rect class="fwd" x="222" y="96" width="34" height="24" rx="4"/><text class="box-t" x="239" y="112" text-anchor="middle">F2</text>
+  <rect class="bwd" x="258" y="96" width="44" height="24" rx="4"/><text class="box-t" x="280" y="112" text-anchor="middle">B2</text>
+  <rect class="sync-bad" x="304" y="96" width="44" height="24" rx="4"/><text class="box-r" x="326" y="112" text-anchor="middle">Sync</text>
+
+  <rect class="fwd" x="222" y="152" width="34" height="24" rx="4"/><text class="box-t" x="239" y="168" text-anchor="middle">F2</text>
+  <rect class="bwd" x="258" y="152" width="44" height="24" rx="4"/><text class="box-t" x="280" y="168" text-anchor="middle">B2</text>
+  <rect class="sync-bad" x="304" y="152" width="44" height="24" rx="4"/><text class="box-r" x="326" y="168" text-anchor="middle">Sync</text>
+  <line class="arr-r" x1="326" y1="122" x2="326" y2="150"/>
+
+  <!-- Microstep 3 (x=356..482) -->
+  <rect class="fwd" x="356" y="96" width="34" height="24" rx="4"/><text class="box-t" x="373" y="112" text-anchor="middle">F3</text>
+  <rect class="bwd" x="392" y="96" width="44" height="24" rx="4"/><text class="box-t" x="414" y="112" text-anchor="middle">B3</text>
+  <rect class="sync-bad" x="438" y="96" width="44" height="24" rx="4"/><text class="box-r" x="460" y="112" text-anchor="middle">Sync</text>
+
+  <rect class="fwd" x="356" y="152" width="34" height="24" rx="4"/><text class="box-t" x="373" y="168" text-anchor="middle">F3</text>
+  <rect class="bwd" x="392" y="152" width="44" height="24" rx="4"/><text class="box-t" x="414" y="168" text-anchor="middle">B3</text>
+  <rect class="sync-bad" x="438" y="152" width="44" height="24" rx="4"/><text class="box-r" x="460" y="168" text-anchor="middle">Sync</text>
+  <line class="arr-r" x1="460" y1="122" x2="460" y2="150"/>
+
+  <!-- Microstep 4 (x=490..616) -->
+  <rect class="fwd" x="490" y="96" width="34" height="24" rx="4"/><text class="box-t" x="507" y="112" text-anchor="middle">F4</text>
+  <rect class="bwd" x="526" y="96" width="44" height="24" rx="4"/><text class="box-t" x="548" y="112" text-anchor="middle">B4</text>
+  <rect class="sync-bad" x="572" y="96" width="44" height="24" rx="4"/><text class="box-r" x="594" y="112" text-anchor="middle">Sync</text>
+
+  <rect class="fwd" x="490" y="152" width="34" height="24" rx="4"/><text class="box-t" x="507" y="168" text-anchor="middle">F4</text>
+  <rect class="bwd" x="526" y="152" width="44" height="24" rx="4"/><text class="box-t" x="548" y="168" text-anchor="middle">B4</text>
+  <rect class="sync-bad" x="572" y="152" width="44" height="24" rx="4"/><text class="box-r" x="594" y="168" text-anchor="middle">Sync</text>
+  <line class="arr-r" x1="594" y1="122" x2="594" y2="150"/>
+
+  <!-- Opt step -->
+  <rect class="opt" x="624" y="96" width="54" height="24" rx="4"/><text class="box-t" x="651" y="112" text-anchor="middle">Step</text>
+  <rect class="opt" x="624" y="152" width="54" height="24" rx="4"/><text class="box-t" x="651" y="168" text-anchor="middle">Step</text>
+
+  <!-- Top panel summary pill in middle channel -->
+  <rect x="205" y="126" width="110" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="mid-bad" x="260" y="140" text-anchor="middle">每步都卡通信</text>
+  <text class="note" x="38" y="196">前 3 次微步尚未更新参数，重复同步梯度既浪费互联带宽又拉长总步时</text>
+
+  <!-- BOTTOM PANEL: Deferred sync (sync only on microstep 4) -->
+  <rect class="panel-good" x="24" y="218" width="672" height="148" rx="8"/>
+  <text class="h-good" x="38" y="238">延迟同步：前 3 次微步仅本地累加梯度，第 4 次微步反向同步 1 次并按桶重叠通信</text>
+
+  <!-- Lane labels -->
+  <text class="lane" x="38" y="268">GPU 0</text>
+  <text class="lane" x="38" y="328">GPU 7</text>
+
+  <!-- Microstep 1 (no sync): x=88..170 -->
+  <rect class="fwd" x="88" y="250" width="34" height="24" rx="4"/><text class="box-t" x="105" y="266" text-anchor="middle">F1</text>
+  <rect class="bwd" x="124" y="250" width="46" height="24" rx="4"/><text class="box-t" x="147" y="266" text-anchor="middle">B1 累</text>
+  <rect class="fwd" x="88" y="310" width="34" height="24" rx="4"/><text class="box-t" x="105" y="326" text-anchor="middle">F1</text>
+  <rect class="bwd" x="124" y="310" width="46" height="24" rx="4"/><text class="box-t" x="147" y="326" text-anchor="middle">B1 累</text>
+
+  <!-- Microstep 2 (no sync): x=178..260 -->
+  <rect class="fwd" x="178" y="250" width="34" height="24" rx="4"/><text class="box-t" x="195" y="266" text-anchor="middle">F2</text>
+  <rect class="bwd" x="214" y="250" width="46" height="24" rx="4"/><text class="box-t" x="237" y="266" text-anchor="middle">B2 累</text>
+  <rect class="fwd" x="178" y="310" width="34" height="24" rx="4"/><text class="box-t" x="195" y="326" text-anchor="middle">F2</text>
+  <rect class="bwd" x="214" y="310" width="46" height="24" rx="4"/><text class="box-t" x="237" y="326" text-anchor="middle">B2 累</text>
+
+  <!-- Microstep 3 (no sync): x=268..350 -->
+  <rect class="fwd" x="268" y="250" width="34" height="24" rx="4"/><text class="box-t" x="285" y="266" text-anchor="middle">F3</text>
+  <rect class="bwd" x="304" y="250" width="46" height="24" rx="4"/><text class="box-t" x="327" y="266" text-anchor="middle">B3 累</text>
+  <rect class="fwd" x="268" y="310" width="34" height="24" rx="4"/><text class="box-t" x="285" y="326" text-anchor="middle">F3</text>
+  <rect class="bwd" x="304" y="310" width="46" height="24" rx="4"/><text class="box-t" x="327" y="326" text-anchor="middle">B3 累</text>
+
+  <!-- Mid-channel pill for microsteps 1-3 -->
+  <rect x="108" y="282" width="222" height="20" rx="4" fill="#ffffff" opacity="0.92" stroke="#bbf7d0" stroke-width="1"/>
+  <text class="mid-good" x="219" y="296" text-anchor="middle">no_sync()：前 3 步零跨卡通信</text>
+
+  <!-- Microstep 4 (sync enabled): x=358..480 -->
+  <rect class="fwd" x="358" y="250" width="34" height="24" rx="4"/><text class="box-t" x="375" y="266" text-anchor="middle">F4</text>
+  <rect class="sync-good" x="394" y="250" width="86" height="24" rx="4"/><text class="box-g" x="437" y="266" text-anchor="middle">B4 + Sync</text>
+
+  <rect class="fwd" x="358" y="310" width="34" height="24" rx="4"/><text class="box-t" x="375" y="326" text-anchor="middle">F4</text>
+  <rect class="sync-good" x="394" y="310" width="86" height="24" rx="4"/><text class="box-g" x="437" y="326" text-anchor="middle">B4 + Sync</text>
+
+  <!-- Single sync vertical arrow -->
+  <line class="arr-g" x1="437" y1="276" x2="437" y2="308"/>
+  <rect x="446" y="282" width="82" height="20" rx="4" fill="#ffffff" opacity="0.94"/>
+  <text class="mid-good" x="487" y="296" text-anchor="middle">仅同步 1 次</text>
+
+  <!-- Opt step -->
+  <rect class="opt" x="488" y="250" width="54" height="24" rx="4"/><text class="box-t" x="515" y="266" text-anchor="middle">Step</text>
+  <rect class="opt" x="488" y="310" width="54" height="24" rx="4"/><text class="box-t" x="515" y="326" text-anchor="middle">Step</text>
+
+  <!-- Saved time callout box -->
+  <rect x="554" y="250" width="128" height="84" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text class="h-good" x="618" y="274" text-anchor="middle">省掉 3 次同步</text>
+  <text class="note" x="618" y="296" text-anchor="middle">每微步损失先 ÷ A</text>
+  <text class="note" x="618" y="315" text-anchor="middle">All-Reduce 自动 ÷ P</text>
+
+  <!-- Bottom note inside panel -->
+  <text class="note" x="38" y="356">关键细节：require_backward_grad_sync 在前向阶段就会生效，必须在第 4 次微步进入前向之前切换</text>
+
+  <!-- Footer -->
+  <text class="foot" x="24" y="384">图例：F = Forward 前向，B = Backward 反向，Sync = 跨卡梯度 All-Reduce，Step = 全局梯度裁剪与 AdamW 更新</text>
+</svg>

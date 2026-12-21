@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-plain { fill: #fff7f7; stroke: #fecaca; stroke-width: 1.3; }
+      .panel-res { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .h-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .box-node { fill: #ffffff; stroke: #64748b; stroke-width: 1.2; }
+      .box-layer-r { fill: #ffffff; stroke: #ef4444; stroke-width: 1.2; }
+      .box-layer-b { fill: #ffffff; stroke: #2563eb; stroke-width: 1.2; }
+      .box-loss { fill: #f8fafc; stroke: #475569; stroke-width: 1.3; }
+      .plus-circle { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
+      .txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-r { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+      .mono-g { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .badge-r { fill: #fee2e2; stroke: #fca5a5; stroke-width: 1; }
+      .badge-g { fill: #dcfce7; stroke: #86efac; stroke-width: 1; }
+      .pill-r { fill: #ffffff; stroke: #fca5a5; stroke-width: 1.1; }
+      .pill-g { fill: #ffffff; stroke: #86efac; stroke-width: 1.1; }
+      .pill-txt-r { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .pill-txt-g { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .fwd { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#arr-s); }
+      .fwd-b { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#arr-b); }
+      .fwd-branch { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#arr-s); }
+      .dots { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+    </style>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ef4444"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="395" rx="10"/>
+  <text class="title" x="24" y="28">深层网络梯度消失 vs 残差跳连（x + F(x)）梯度直通</text>
+  <text class="sub" x="24" y="46">50 层网络反向传播对照：普通堆叠连乘权重逐步衰减，残差恒等分支保留直达第 1 层的通路</text>
+
+  <!-- TOP PANEL: Plain Deep Network -->
+  <rect class="panel-plain" x="24" y="60" width="672" height="134" rx="8"/>
+  <text class="h-red" x="40" y="82">普通深层网络：h(l+1) = F(h(l))</text>
+  <rect class="badge-r" x="464" y="67" width="216" height="22" rx="11"/>
+  <text class="mono-r" x="572" y="82" text-anchor="middle">50 层第 1 层梯度范数：1.12e-02</text>
+
+  <!-- Plain forward nodes -->
+  <rect class="box-node" x="40" y="102" width="46" height="32" rx="6"/>
+  <text class="mono" x="63" y="122" text-anchor="middle">h0</text>
+  <line class="fwd" x1="86" y1="118" x2="118" y2="118"/>
+
+  <rect class="box-layer-r" x="122" y="102" width="106" height="32" rx="6"/>
+  <text class="txt" x="175" y="122" text-anchor="middle">第 1 层  W1</text>
+  <line class="fwd" x1="228" y1="118" x2="256" y2="118"/>
+
+  <rect class="box-layer-r" x="260" y="102" width="106" height="32" rx="6"/>
+  <text class="txt" x="313" y="122" text-anchor="middle">第 2 层  W2</text>
+
+  <text class="dots" x="394" y="123" text-anchor="middle">...</text>
+
+  <rect class="box-layer-r" x="422" y="102" width="114" height="32" rx="6"/>
+  <text class="txt" x="479" y="122" text-anchor="middle">第 50 层  W50</text>
+  <line class="fwd" x1="536" y1="118" x2="586" y2="118"/>
+
+  <rect class="box-loss" x="590" y="102" width="90" height="32" rx="6"/>
+  <text class="mono" x="635" y="122" text-anchor="middle">Loss</text>
+
+  <!-- Plain backward fading path -->
+  <path d="M 635 134 L 635 164 L 479 164" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/>
+  <line x1="479" y1="164" x2="313" y2="164" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5 3" opacity="0.75"/>
+  <line x1="313" y1="164" x2="175" y2="164" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.58"/>
+  <path d="M 175 164 L 63 164 L 63 138" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.5" fill="none" marker-end="url(#arr-r)"/>
+
+  <rect class="pill-r" x="195" y="152" width="330" height="24" rx="12"/>
+  <text class="pill-txt-r" x="360" y="168" text-anchor="middle">反向梯度逐层连乘 50 个雅可比矩阵：信号一路变弱</text>
+
+  <!-- BOTTOM PANEL: ResNet + Pre-Norm -->
+  <rect class="panel-res" x="24" y="206" width="672" height="172" rx="8"/>
+  <text class="h-blue" x="40" y="228">残差网络（含 Pre-Norm）：h(l+1) = h(l) + F(Norm(h(l)))</text>
+  <rect class="badge-g" x="464" y="213" width="216" height="22" rx="11"/>
+  <text class="mono-g" x="572" y="228" text-anchor="middle">50 层第 1 层梯度范数：5.39e+00</text>
+
+  <!-- Green backward gradient highway above skip line -->
+  <path d="M 653 276 L 653 256 L 62 256 L 62 272" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 3" fill="none" marker-end="url(#arr-g)"/>
+  <rect class="pill-g" x="166" y="244" width="388" height="24" rx="12"/>
+  <text class="pill-txt-g" x="360" y="260" text-anchor="middle">反向梯度经恒等项 I（∂h(l+1)/∂h(l) = I + ∂F/∂h）直达第 1 层</text>
+
+  <!-- Forward identity skip highway -->
+  <rect class="box-node" x="40" y="276" width="44" height="32" rx="6"/>
+  <text class="mono" x="62" y="296" text-anchor="middle">h0</text>
+
+  <line class="fwd-b" x1="84" y1="292" x2="218" y2="292"/>
+  <circle class="plus-circle" cx="234" cy="292" r="12"/>
+  <text class="h-blue" x="234" y="297" text-anchor="middle">+</text>
+
+  <line class="fwd-b" x1="246" y1="292" x2="374" y2="292"/>
+  <circle class="plus-circle" cx="390" cy="292" r="12"/>
+  <text class="h-blue" x="390" y="297" text-anchor="middle">+</text>
+
+  <text class="dots" x="420" y="297" text-anchor="middle">...</text>
+
+  <line class="fwd-b" x1="438" y1="292" x2="566" y2="292"/>
+  <circle class="plus-circle" cx="582" cy="292" r="12"/>
+  <text class="h-blue" x="582" y="297" text-anchor="middle">+</text>
+
+  <line class="fwd-b" x1="594" y1="292" x2="622" y2="292"/>
+  <rect class="box-loss" x="626" y="276" width="54" height="32" rx="6"/>
+  <text class="mono" x="653" y="296" text-anchor="middle">Loss</text>
+
+  <!-- Residual branch 1 -->
+  <circle cx="104" cy="292" r="3" fill="#2563eb"/>
+  <path class="fwd-branch" d="M 104 292 L 104 342 L 118 342"/>
+  <rect class="box-layer-b" x="122" y="326" width="92" height="32" rx="6"/>
+  <text class="mono" x="168" y="346" text-anchor="middle">Norm → F1</text>
+  <path class="fwd-branch" d="M 214 342 L 234 342 L 234 308"/>
+
+  <!-- Residual branch 2 -->
+  <circle cx="260" cy="292" r="3" fill="#2563eb"/>
+  <path class="fwd-branch" d="M 260 292 L 260 342 L 274 342"/>
+  <rect class="box-layer-b" x="278" y="326" width="92" height="32" rx="6"/>
+  <text class="mono" x="324" y="346" text-anchor="middle">Norm → F2</text>
+  <path class="fwd-branch" d="M 370 342 L 390 342 L 390 308"/>
+
+  <!-- Residual branch 50 -->
+  <circle cx="448" cy="292" r="3" fill="#2563eb"/>
+  <path class="fwd-branch" d="M 448 292 L 448 342 L 462 342"/>
+  <rect class="box-layer-b" x="466" y="326" width="94" height="32" rx="6"/>
+  <text class="mono" x="513" y="346" text-anchor="middle">Norm → F50</text>
+  <path class="fwd-branch" d="M 560 342 L 582 342 L 582 308"/>
+</svg>

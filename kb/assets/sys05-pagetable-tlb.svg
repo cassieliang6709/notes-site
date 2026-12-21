@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .sec-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .sec-green { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .sec-red { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .va-vpn { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.2; }
+      .va-off { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.2; }
+      .tlb-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .pa-panel { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }
+      .pa-ppn { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .walk-panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .pt-box { fill: #ffffff; stroke: #3b82f6; stroke-width: 1.2; }
+      .pt-leaf { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .cr3-box { fill: #e2e8f0; stroke: #64748b; stroke-width: 1.2; }
+      .fault-panel { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+      .txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-sm { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt-m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .txt-mb { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .txt-mo { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .txt-g { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .txt-r { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .txt-o { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .arr-b { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.7; fill: none; marker-end: url(#ag); }
+      .arr-o { stroke: #ea580c; stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+      .arr-r { stroke: #dc2626; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+      .arr-dash { stroke: #2563eb; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; marker-end: url(#ab); }
+      .arr-s { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#as); }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#ea580c"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#dc2626"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="395" rx="10"/>
+  <text class="title" x="24" y="28">虚拟地址翻译：TLB 快表、四级页表与缺页中断（x86-64，4 KiB 页）</text>
+  <text class="sub" x="24" y="46">CPU 发出 48 位虚拟地址，优先查片上 TLB；未命中时硬件遍历四级页表并回填 TLB，无效或越权触发缺页中断</text>
+
+  <!-- Row 1: 48-bit Virtual Address -->
+  <rect class="va-vpn" x="24" y="60" width="108" height="38" rx="5"/>
+  <text class="txt-m" x="78" y="76" text-anchor="middle">VPN3 · 9 位</text>
+  <text class="txt-mb" x="78" y="91" text-anchor="middle">bit 47..39</text>
+
+  <rect class="va-vpn" x="136" y="60" width="108" height="38" rx="5"/>
+  <text class="txt-m" x="190" y="76" text-anchor="middle">VPN2 · 9 位</text>
+  <text class="txt-mb" x="190" y="91" text-anchor="middle">bit 38..30</text>
+
+  <rect class="va-vpn" x="248" y="60" width="108" height="38" rx="5"/>
+  <text class="txt-m" x="302" y="76" text-anchor="middle">VPN1 · 9 位</text>
+  <text class="txt-mb" x="302" y="91" text-anchor="middle">bit 29..21</text>
+
+  <rect class="va-vpn" x="360" y="60" width="108" height="38" rx="5"/>
+  <text class="txt-m" x="414" y="76" text-anchor="middle">VPN0 · 9 位</text>
+  <text class="txt-mb" x="414" y="91" text-anchor="middle">bit 20..12</text>
+
+  <rect class="va-off" x="546" y="60" width="150" height="38" rx="5"/>
+  <text class="txt-m" x="621" y="76" text-anchor="middle">Offset · 12 位</text>
+  <text class="txt-mo" x="621" y="91" text-anchor="middle">页内偏移（原样保留）</text>
+
+  <!-- VPN bracket -->
+  <path d="M24 103 L24 109 L468 109 L468 103" stroke="#93c5fd" stroke-width="1.3" fill="none"/>
+  <rect fill="#ffffff" x="186" y="100" width="120" height="17" rx="4"/>
+  <text class="txt-mb" x="246" y="112" text-anchor="middle">36 位虚拟页号 (VPN)</text>
+
+  <!-- Arrow from VPN bracket to TLB -->
+  <path class="arr-b" d="M121 109 L121 131"/>
+
+  <!-- Arrow from Offset straight down to PA -->
+  <path class="arr-o" d="M621 98 L621 131"/>
+  <rect fill="#fff7ed" stroke="#fdba74" stroke-width="1" x="587" y="106" width="68" height="18" rx="9"/>
+  <text class="txt-o" x="621" y="119" text-anchor="middle">原样拼接</text>
+
+  <!-- Row 2: TLB & Physical Address -->
+  <rect class="tlb-box" x="24" y="134" width="194" height="66" rx="8"/>
+  <text class="sec-blue" x="121" y="155" text-anchor="middle">TLB 快表（VPN → PTE）</text>
+  <text class="txt" x="121" y="173" text-anchor="middle">MMU 片上组/全相联缓存</text>
+  <text class="txt-sm" x="121" y="189" text-anchor="middle">命中与 L1 缓存并行完成</text>
+
+  <!-- TLB Hit arrow to PA -->
+  <path class="arr-g" d="M218 167 L419 167"/>
+  <rect fill="#f0fdf4" stroke="#86efac" stroke-width="1" x="251" y="156" width="136" height="22" rx="11"/>
+  <text class="txt-g" x="319" y="171" text-anchor="middle">TLB 命中（快路径）</text>
+
+  <!-- Physical Address panel -->
+  <rect class="pa-panel" x="422" y="134" width="274" height="66" rx="8"/>
+  <text class="sec-green" x="434" y="152">物理地址（PA）→ 访问物理页框</text>
+  <rect class="pa-ppn" x="434" y="160" width="114" height="30" rx="5"/>
+  <text class="txt-m" x="491" y="179" text-anchor="middle">PPN 物理页号</text>
+  <rect class="va-off" x="554" y="160" width="130" height="30" rx="5"/>
+  <text class="txt-m" x="619" y="179" text-anchor="middle">Offset 12 位</text>
+
+  <!-- Row 3: Page Table Walk (left) & Page Fault (right) -->
+  <rect class="walk-panel" x="24" y="242" width="452" height="134" rx="8"/>
+  <text class="sec" x="36" y="261">四级页表遍历（硬件按 CR3 根基址逐级访存）</text>
+
+  <!-- CR3 + L4 + L3 + L2 + L1 -->
+  <rect class="cr3-box" x="36" y="280" width="48" height="34" rx="5"/>
+  <text class="txt-m" x="60" y="301" text-anchor="middle">CR3</text>
+  <path class="arr-s" d="M84 297 L98 297"/>
+
+  <rect class="pt-box" x="100" y="274" width="76" height="46" rx="5"/>
+  <text class="txt-m" x="138" y="293" text-anchor="middle">L4 表</text>
+  <text class="txt-mb" x="138" y="310" text-anchor="middle">索引 VPN3</text>
+  <path class="arr-s" d="M176 297 L188 297"/>
+
+  <rect class="pt-box" x="190" y="274" width="76" height="46" rx="5"/>
+  <text class="txt-m" x="228" y="293" text-anchor="middle">L3 表</text>
+  <text class="txt-mb" x="228" y="310" text-anchor="middle">索引 VPN2</text>
+  <path class="arr-s" d="M266 297 L278 297"/>
+
+  <rect class="pt-box" x="280" y="274" width="76" height="46" rx="5"/>
+  <text class="txt-m" x="318" y="293" text-anchor="middle">L2 表</text>
+  <text class="txt-mb" x="318" y="310" text-anchor="middle">索引 VPN1</text>
+  <path class="arr-s" d="M356 297 L368 297"/>
+
+  <rect class="pt-leaf" x="370" y="274" width="94" height="46" rx="5"/>
+  <text class="txt-m" x="417" y="293" text-anchor="middle">L1 → PTE</text>
+  <text class="txt-mb" x="417" y="310" text-anchor="middle">PPN + V/R/W/U</text>
+
+  <text class="txt-sm" x="36" y="342">空洞区域在上层表 V = 0，整棵子树不分配内存；2 MiB 大页在 L2 直接给出 PPN</text>
+  <text class="txt-sm" x="36" y="361">RISC-V Sv39 思路相同：satp 指向 3 级页表，每级 512 项 × 8 字节 = 4 KiB</text>
+
+  <!-- TLB Miss arrow down to Page Walk -->
+  <path class="arr-o" d="M90 200 L90 239"/>
+  <rect fill="#fff7ed" stroke="#fdba74" stroke-width="1" x="44" y="210" width="92" height="20" rx="10"/>
+  <text class="txt-o" x="90" y="224" text-anchor="middle">TLB 未命中</text>
+
+  <!-- Valid PTE upward arrow to PA + dashed refill to TLB -->
+  <path class="arr-g" d="M444 274 L444 203"/>
+  <rect fill="#f0fdf4" stroke="#86efac" stroke-width="1" x="374" y="210" width="140" height="20" rx="10"/>
+  <text class="txt-g" x="444" y="224" text-anchor="middle">V=1 有权限：取 PPN</text>
+
+  <path class="arr-dash" d="M374 220 L192 220 L192 203"/>
+  <rect fill="#ffffff" x="252" y="207" width="60" height="16" rx="4"/>
+  <text class="txt-mb" x="282" y="219" text-anchor="middle">回填 TLB</text>
+
+  <!-- Arrow from L1 PTE to Page Fault -->
+  <path class="arr-r" d="M464 297 L499 297"/>
+
+  <!-- Page Fault panel -->
+  <rect class="fault-panel" x="502" y="242" width="194" height="134" rx="8"/>
+  <text class="sec-red" x="514" y="262">缺页中断（V=0 或越权）</text>
+
+  <text class="txt" x="514" y="284">1. 查 VMA 合法未分配：</text>
+  <text class="txt-sm" x="526" y="300">分配物理页 / 读盘并写 PTE</text>
+  <text class="txt-g" x="526" y="316">返回后重跑出错指令</text>
+
+  <line x1="514" y1="327" x2="684" y2="327" stroke="#fecaca" stroke-width="1"/>
+
+  <text class="txt" x="514" y="344">2. 非法地址或写只读页：</text>
+  <text class="txt-r" x="526" y="361">内核发 SIGSEGV 终止进程</text>
+</svg>

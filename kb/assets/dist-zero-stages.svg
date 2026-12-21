@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .col-h { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .stage { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .stage-sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .gpu { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .gpu-fsdp { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+      .bar-p { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .bar-g { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .bar-s { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .bar-empty { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 2; }
+      .lbl-p { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .lbl-g { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .lbl-s { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .metric-box { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .metric-hi { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .metric-red { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+      .metric-green { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .metric-sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .leg-txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .foot { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="404" rx="10"/>
+  <text class="title" x="24" y="29">DDP 与 ZeRO-1 / ZeRO-2 / ZeRO-3（FSDP）四卡显存分片对比</text>
+  <text class="sub" x="24" y="47">混合精度 + AdamW 单参数占 16 字节：BF16 参数 2B + 梯度 2B + FP32 优化器状态 12B</text>
+
+  <!-- Legend -->
+  <rect class="bar-p" x="24" y="59" width="14" height="12" rx="3"/>
+  <text class="leg-txt" x="43" y="69">参数 P（2B/参）</text>
+  <rect class="bar-g" x="150" y="59" width="14" height="12" rx="3"/>
+  <text class="leg-txt" x="169" y="69">梯度 G（2B/参）</text>
+  <rect class="bar-s" x="276" y="59" width="14" height="12" rx="3"/>
+  <text class="leg-txt" x="295" y="69">优化器状态 S（12B/参）</text>
+  <rect class="bar-empty" x="444" y="59" width="14" height="12" rx="3"/>
+  <text class="leg-txt" x="463" y="69">分片到其他卡（本卡不存）</text>
+
+  <!-- Column headers -->
+  <text class="col-h" x="24" y="96">切分阶段</text>
+  <text class="col-h" x="174" y="96" text-anchor="middle">GPU 0</text>
+  <text class="col-h" x="286" y="96" text-anchor="middle">GPU 1</text>
+  <text class="col-h" x="398" y="96" text-anchor="middle">GPU 2</text>
+  <text class="col-h" x="510" y="96" text-anchor="middle">GPU 3</text>
+  <text class="col-h" x="634" y="96" text-anchor="middle">每卡静态状态 / 通信</text>
+
+  <!-- ROW 0: DDP (y=106..164) -->
+  <text class="stage" x="24" y="131">DDP 基准</text>
+  <text class="stage-sub" x="24" y="148">全量复制</text>
+
+  <g transform="translate(122,106)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-s" x="6" y="38" width="92" height="14" rx="3"/><text class="lbl-s" x="52" y="49" text-anchor="middle">完整 S</text>
+  </g>
+  <g transform="translate(234,106)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-s" x="6" y="38" width="92" height="14" rx="3"/><text class="lbl-s" x="52" y="49" text-anchor="middle">完整 S</text>
+  </g>
+  <g transform="translate(346,106)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-s" x="6" y="38" width="92" height="14" rx="3"/><text class="lbl-s" x="52" y="49" text-anchor="middle">完整 S</text>
+  </g>
+  <g transform="translate(458,106)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-s" x="6" y="38" width="92" height="14" rx="3"/><text class="lbl-s" x="52" y="49" text-anchor="middle">完整 S</text>
+  </g>
+  <g transform="translate(572,106)">
+    <rect class="metric-box" width="124" height="58" rx="6"/>
+    <text class="metric-red" x="62" y="26" text-anchor="middle">16.0 B/参</text>
+    <text class="metric-sub" x="62" y="45" text-anchor="middle">通信 2Ψ（无缩减）</text>
+  </g>
+
+  <!-- ROW 1: ZeRO-1 (y=174..232) -->
+  <text class="stage" x="24" y="199">ZeRO-1</text>
+  <text class="stage-sub" x="24" y="216">切优化器 S</text>
+
+  <g transform="translate(122,174)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="6" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="17.5" y="49" text-anchor="middle">S0</text>
+  </g>
+  <g transform="translate(234,174)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="29" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="40.5" y="49" text-anchor="middle">S1</text>
+  </g>
+  <g transform="translate(346,174)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="52" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="63.5" y="49" text-anchor="middle">S2</text>
+  </g>
+  <g transform="translate(458,174)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-g" x="6" y="22" width="92" height="13" rx="3"/><text class="lbl-g" x="52" y="32" text-anchor="middle">完整 G</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="75" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="86.5" y="49" text-anchor="middle">S3</text>
+  </g>
+  <g transform="translate(572,174)">
+    <rect class="metric-box" width="124" height="58" rx="6"/>
+    <text class="metric-hi" x="62" y="26" text-anchor="middle">7.0 B/参</text>
+    <text class="metric-sub" x="62" y="45" text-anchor="middle">通信 2Ψ（同 DDP）</text>
+  </g>
+
+  <!-- ROW 2: ZeRO-2 (y=242..300) -->
+  <text class="stage" x="24" y="267">ZeRO-2</text>
+  <text class="stage-sub" x="24" y="284">再切梯度 G</text>
+
+  <g transform="translate(122,242)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="6" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="17.5" y="32" text-anchor="middle">G0</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="6" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="17.5" y="49" text-anchor="middle">S0</text>
+  </g>
+  <g transform="translate(234,242)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="29" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="40.5" y="32" text-anchor="middle">G1</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="29" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="40.5" y="49" text-anchor="middle">S1</text>
+  </g>
+  <g transform="translate(346,242)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="52" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="63.5" y="32" text-anchor="middle">G2</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="52" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="63.5" y="49" text-anchor="middle">S2</text>
+  </g>
+  <g transform="translate(458,242)">
+    <rect class="gpu" width="104" height="58" rx="6"/>
+    <rect class="bar-p" x="6" y="6" width="92" height="13" rx="3"/><text class="lbl-p" x="52" y="16" text-anchor="middle">完整 P</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="75" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="86.5" y="32" text-anchor="middle">G3</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="75" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="86.5" y="49" text-anchor="middle">S3</text>
+  </g>
+  <g transform="translate(572,242)">
+    <rect class="metric-box" width="124" height="58" rx="6"/>
+    <text class="metric-hi" x="62" y="26" text-anchor="middle">5.5 B/参</text>
+    <text class="metric-sub" x="62" y="45" text-anchor="middle">通信 2Ψ（同 DDP）</text>
+  </g>
+
+  <!-- ROW 3: ZeRO-3 / FSDP (y=310..368) -->
+  <text class="stage" x="24" y="335">ZeRO-3</text>
+  <text class="stage-sub" x="24" y="352">FSDP 全分片</text>
+
+  <g transform="translate(122,310)">
+    <rect class="gpu-fsdp" width="104" height="58" rx="6"/>
+    <rect class="bar-empty" x="6" y="6" width="92" height="13" rx="3"/>
+    <rect class="bar-p" x="6" y="6" width="23" height="13" rx="3"/><text class="lbl-p" x="17.5" y="16" text-anchor="middle">P0</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="6" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="17.5" y="32" text-anchor="middle">G0</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="6" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="17.5" y="49" text-anchor="middle">S0</text>
+  </g>
+  <g transform="translate(234,310)">
+    <rect class="gpu-fsdp" width="104" height="58" rx="6"/>
+    <rect class="bar-empty" x="6" y="6" width="92" height="13" rx="3"/>
+    <rect class="bar-p" x="29" y="6" width="23" height="13" rx="3"/><text class="lbl-p" x="40.5" y="16" text-anchor="middle">P1</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="29" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="40.5" y="32" text-anchor="middle">G1</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="29" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="40.5" y="49" text-anchor="middle">S1</text>
+  </g>
+  <g transform="translate(346,310)">
+    <rect class="gpu-fsdp" width="104" height="58" rx="6"/>
+    <rect class="bar-empty" x="6" y="6" width="92" height="13" rx="3"/>
+    <rect class="bar-p" x="52" y="6" width="23" height="13" rx="3"/><text class="lbl-p" x="63.5" y="16" text-anchor="middle">P2</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="52" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="63.5" y="32" text-anchor="middle">G2</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="52" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="63.5" y="49" text-anchor="middle">S2</text>
+  </g>
+  <g transform="translate(458,310)">
+    <rect class="gpu-fsdp" width="104" height="58" rx="6"/>
+    <rect class="bar-empty" x="6" y="6" width="92" height="13" rx="3"/>
+    <rect class="bar-p" x="75" y="6" width="23" height="13" rx="3"/><text class="lbl-p" x="86.5" y="16" text-anchor="middle">P3</text>
+    <rect class="bar-empty" x="6" y="22" width="92" height="13" rx="3"/>
+    <rect class="bar-g" x="75" y="22" width="23" height="13" rx="3"/><text class="lbl-g" x="86.5" y="32" text-anchor="middle">G3</text>
+    <rect class="bar-empty" x="6" y="38" width="92" height="14" rx="3"/>
+    <rect class="bar-s" x="75" y="38" width="23" height="14" rx="3"/><text class="lbl-s" x="86.5" y="49" text-anchor="middle">S3</text>
+  </g>
+  <g transform="translate(572,310)">
+    <rect class="metric-box" width="124" height="58" rx="6"/>
+    <text class="metric-green" x="62" y="26" text-anchor="middle">4.0 B/参</text>
+    <text class="metric-sub" x="62" y="45" text-anchor="middle">通信 3Ψ（预取重叠）</text>
+  </g>
+
+  <!-- Footer -->
+  <text class="foot" x="24" y="389">注：Ψ 为总参数字节数；64 卡跑 7.5B 模型时，每卡静态状态从 DDP 的 120 GB 线性压到 ZeRO-3 的 1.9 GB（激活仍不切）。</text>
+</svg>

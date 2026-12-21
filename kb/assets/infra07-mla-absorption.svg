@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .strip-warn { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .strip-ok { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .lane-blue { fill: #f8fafc; stroke: #93c5fd; stroke-width: 1.2; }
+      .lane-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+      .h-orange { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-green { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 400 10.8px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .box-q { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .box-w { fill: #ffffff; stroke: #2563eb; stroke-width: 1.3; }
+      .box-c { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.3; }
+      .box-r { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .box-op { fill: #ffffff; stroke: #475569; stroke-width: 1.3; }
+      .box-out { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.3; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .arr { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#b1); }
+      .arr-b { stroke: #2563eb; stroke-width: 1.5; fill: none; marker-end: url(#b2); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.5; fill: none; marker-end: url(#b3); }
+    </style>
+    <marker id="b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="30">推理期矩阵吸收与解耦 RoPE 双路打分数据流（单头 Decode）</text>
+  <text class="sub" x="24" y="48">利用结合律把静态升维矩阵 W_UK 并入当前 Query、把 W_UV 并入 W_O，全程不展开历史大矩阵</text>
+
+  <!-- TOP COMPARISON STRIP -->
+  <rect class="strip-warn" x="24" y="62" width="328" height="58" rx="7"/>
+  <text class="h-orange" x="36" y="81">先解压再算（Prefill 用）</text>
+  <text class="mono" x="36" y="98">Q · (C_KV · W_UK)^T</text>
+  <text class="body" x="36" y="113">需现场生成 L × 128 完整 K 矩阵，带宽吃紧</text>
+
+  <rect class="strip-ok" x="368" y="62" width="328" height="58" rx="7"/>
+  <text class="h-blue" x="380" y="81">矩阵吸收（Decode 用）</text>
+  <text class="mono" x="380" y="98">(Q · W_UK^T) · C_KV^T</text>
+  <text class="body" x="380" y="113">只把 1 行 Q 乘进 W_UK^T，直接点乘瘦缓存 C_KV</text>
+
+  <!-- LANE 1: NoPE Absorbed Path -->
+  <rect class="lane-blue" x="24" y="134" width="444" height="114" rx="8"/>
+  <text class="h-blue" x="36" y="153">主路：无位置编码内容段（NoPE · 可矩阵吸收）</text>
+
+  <rect class="box-q" x="36" y="166" width="84" height="58" rx="6"/>
+  <text class="lbl" x="78" y="186" text-anchor="middle">Q_nope</text>
+  <text class="mono" x="78" y="203" text-anchor="middle">[1 × 128]</text>
+  <text class="body" x="78" y="218" text-anchor="middle">当前新词</text>
+
+  <line class="arr-b" x1="120" y1="195" x2="148" y2="195"/>
+
+  <rect class="box-w" x="152" y="166" width="96" height="58" rx="6"/>
+  <text class="lbl" x="200" y="185" text-anchor="middle">吸收 W_UK^T</text>
+  <text class="mono" x="200" y="202" text-anchor="middle">[128 × 512]</text>
+  <text class="body" x="200" y="217" text-anchor="middle">输出 Q' [1×512]</text>
+
+  <line class="arr-b" x1="248" y1="195" x2="278" y2="195"/>
+
+  <rect class="box-c" x="282" y="166" width="96" height="58" rx="6"/>
+  <text class="lbl" x="330" y="185" text-anchor="middle">点乘 C_KV^T</text>
+  <text class="mono" x="330" y="202" text-anchor="middle">[512 × L]</text>
+  <text class="body" x="330" y="217" text-anchor="middle">直接读瘦缓存</text>
+
+  <line class="arr-b" x1="378" y1="195" x2="400" y2="195"/>
+  <rect class="pill" x="402" y="177" width="58" height="36" rx="6"/>
+  <text class="mono" x="431" y="193" text-anchor="middle">S_nope</text>
+  <text class="body" x="431" y="208" text-anchor="middle">[1×L]</text>
+
+  <!-- LANE 2: Decoupled RoPE Path -->
+  <rect class="lane-green" x="24" y="262" width="444" height="114" rx="8"/>
+  <text class="h-green" x="36" y="281">旁路：解耦旋转位置段（RoPE · 绕开矩阵乘不可交换冲突）</text>
+
+  <rect class="box-r" x="36" y="294" width="112" height="58" rx="6"/>
+  <text class="lbl" x="92" y="314" text-anchor="middle">Q_rope (转角 t)</text>
+  <text class="mono" x="92" y="331" text-anchor="middle">[1 × 64]</text>
+  <text class="body" x="92" y="346" text-anchor="middle">每头独立 64 维</text>
+
+  <line class="arr-g" x1="148" y1="323" x2="206" y2="323"/>
+
+  <rect class="box-r" x="210" y="294" width="148" height="58" rx="6"/>
+  <text class="lbl" x="284" y="314" text-anchor="middle">点乘缓存 K_rope^T</text>
+  <text class="mono" x="284" y="331" text-anchor="middle">[64 × L]</text>
+  <text class="body" x="284" y="346" text-anchor="middle">历史各自转角 · 全头共享</text>
+
+  <line class="arr-g" x1="358" y1="323" x2="400" y2="323"/>
+  <rect class="pill" x="402" y="305" width="58" height="36" rx="6"/>
+  <text class="mono" x="431" y="321" text-anchor="middle">S_rope</text>
+  <text class="body" x="431" y="336" text-anchor="middle">[1×L]</text>
+
+  <!-- RIGHT SIDE: Merge -> Softmax -> Value Absorption (zero crossing) -->
+  <path class="arr-b" d="M 460 195 L 478 195 L 478 248 L 490 248"/>
+  <path class="arr-g" d="M 460 323 L 478 323 L 478 268 L 490 268"/>
+
+  <!-- Merge & Scale -->
+  <rect class="box-op" x="492" y="234" width="90" height="48" rx="7"/>
+  <text class="lbl" x="537" y="254" text-anchor="middle">两路相加</text>
+  <text class="mono" x="537" y="271" text-anchor="middle">÷ √192</text>
+
+  <!-- Up arrow to Softmax -->
+  <line class="arr" x1="537" y1="234" x2="537" y2="205"/>
+
+  <!-- Softmax -->
+  <rect class="box-op" x="492" y="154" width="90" height="48" rx="7"/>
+  <text class="lbl" x="537" y="174" text-anchor="middle">Softmax</text>
+  <text class="mono" x="537" y="191" text-anchor="middle">权重 a [1×L]</text>
+
+  <!-- Right arrow to Value Absorption Column -->
+  <line class="arr" x1="582" y1="178" x2="596" y2="178"/>
+
+  <rect class="box-c" x="598" y="146" width="98" height="64" rx="6"/>
+  <text class="lbl" x="647" y="166" text-anchor="middle">潜空间加权</text>
+  <text class="mono" x="647" y="183" text-anchor="middle">u = a · C_KV</text>
+  <text class="body" x="647" y="200" text-anchor="middle">[1 × 512]</text>
+
+  <line class="arr" x1="647" y1="210" x2="647" y2="238"/>
+
+  <rect class="box-out" x="598" y="242" width="98" height="64" rx="6"/>
+  <text class="lbl" x="647" y="262" text-anchor="middle">V 侧吸收</text>
+  <text class="mono" x="647" y="279" text-anchor="middle">u · (W_UV W_O)</text>
+  <text class="body" x="647" y="296" text-anchor="middle">跳过展开 V</text>
+
+  <line class="arr" x1="647" y1="306" x2="647" y2="334"/>
+
+  <rect class="box-op" x="598" y="338" width="98" height="36" rx="6"/>
+  <text class="lbl" x="647" y="360" text-anchor="middle">输出 y_t</text>
+</svg>
