@@ -66,6 +66,15 @@ article h2 { font-size: 1.35rem; margin-top: 2.2rem; }
 article strong { color: var(--nc-ink); }
 article a.internal { background: transparent; color: var(--nc-blue); padding: 0; }
 article pre { border-radius: var(--nc-radius); }
+article img {
+  content-visibility: visible;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  display: block;
+  margin: 1.5rem auto;
+  border-radius: 10px;
+}
 
 /* 左栏：像 Notion 一样全部展开平铺。explorer 插件的客户端代码忽略 folderDefaultState，只能用 CSS 强制展开 */
 .explorer .folder-outer { visibility: visible; grid-template-rows: 1fr; transition: none; }

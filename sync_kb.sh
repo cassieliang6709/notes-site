@@ -6,6 +6,7 @@ CONTENT="$ROOT/content"
 find "$CONTENT" -mindepth 1 -delete 2>/dev/null || true
 mkdir -p "$CONTENT"
 for d in "$ROOT"/kb/0*; do cp -R "$d" "$CONTENT/"; done
+if [ -d "$ROOT/kb/assets" ]; then cp -R "$ROOT/kb/assets" "$CONTENT/assets"; fi
 # 笔记里用短名 [[推理系统]]，文件名是「11 · 推理系统」：改写成文件名，Quartz 才能直接解析
 /usr/bin/python3 - "$CONTENT" <<'PY'
 import os, re, sys
