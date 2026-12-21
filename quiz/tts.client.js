@@ -178,7 +178,8 @@
     stop()
     const root = document.querySelector("article .markdown-rendered")
     if (!root || root.querySelector(".tts-start")) return
-    const btn = el("button", { type: "button", class: "tts-start course-reader-ui-keep" }, "🔊 收听")
+    if (document.body.dataset.slug === "index") return
+    const btn = el("button", { type: "button", class: "tts-start course-reader-ui-keep" }, "收听")
     btn.addEventListener("click", () => start())
     const toolbar = root.querySelector(".course-toolbar .course-modes")
     if (toolbar) toolbar.after(btn)

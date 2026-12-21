@@ -117,11 +117,19 @@ export const InlineQuiz = () => ({
         { content: readFileSync(join(here, "site.css"), "utf-8"), inline: true },
         { content: readFileSync(join(here, "saved.css"), "utf-8"), inline: true },
       ],
-      js: ["quiz.client.js", "highlighter.client.js", "reader.client.js", "tts.client.js", "saved.client.js", "zoom.client.js"].map((f) => ({
-        script: readFileSync(join(here, f), "utf-8"),
-        contentType: "inline" as const,
-        loadTime: "afterDOMReady" as const,
-      })),
+      js: [
+        // 默认浅色：没手动选过主题时不跟随系统深色，放在 <head> 里执行，首帧不闪黑
+        {
+          script: `if (!localStorage.getItem("theme")) document.documentElement.setAttribute("saved-theme", "light")`,
+          contentType: "inline" as const,
+          loadTime: "beforeDOMReady" as const,
+        },
+        ...["explorer-scroll.client.js", "quiz.client.js", "highlighter.client.js", "reader.client.js", "tts.client.js", "saved.client.js", "zoom.client.js"].map((f) => ({
+          script: readFileSync(join(here, f), "utf-8"),
+          contentType: "inline" as const,
+          loadTime: "afterDOMReady" as const,
+        })),
+      ],
     }
   },
 })
