@@ -2,105 +2,83 @@
 title: CS 与 LLM 学习知识库
 ---
 
-面向计算机专业新生的中文知识库：从 CS 基础课程，到大语言模型（LLM）的训练与推理系统。每篇笔记都配有可作答的选择题。算法刷题见 [NudgeCode](https://nudgecode.liangyue.site)。
+面向计算机与 AI Infra 学习者的公开中文知识库：从 CS 基础课程，到大语言模型的训练与推理系统。每篇配有可运行代码、静态原理图与交互选择题。算法刷题与双语实战教程见 [NudgeCode](https://nudgecode.liangyue.site)，个人主页与博客见 [liangyue.site](https://liangyue.site)。
 
-**从哪里开始**：刚学编程 → Python 基础、CS50；想系统学 CS → CS 自学路线；想读 AI 框架源码 → AI Infra 前置知识；想了解大模型 → AI 方向总览、CS336。
+**从哪里开始**：先看 [[00 · 学习路线|学习路线]]，它把每门课对应到下面的笔记。每个概念只在一篇里讲透，其他地方用链接指过去。收藏的小节和高亮见 [[收藏|我的收藏]]。
 
-## CS 基础
+## 学习路线
 
-- **自学路线**
-  - [[01 CS 基础/自学路线/00 路线总览|CS 基础自学路线 · 总览]] — 15 门公开课的依赖关系、按方向的学习路径和每门课解决的问题
-  - [[01 CS 基础/自学路线/01 · CS61A 编程与抽象|UC Berkeley CS 61A · 编程与抽象思维]] — CS61A 知识精要：环境模型、高阶函数、递归、数据抽象、生成器、解释器
-  - [[01 CS 基础/自学路线/02 · MIT 18.06 线性代数|MIT 18.06 · Linear Algebra]] — 18.06 知识精要：四个子空间、LU、投影与最小二乘、特征值、正定、SVD
-  - [[01 CS 基础/自学路线/03 · Stat 110 概率论|Harvard Stat 110 · Probability]] — Stat 110 知识精要：贝叶斯、期望线性性、常见分布、协方差、极限定理
-  - [[01 CS 基础/自学路线/04 · MIT 6.042J 离散数学|MIT 6.042J · Mathematics for Computer Science]] — 6.042J 知识精要：证明方法、归纳与不变式、数论与 RSA、图论、递推、计数
-  - [[01 CS 基础/自学路线/05 · Stanford CS161 算法设计|Stanford CS 161 · 算法设计与分析]] — CS161 知识精要：主定理、分治、随机快排、图算法、贪心、DP、NP 完全
-  - [[01 CS 基础/自学路线/06 · CS61B 数据结构|UC Berkeley CS 61B · 数据结构]] — CS61B 知识精要：引用语义、链表与数组、BST、哈希表、堆、并查集、图、排序
-  - [[01 CS 基础/自学路线/07 · CMU 15-213 CSAPP 计算机系统|CMU 15-213 · 计算机系统（CSAPP）]] — CSAPP 知识精要：整数与浮点、汇编与栈帧、缓存、链接、虚拟内存、并发
-  - [[01 CS 基础/自学路线/08 · MIT 6.1810 操作系统|MIT 6.1810 · 操作系统工程（原 6.S081 / 6.828）]] — 6.1810 知识精要：trap、页表、COW fork、锁与调度、文件系统
-  - [[01 CS 基础/自学路线/09 · Stanford CS144 计算机网络|Stanford CS 144 · 计算机网络导论]] — CS144 知识精要：分层封装、IP 路由、TCP 可靠传输与拥塞控制、NAT、DNS、HTTP
-  - [[01 CS 基础/自学路线/10 · Andrew Ng 机器学习专项|Andrew Ng · Machine Learning Specialization（新版）]] — 吴恩达机器学习精要：回归与梯度下降、正则化、偏差方差、神经网络、决策树、聚类、推荐、强化学习
-  - [[01 CS 基础/自学路线/11 · Stanford CS231n 深度学习视觉|Stanford CS 231n · 深度学习与视觉识别]] — CS231n 知识精要：线性分类与 softmax、反向传播、CNN 尺寸计算、训练技巧、ResNet、检测分割、ViT
-  - [[01 CS 基础/自学路线/12 · Stanford CS224n NLP|Stanford CS 224n · 深度学习与自然语言处理]] — CS224n 知识精要：word2vec、RNN/LSTM、注意力、Transformer、BPE、预训练、微调对齐、评估
-  - [[01 CS 基础/自学路线/13 · Karpathy 从零构建 GPT|Karpathy · 从零构建 GPT（nanoGPT / llm.c）]] — Karpathy 系列精要：bigram 与 MLP 语言模型、micrograd、自注意力、GPT 结构、训练采样、tokenizer
-  - [[01 CS 基础/自学路线/14 · MIT 6.5840 分布式系统|MIT 6.5840 · 分布式系统（原 6.824）]] — 6.5840 知识精要：MapReduce、RPC 与故障、主备复制、Raft、线性一致性、分片 KV、CAP
-  - [[01 CS 基础/自学路线/15 · CMU 15-445 数据库系统|CMU 15-445 · 数据库系统导论]] — 15-445 知识精要：页与缓冲池、B+ 树、哈希索引、连接算法、查询优化、2PL/MVCC、WAL/ARIES
-  - [[01 CS 基础/自学路线/99 · 补充资源与工程习惯|补充资源与工程习惯]] — 所有课程通用的学习方法、社区解答使用规则、工程习惯清单与跨课程资源
-- **课程笔记**
-  - [[01 CS 基础/课程笔记/CrashCourse_CS|Crash Course Computer Science 完整课程笔记]] — 40 集计算机全景：从晶体管、CPU 到操作系统、网络、安全与 AI
-  - [[01 CS 基础/课程笔记/CS50_2024_完整课程笔记|CS50 2024 完整课程笔记]] — CS50x 与 CS50 SQL：C 与内存、算法、数据结构、SQL、Web
-  - [[01 CS 基础/课程笔记/CSAPP_完整课程笔记|CSAPP 完整课程笔记]] — CSAPP：数据表示、汇编、Cache、链接、进程、虚存、I/O、网络、并发
-  - [[01 CS 基础/课程笔记/MIT Missing Semester 2026|MIT Missing Semester 2026]] — MIT Missing Semester 2026 全 9 讲：shell、Git、调试、打包、AI 编程与代码质量
-  - [[01 CS 基础/课程笔记/计算机网络|计算机网络]] — 从网线到 HTTPS：以太网、IP 路由、TCP/UDP、DNS、TLS 机制
-  - [[01 CS 基础/课程笔记/软件工程自学者教程_CS2113T_中文精编版|软件工程自学者教程（Software Engineering for Self-Directed Learners）]] — CS2113T 软件工程：OOP、需求、设计原则与模式、测试、Git 协作
-- **Python 基础**
-  - [[01 CS 基础/Python 基础/00 索引|Python 基础 · 索引]] — Python 基础笔记的阅读顺序：报错调试、布尔与短路、while 循环
-  - [[01 CS 基础/Python 基础/01 · 报错与调试|Python · 报错与调试（stack trace 与 assert）]] — 读懂 stack trace、常见错误类型的成因，用 assert 让错误尽早暴露
-  - [[01 CS 基础/Python 基础/02 · 布尔与短路求值|Python · 布尔与短路求值]] — truthy/falsy 的判定协议，and/or 短路与返回值，优先级和常见坑
-  - [[01 CS 基础/Python 基础/03 · while 循环|Python · while 循环]] — while 的执行流程与三要素，break/continue/else，for 的底层机制与常见坑
-- **AI Infra 前置知识**
-  - [[01 CS 基础/AI Infra 前置知识/00 · AI Infra 前置知识索引|AI Infra 前置知识 · 索引]] — 读懂 PyTorch / vLLM 源码、排查环境问题所需的工程基础，按顺序读
-  - [[01 CS 基础/AI Infra 前置知识/01 · Python 名字、对象与引用|Python 名字、对象与引用]] — 变量是名字不是盒子：is/==、hash、可变性、拷贝与 tensor 别名
-  - [[01 CS 基础/AI Infra 前置知识/02 · Python 迭代器与生成器|Python 迭代器与生成器]] — 迭代协议、yield/send、itertools、生成器关闭与流式数据处理
-  - [[01 CS 基础/AI Infra 前置知识/03 · Python 装饰器与上下文管理器|Python 装饰器与上下文管理器]] — 闭包、装饰器叠加与类装饰器、with 协议、ExitStack、no_grad
-  - [[01 CS 基础/AI Infra 前置知识/04 · Python 并发：GIL、线程、进程与 asyncio|Python 并发：GIL、线程、进程与 asyncio]] — GIL、线程与锁、进程池与启动方式、asyncio 任务与取消
-  - [[01 CS 基础/AI Infra 前置知识/05 · Python 性能分析：先测量再优化|Python 性能分析：先测量再优化]] — 计时、cProfile/line_profiler/py-spy 找热点、tracemalloc 查内存
-  - [[01 CS 基础/AI Infra 前置知识/06 · C++ 指针、连续内存与 RAII|C++ 指针、连续内存与 RAII]] — 指针与引用、连续内存、栈与堆、RAII、vector、span 与 UB
-  - [[01 CS 基础/AI Infra 前置知识/07 · C++ 智能指针与移动语义|C++ 智能指针与移动语义]] — 所有权、unique/shared/weak_ptr、拷贝与移动、Rule of Zero、模板
-  - [[01 CS 基础/AI Infra 前置知识/08 · 编译、链接与动态库|编译、链接与动态库]] — 编译四步、符号与链接错误、静态库与动态库、ABI、头文件与 ODR
-  - [[01 CS 基础/AI Infra 前置知识/09 · 最小 CMake 项目|最小 CMake 项目]] — CMake 的 target、PUBLIC/PRIVATE、构建类型与 find_package 找依赖
-  - [[01 CS 基础/AI Infra 前置知识/10 · pybind11：让 Python 调用 C++|pybind11：让 Python 调用 C++]] — ctypes、pybind11 绑定与 CMake 构建、numpy 零拷贝、释放 GIL
-  - [[01 CS 基础/AI Infra 前置知识/11 · Linux 进程、信号与资源查看|Linux 进程、信号与资源查看]] — 进程与信号、/proc、strace、cgroup 与容器资源限制
-  - [[01 CS 基础/AI Infra 前置知识/12 · GPU 软件栈：driver、CUDA、cuDNN 与 PyTorch|GPU 软件栈：driver、CUDA、cuDNN 与 PyTorch]] — GPU 软件栈分层、版本与架构兼容、常见 CUDA 报错排查
-- [[01 CS 基础/多线程与线程同步｜美团文章阅读笔记|多线程与线程同步｜美团文章阅读笔记]] — 数据竞争的成因，锁、条件变量、原子操作、CAS、内存序与伪共享
+- [[00 学习路线/00 · 学习路线|从计算机基础到 AI Infra，按什么顺序学最不绕弯路？]] — 按层层依赖从编程学到 AI Infra，配课程、耗时与本库篇目
 
-## AI & LLM
+## 编程与工具
 
-- [[03 AI & LLM/00 AI 方向总览|AI / LLM 领域地图]] — LLM 六个方向各解决什么问题、核心技术、代表论文与所需基础
-- **CS336**
-  - [[03 AI & LLM/CS336/CS336 A1 作业笔记|CS336 A1 作业笔记]] — A1 书面题：Unicode / UTF-8 与 BPE 训练实现
-  - [[03 AI & LLM/CS336/CS336 L1 · 课程总览与分词|CS336 L1 · 课程总览与分词]] — 课程五个单元的主线，以及 BPE 分词器的训练、编码与词表权衡
-  - [[03 AI & LLM/CS336/CS336 L2 · PyTorch 与资源核算|CS336 L2 · PyTorch 与资源核算]] — 估算训练的 FLOPs、显存与时间：dtype、6ND、算术强度、内存账本
-  - [[03 AI & LLM/CS336/CS336 L3 · 架构与超参数|CS336 L3 · 架构与超参数]] — 现代 Transformer 组件选择：RMSNorm、SwiGLU、RoPE、GQA
-  - [[03 AI & LLM/CS336/CS336 L4 · 注意力替代方案与 MoE|CS336 L4 · 注意力替代方案与 MoE]] — 线性注意力、门控 RNN、稀疏注意力，以及 MoE 的路由、负载均衡与 MLA
-  - [[03 AI & LLM/CS336/CS336 L5 · GPU 与 TPU|CS336 L5 · GPU 与 TPU]] — GPU 内存层级、roofline、提速方法与 FlashAttention
-  - [[03 AI & LLM/CS336/CS336 L6 · Kernel 与 Triton|CS336 L6 · Kernel 与 Triton]] — benchmark、profile，Triton 编程模型与融合 kernel
-  - [[03 AI & LLM/CS336/CS336 L7 · 并行 I|CS336 L7 · 并行 I]] — 集体通信、GPU 互联带宽，以及数据 / 张量 / 流水线并行的最小实现与通信量
-  - [[03 AI & LLM/CS336/CS336 L8 · 并行 II|CS336 L8 · 并行 II]] — ZeRO/FSDP、流水线调度、张量与序列并行、专家并行及其组合
-  - [[03 AI & LLM/CS336/CS336 L9 · Scaling Laws I|CS336 L9 · Scaling Laws I]] — scaling law 拟合、critical batch、Chinchilla 推导
-  - [[03 AI & LLM/CS336/CS336 L10 · 推理|CS336 L10 · 推理]] — 推理为何受带宽限制：KV cache、量化、投机采样、分页
-  - [[03 AI & LLM/CS336/CS336 L11 · Scaling Laws II|CS336 L11 · Scaling Laws II]] — 超参数跨规模迁移：muP、WSD、学习率与 batch 拟合、优化器比较
-  - [[03 AI & LLM/CS336/CS336 L12 · 评估|CS336 L12 · 评估]] — perplexity、考试、对话、agent、安全评估的做法与偏差，污染与有效性
-  - [[03 AI & LLM/CS336/CS336 L13 · 数据 I|CS336 L13 · 数据 I]] — 预训练数据的来源、版权与 Common Crawl 过滤演进
-  - [[03 AI & LLM/CS336/CS336 L14 · 数据 II|CS336 L14 · 数据 II]] — 数据转换、质量过滤、MinHash + LSH 去重、数据混合与合成后训练数据
-  - [[03 AI & LLM/CS336/CS336 L15 · SFT 与 RLHF|CS336 L15 · SFT 与 RLHF]] — SFT 数据与风格、幻觉，奖励模型、PPO、DPO 推导与 RLHF 副作用
-  - [[03 AI & LLM/CS336/CS336 L16 · RLVR|CS336 L16 · RLVR]] — 可验证奖励 RL：GRPO 组内归一化与偏差，R1 等配方
-  - [[03 AI & LLM/CS336/CS336 L17 · 多模态|CS336 L17 · 多模态]] — CLIP、ViT、VLM 架构、VQ-VAE 图像 token 与扩散
-  - [[03 AI & LLM/CS336/CS336 L18 · 全栈推理|CS336 L18 · 全栈推理]] — 推理服务：调度、PagedAttention、PD 分离、KV 复用、延迟
-  - [[03 AI & LLM/CS336/CS336_2026_完整课程笔记|CS336 2026 课程总览]] — 从零构建 LM：分词、算力、架构、并行、推理、数据、后训练
-- **概念速记**
-  - [[03 AI & LLM/概念速记/FlashAttention 1–4 演进 · online softmax 到 Hopper、Blackwell|FlashAttention 1–4 演进 · online softmax 到 Hopper、Blackwell]] — online softmax 推导，FA1–FA4 各代针对的瓶颈与改动
-  - [[03 AI & LLM/概念速记/FlashAttention · 分块 + online softmax + 重计算|FlashAttention · 分块 + online softmax + 重计算]] — FlashAttention 用分块、online softmax、重计算省访存
-  - [[03 AI & LLM/概念速记/GPU 硬件结构与内存层级 · SM、HBM、L1 与 Shared Memory|GPU 硬件结构与内存层级 · SM、HBM、L1 与 Shared Memory]] — GPU 的 SM、warp、各级内存容量带宽与 roofline
-  - [[03 AI & LLM/概念速记/GQA 分组查询注意力 · 多个 Q 头查同一套 KV|GQA 分组查询注意力 · 多个 Q 头查同一套 KV]] — GQA 多个 Q 头共享 K/V：形状、写法与 KV cache 账本
-  - [[03 AI & LLM/概念速记/PyTorch 张量内存模型 · contiguous 与 view vs reshape|PyTorch 张量内存模型 · contiguous 与 view vs reshape]] — stride、contiguous，以及 view 与 reshape 何时复制
-- **vLLM**
-  - [[03 AI & LLM/vLLM/vLLM Semantic Router 项目理解|vLLM Semantic Router 项目理解]] — 按请求内容在多个 LLM 间选模型的路由层：流程、机制、评测与排错
-  - [[03 AI & LLM/vLLM/vLLM小课堂（一）：如何在vLLM中接入一个模型|vLLM小课堂（一）：如何在vLLM中接入一个模型]] — vLLM 接入模型：config、并行层、load_weights、注册
-  - [[03 AI & LLM/vLLM/vLLM小课堂（二）：大家一起来学DeepSeek-v4|vLLM小课堂（二）：大家一起来学DeepSeek-v4]] — DeepSeek-V4 结构（CSA/HCA、mHC、MoE、MTP）与推理
-  - [[03 AI & LLM/vLLM/AI Infra新手答疑-vLLM从入门到精通|AI Infra新手答疑-vLLM从入门到精通]] — vLLM 的调度器、PagedAttention、连续批处理，及入门与贡献路径
-- **生产级 RAG 与 Agentic 工作流深度解析**
-  - [[03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析/00 · 生产级 AI 架构全景图 (Architecture Overview)|生产级 AI 架构全景图 (Architecture Overview)]] — 生产级 RAG/Agent 的四道防线、请求主链路与意图路由
-  - [[03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析/01 · 文本切片与高级检索 (Chunking, Hybrid Search & Reranker)|文本切片与高级检索 (Chunking, Hybrid Search & Reranker)]] — chunk 取舍、BM25+向量混合检索、RRF 与重排
-  - [[03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析/02 · 多模态 RAG 与父子文档检索 (Multimodal RAG & Parent-Doc)|多模态 RAG 与父子文档检索 (Multimodal RAG & Parent-Doc)]] — 小块检索大块生成的父子文档机制，及表格、图片、PDF 的入库路线
-  - [[03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析/03 · 评估体系与 CI-CD 回归测试 (Eval, Synthetic Data & Triad Metrics)|评估体系与 CI-CD 回归测试 (Eval, Synthetic Data & Triad Metrics)]] — 检索指标、RAG Triad、RAGAS、LLM 评委偏差与 CI 门禁
-  - [[03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析/04 · 三层安全护栏与结构化输出 (Guardrails & Structured Outputs)|三层安全护栏与结构化输出 (Guardrails & Structured Outputs)]] — 三层护栏、Prompt Injection 纵深防御、结构化输出与约束解码机制
-  - [[03 AI & LLM/生产级 RAG 与 Agentic 工作流深度解析/05 · 状态机架构与链路追踪 (LangGraph, Observability & Timeout)|状态机架构与链路追踪 (LangGraph, Observability & Timeout)]] — LangGraph 状态机、超时重试幂等熔断、Trace/Span 链路追踪
-- **MiniMind · 从零训练 LLM**
-  - [[03 AI & LLM/MiniMind · 从零训练 LLM/视频稿 · MiniMind 从 0 到 1 · 第一季|MiniMind 从 0 到 1]] — 从分词到生成，逐模块手写 64M 的 MiniMind 并与官方代码对齐
-- **动手学深度学习v2 · 李沐**
-  - [[03 AI & LLM/动手学深度学习v2 · 李沐/00 · P1-P29 要点|P1-P29 要点]] — d2l 基础篇：张量操作、线代、线性回归、SGD、Softmax 回归与交叉熵
-  - [[03 AI & LLM/动手学深度学习v2 · 李沐/04 · 矩阵计算与自动求导|矩阵计算与自动求导]] — 矩阵求导的形状规则、正反向自动微分与 PyTorch autograd
-- [[03 AI & LLM/LLM 训练全链路学习清单|LLM 训练全链路资源导读]] — 评测、SFT、GRPO 工具链，及在 Qwen2.5-0.5B 上的实测与踩坑
-- **Karpathy**
-  - [[03 AI & LLM/Karpathy/GPT-2 124M · 从 checkpoint 到分布式预训练|GPT-2 124M · 从 checkpoint 到分布式预训练]] — 31 章详解模型、训练、GPU 优化、DDP 与评测机制
+- [[01 编程与工具/01 · 函数与环境模型|程序运行时，一个名字是怎么找到它对应的值的？]] — 从帧与父帧讲到词法作用域、纯函数与 doctest
+- [[01 编程与工具/02 · 高阶函数与递归|怎么把「做法」本身当数据传来传去，递归又怎么避免算爆？]] — 从高阶函数、闭包到递归、树递归与记忆化
+- [[01 编程与工具/03 · 数据抽象与对象|怎么用抽象屏障和类把数据表示藏起来，改底层不炸上层？]] — 用抽象屏障隔开数据的用法与存法，再用类和继承组织状态
+- [[01 编程与工具/04 · 迭代器生成器与解释器|for 循环背后发生了什么，一门编程语言是怎么跑起来的？]] — 迭代器协议、生成器与惰性求值，再用几十行 Python 写 Scheme 解释器
+- [[01 编程与工具/05 · Python 对象模型|为什么改了变量 b 之后，变量 a 的值也跟着变了？]] — 名字、对象与引用：拷贝、传参、装饰器与 with 的共同规则
+- [[01 编程与工具/06 · Python 并发与性能|Python 开多线程为什么没变快，并发到底该选线程、进程还是协程？]] — GIL 如何限制多线程，线程进程协程怎么选，先量再优化
+- [[01 编程与工具/07 · C++ 内存与所有权|Python 背后的内存长什么样，C++ 的 RAII 和所有权怎么管释放？]] — 栈、堆、RAII、移动语义和智能指针，谁来释放内存
+- [[01 编程与工具/08 · 编译链接与 Python 扩展|一个 .cpp 源码文件，怎么一步步变成 Python 能 import 的模块？]] — 从四步编译、符号、动态库到 pybind11 和 CMake 的完整流水线
+- [[01 编程与工具/09 · Shell 与命令行环境|怎么让终端管道、进程信号和 SSH 帮你干活？]] — 管道、重定向、退出码、信号与 SSH 怎么配合
+- [[01 编程与工具/10 · Git 的数据模型|Git 底层到底存了什么，分支、合并和 rebase 改了哪些指针？]] — 三种对象加一张名字表，讲清分支、合并与 rebase
+- [[01 编程与工具/11 · 调试测试与工程实践|代码坏了怎么最快定位根因，又怎么防止修好后再次回退？]] — 读错误信息、二分排查、写测试和用 CI 把关
+
+## 数学
+
+- [[02 数学/01 · 线性代数|矩阵到底在对空间做什么，SVD 和特征值有什么用？]] — 从列组合、消元与四个子空间，到正交投影、特征值与 SVD 分解
+- [[02 数学/02 · 概率论|面对不确定性怎么精确算账，贝叶斯和最大似然在算什么？]] — 从帕斯卡分赌注到贝叶斯更新、中心极限定理与最大似然估计
+- [[02 数学/03 · 离散数学|怎么严格证明一个程序或算法是对的？]] — 用符号逻辑、数学归纳、双射计数与渐近记号，严格证明程序正确性与耗时阶
+
+## 算法
+
+- [[03 算法/01 · 数据结构|用什么结构存数据，增删查改才最快？]] — 从数组链表、哈希表、平衡树、二叉堆到并查集与图存储，按操作挑对结构
+- [[03 算法/02 · 算法设计|怎么系统地想出一个高效算法，而不是靠背模板？]] — 从分治下界、随机化到图最短路、动态规划、贪心证明与 NP 完全归约
+
+## 计算机系统
+
+- [[04 计算机系统/01 · 信息的表示|计算机里只有 0 和 1，怎么表示负数、小数和汉字？]] — 从补码电路、字节序到 IEEE 754、BF16 与 UTF-8 编码
+- [[04 计算机系统/02 · 机器级程序|一行 C 代码在 CPU 里到底变成了什么？]] — 从寄存器、双架构汇编到函数栈帧、缓冲区溢出与 CPU 五级流水线
+- [[04 计算机系统/03 · 内存层次与缓存|为什么同样的矩阵计算，换个循环顺序就能快十倍？]] — 从内存墙与缓存行到组相联冲突、矩阵分块和延迟带宽瓶颈
+- [[04 计算机系统/04 · 进程异常与信号|一颗 CPU 怎么让几十个程序「同时」跑，又怎么收回控制权？]] — 从硬件异常、系统调用、进程生命周期到上下文切换与异步信号
+- [[04 计算机系统/05 · 虚拟内存|每个程序怎么以为自己独占全部内存，页表和 TLB 在忙什么？]] — 从多级页表与 TLB 到缺页按需分配、写时复制、mmap 与 malloc
+- [[04 计算机系统/06 · 并发与同步|多个线程同时改同一个变量为什么会算错，锁和原子操作怎么管？]] — 从竞态丢更新到原子指令、内存序、条件变量、死锁预防与线程池设计
+- [[04 计算机系统/07 · 文件系统与 IO|写进磁盘的字节怎么组织成目录，断电时怎么保证不丢数据？]] — 从文件描述符、页缓存和 DMA，到 inode 目录布局与日志崩溃恢复
+- [[04 计算机系统/08 · 网络：从链路到 IP|一个数据包怎么从你的电脑出发，跨过半个地球找到目标服务器？]] — 从以太网帧、ARP 与 CIDR 路由到 NAT、DHCP 和分层 DNS
+- [[04 计算机系统/09 · 网络：TCP 与应用层|在会丢包和乱序的网络上，TCP 怎么做到既可靠又不把链路堵死？]] — 从编号确认、滑动窗口到拥塞控制，再到 HTTP 与 TLS
+- [[04 计算机系统/10 · 数据库系统|数据库怎么在磁盘上查得飞快，还在崩溃和并发下不丢不乱？]] — 从槽式页、自管缓存池与 B+ 树索引，到查询优化、MVCC 与 WAL 恢复
+- [[04 计算机系统/11 · 分布式系统|很多台会随时宕机的机器，怎么合作对外表现得像一台可靠机器？]] — 从局部故障与幂等重试到 Raft 共识、线性一致性与一致性哈希分片
+
+## 机器学习
+
+- [[05 机器学习/01 · 从线性回归到神经网络|机器是怎么从数据里「学」出规律的？]] — 从最小二乘、梯度下降与交叉熵，到手写自动微分、神经网络与正则化
+- [[05 机器学习/02 · 训练深度网络与 CNN|网络变深了为什么训不动，残差和归一化怎么救场？]] — 从信号消失与爆炸到初始化、归一化、残差跳连、优化器与卷积网络
+- [[05 机器学习/03 · 序列模型与注意力的起源|怎么让神经网络读懂一整段话，注意力是怎么发明出来的？]] — 从计数语言模型、词向量、RNN、LSTM 到 Seq2Seq 与注意力机制
+
+## 大语言模型
+
+- [[06 大语言模型/01 · 分词|文本是怎么变成模型能吃的数字的？]] — 从 UTF-8 字节编码到字节级 BPE、预分词与真实分词器的怪现象
+- [[06 大语言模型/02 · Transformer 架构|一个 GPT 到底由哪些零件拼出来？]] — 从序列瓶颈出发拆解注意力、RoPE、SwiGLU 与完整可运行 GPT
+- [[06 大语言模型/03 · 注意力变体与 MoE|怎么让注意力更省显存、模型更大却不算更贵？]] — 从 MHA、GQA、MLA 与长上下文变体，到稀疏 MoE 路由与负载均衡
+- [[06 大语言模型/04 · 资源核算与 Scaling Laws|训一个大模型到底要多少算力和显存？]] — 从张量步长、6ND 算力、16 倍显存到 Chinchilla 与 μP
+- [[06 大语言模型/05 · GPU 与 Kernel|GPU 为什么快，又为什么常常跑不满？]] — 从 SM 架构与带宽墙，到 Roofline、算子融合与 Triton 编写
+- [[06 大语言模型/06 · FlashAttention|长文本注意力为什么这么慢，FlashAttention 怎么绕开显存搬运？]] — 从显存带宽墙、Online Softmax 分块到 FA1–FA4 演进
+- [[06 大语言模型/07 · 并行训练|一张卡装不下也算不完，怎么把训练拆到成百上千张卡？]] — 从单卡显存爆仓到 ZeRO、张量并行、流水线并行与 3D 组合
+- [[06 大语言模型/08 · 预训练数据|大模型的训练数据从哪来，怎么从脏网页里洗出好文本？]] — 从网页快照抽取、规则与模型过滤到 MinHash 去重与多源配比
+- [[06 大语言模型/09 · 后训练|怎么把只会续写的基座模型，变成听话又会推理的助手？]] — 从示范微调、人类偏好优化到可验证推理训练，看懂后训练的四代演进
+- [[06 大语言模型/10 · 评估|怎么判断一个大模型真的变强了，而不是背过题？]] — 从困惑度、客观基准到开放式盲测、数据污染与配对统计检验
+- [[06 大语言模型/11 · 推理系统|为什么大模型生成这么慢，推理引擎怎么让它变快？]] — 从 Roofline 带宽墙到 PagedAttention、投机采样与 vLLM V1 调度
+- [[06 大语言模型/12 · 多模态|只会读文字的大模型，怎么看懂图片甚至生成画面？]] — 从 ViT、CLIP 与 VLM 看图，到 VQ-VAE 和潜在扩散画图
+- [[06 大语言模型/13 · RAG 与 Agent|怎么让大模型用上外部资料和工具，还在线上稳得住？]] — 从文档切片、混合检索与重排，到分层评估、护栏、状态机 Agent 与链路追踪
+- [[06 大语言模型/14 · GPT-2 124M 复现|从零复现一个 GPT-2，每一步工程优化到底省在哪？]] — 从架构核验、初始化到混合精度、算子融合、梯度累积与 8 卡 DDP
+
+## AI Infra 专题
+
+- [[07 AI Infra 专题/01 · 端侧 NPU 与静态图编译|端侧 NPU 为什么非要固定形状，静态图、分桶和 DMA 怎么配合？]] — GPU/NPU/TPU 架构差异、静态图编译、Shape Bucketing、Tiling 与 DMA 双缓冲
+- [[07 AI Infra 专题/02 · 线性注意力与 Gated DeltaNet|线性注意力怎么摆脱 O(N²) 显存，Gated DeltaNet 为什么和标准注意力混着用？]] — 从 Softmax 二次复杂度到固定大小状态矩阵、Delta Rule 覆写与 3:1 混合架构
+- [[07 AI Infra 专题/03 · DeepSeek MLA 与矩阵吸收|MLA 怎么把 KV 缓存压小几倍，还能在推理时跳过解压？]] — 低秩联合压缩向量、矩阵吸收结合律推导、解耦 RoPE 与可运行数值验证
+- [[07 AI Infra 专题/04 · 低精度训练与 NVFP4|从 BF16 到 FP8 再到 NVFP4，精度降到 4 比特为什么还能训稳？]] — 混合精度演进、微缩放分块 FP4、随机舍入与 Hadamard 旋转抑制离群值
+- [[07 AI Infra 专题/05 · 采样策略与约束解码|温度、Top-k、Top-p 和语法掩码，是怎么决定下一个词的？]] — Logits 缩放、核采样、三类防重复惩罚、Beam Search 与有限状态机约束解码
+- [[07 AI Infra 专题/06 · 昇腾 NPU 与 Ascend C 算子调优|在昇腾 AI 芯片上写算子，为什么和写 CPU、GPU 程序不一样？]] — 达芬奇 AI Core 三级内存、Host Tiling 规划、TPipe/TQue 异步双缓冲与 512B 对齐调优
+- [[07 AI Infra 专题/07 · 多模态视频生成与 VLA 推理优化|生成一段视频或控制机器人，推理瓶颈卡在哪里、怎么提速？]] — DiT 扩散步数、特征缓存复用、稀疏注意力、序列并行与 VLA 实时控制延迟优化
+- [[07 AI Infra 专题/08 · RL Infra 与异步 Rollout|大模型强化学习训练为什么总卡在采样和权重同步？]] — GRPO/DAPO 训推协同、长尾 Rollout 拖慢、权重重分片 Resharding 与异步流水线

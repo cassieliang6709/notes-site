@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .funnel-bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4 3; }
+      .bar-1 { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; }
+      .bar-2 { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.3; }
+      .bar-3 { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.3; }
+      .bar-4 { fill: #eef2ff; stroke: #818cf8; stroke-width: 1.3; }
+      .bar-5 { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.6; }
+      .card-1 { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .card-2 { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.1; }
+      .card-3 { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.1; }
+      .card-4 { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.1; }
+      .card-5 { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+      .bh-slate { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .bh-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .bh-orange { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .bh-indigo { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #4338ca; }
+      .bh-green { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .bm { font: 500 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .bm-green { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .ct { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .cs { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .foot { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .down-arr { stroke: #94a3b8; stroke-width: 1.5; fill: none; marker-end: url(#adown); }
+      .conn { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 3 3; fill: none; marker-end: url(#aright); }
+    </style>
+    <marker id="adown" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="aright" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">Common Crawl 预训练语料清洗漏斗（以 DCLM-pool 240T → 3.8T 为例）</text>
+  <text class="sub" x="24" y="48">单篇文本处理成本逐层递增，先用廉价规则快速砍量，再做哈希去重与模型打分</text>
+
+  <!-- Subtle funnel silhouette behind bars -->
+  <polygon class="funnel-bg" points="24,68 336,68 248,346 112,346"/>
+
+  <!-- Stage 1 -->
+  <rect class="bar-1" x="24" y="68" width="312" height="46" rx="7"/>
+  <text class="bh-slate" x="180" y="88" text-anchor="middle">1. 网页抽取（WARC → 正文）</text>
+  <text class="bm" x="180" y="105" text-anchor="middle">240T token 未过滤池（100%）</text>
+  <line class="conn" x1="338" y1="91" x2="364" y2="91"/>
+  <rect class="card-1" x="368" y="68" width="328" height="46" rx="7"/>
+  <text class="ct" x="380" y="87">用 trafilatura / resiliparse 剥离导航栏与广告</text>
+  <text class="cs" x="380" y="104">直接解析原始 HTML，比用现成 WET 下游准确率更高</text>
+
+  <line class="down-arr" x1="180" y1="115" x2="180" y2="124"/>
+
+  <!-- Stage 2 -->
+  <rect class="bar-2" x="46" y="126" width="268" height="46" rx="7"/>
+  <text class="bh-blue" x="180" y="146" text-anchor="middle">2. 语言识别与人工规则</text>
+  <text class="bm" x="180" y="163" text-anchor="middle">砍掉乱码、模板与非目标语言</text>
+  <line class="conn" x1="316" y1="149" x2="364" y2="149"/>
+  <rect class="card-2" x="368" y="126" width="328" height="46" rx="7"/>
+  <text class="ct" x="380" y="145">C4 / Gopher 规则：句长、标点、脏词与 PII 匿名</text>
+  <text class="cs" x="380" y="162">极快且不带模型口味；C4 单快照 1.4T → 156B</text>
+
+  <line class="down-arr" x1="180" y1="173" x2="180" y2="182"/>
+
+  <!-- Stage 3 -->
+  <rect class="bar-3" x="68" y="184" width="224" height="46" rx="7"/>
+  <text class="bh-orange" x="180" y="204" text-anchor="middle">3. 精确 + MinHash 去重</text>
+  <text class="bm" x="180" y="221" text-anchor="middle">清除镜像站、模板广告与污染</text>
+  <line class="conn" x1="294" y1="207" x2="364" y2="207"/>
+  <rect class="card-3" x="368" y="184" width="328" height="46" rx="7"/>
+  <text class="ct" x="380" y="203">MurmurHash 精确去重 + MinHash LSH 近似去重</text>
+  <text class="cs" x="380" y="220">把 O(n²) 比对降到线性分组，减少背诵与隐私泄露</text>
+
+  <line class="down-arr" x1="180" y1="231" x2="180" y2="240"/>
+
+  <!-- Stage 4 -->
+  <rect class="bar-4" x="90" y="242" width="180" height="46" rx="7"/>
+  <text class="bh-indigo" x="180" y="262" text-anchor="middle">4. 质量分类器打分</text>
+  <text class="bm" x="180" y="279" text-anchor="middle">fastText / KenLM 精筛</text>
+  <line class="conn" x1="272" y1="265" x2="364" y2="265"/>
+  <rect class="card-4" x="368" y="242" width="328" height="46" rx="7"/>
+  <text class="ct" x="380" y="261">按目标语料 T 打分，挑出教学与推理价值高的网页</text>
+  <text class="cs" x="380" y="278">删量最大的一步；阈值随总训练 token 预算动态放宽</text>
+
+  <line class="down-arr" x1="180" y1="289" x2="180" y2="298"/>
+
+  <!-- Stage 5 -->
+  <rect class="bar-5" x="112" y="300" width="136" height="46" rx="7"/>
+  <text class="bh-green" x="180" y="320" text-anchor="middle">5. 预训练语料</text>
+  <text class="bm-green" x="180" y="337" text-anchor="middle">3.8T (约 1.6%)</text>
+  <line class="conn" x1="250" y1="323" x2="364" y2="323"/>
+  <rect class="card-5" x="368" y="300" width="328" height="46" rx="7"/>
+  <text class="ct" x="380" y="319">与代码、论文、百科按 epoch 上限配比混合</text>
+  <text class="cs" x="380" y="336">低分文本可按需用大模型改写，缓解数据池见底</text>
+
+  <!-- Footer bar -->
+  <rect fill="#f8fafc" stroke="#e2e8f0" x="24" y="356" width="672" height="24" rx="5"/>
+  <text class="foot" x="360" y="372" text-anchor="middle">单篇成本：逐层升高（规则微秒级 → 哈希分组 → 分类器扫描 → 模型改写）  |  规模压缩：240T → 3.8T</text>
+</svg>

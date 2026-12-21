@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .lbl { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl-sub { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .note { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .bit-s { fill: #475569; stroke: #334155; stroke-width: 1; }
+      .bit-e { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .bit-m { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .bt-w { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .bt-b { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .bt-o { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-fp32 { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .card-fp8 { fill: #fef3c7; stroke: #d97706; stroke-width: 1.3; }
+      .cell { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; }
+      .cell-max { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.4; }
+      .mono-sm { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-g { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .pill-g { fill: #ffffff; stroke: #16a34a; stroke-width: 1.1; }
+      .txt-g { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-blue { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-amber { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b45309; }
+      .arr { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#arr-head); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.3; fill: none; marker-end: url(#arr-green); }
+    </style>
+    <marker id="arr-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="29">浮点位宽演进与 NVFP4 两级微缩放块结构</text>
+  <text class="sub" x="24" y="47">位宽逐代减半换取算力与带宽红利；降到 4 比特后靠 16 元素分块与双层缩放补回动态范围</text>
+
+  <!-- Legend -->
+  <rect class="bit-s" x="456" y="61" width="12" height="12" rx="2"/>
+  <text class="sub" x="473" y="71">符号 S</text>
+  <rect class="bit-e" x="526" y="61" width="12" height="12" rx="2"/>
+  <text class="sub" x="543" y="71">指数 E (范围)</text>
+  <rect class="bit-m" x="626" y="61" width="12" height="12" rx="2"/>
+  <text class="sub" x="643" y="71">尾数 M (精度)</text>
+
+  <!-- Row 1: FP32 -->
+  <text class="lbl" x="24" y="101">FP32</text>
+  <text class="lbl-sub" x="64" y="101">32 bit</text>
+  <rect class="bit-s" x="150" y="84" width="18" height="26" rx="3"/>
+  <text class="bt-w" x="159" y="101" text-anchor="middle">1</text>
+  <rect class="bit-e" x="170" y="84" width="80" height="26" rx="3"/>
+  <text class="bt-b" x="210" y="101" text-anchor="middle">8E</text>
+  <rect class="bit-m" x="252" y="84" width="224" height="26" rx="3"/>
+  <text class="bt-o" x="364" y="101" text-anchor="middle">23M</text>
+  <text class="note" x="492" y="101">±3.4e38 · 主权重与优化器</text>
+
+  <!-- Row 2: BF16 -->
+  <text class="lbl" x="24" y="140">BF16</text>
+  <text class="lbl-sub" x="64" y="140">16 bit</text>
+  <rect class="bit-s" x="150" y="123" width="18" height="26" rx="3"/>
+  <text class="bt-w" x="159" y="140" text-anchor="middle">1</text>
+  <rect class="bit-e" x="170" y="123" width="80" height="26" rx="3"/>
+  <text class="bt-b" x="210" y="140" text-anchor="middle">8E</text>
+  <rect class="bit-m" x="252" y="123" width="70" height="26" rx="3"/>
+  <text class="bt-o" x="287" y="140" text-anchor="middle">7M</text>
+  <text class="note" x="492" y="140">±3.4e38 · 同指数免损失缩放</text>
+
+  <!-- Row 3: FP8 E4M3 -->
+  <text class="lbl" x="24" y="179">FP8 E4M3</text>
+  <text class="lbl-sub" x="94" y="179">8 bit</text>
+  <rect class="bit-s" x="150" y="162" width="18" height="26" rx="3"/>
+  <text class="bt-w" x="159" y="179" text-anchor="middle">1</text>
+  <rect class="bit-e" x="170" y="162" width="42" height="26" rx="3"/>
+  <text class="bt-b" x="191" y="179" text-anchor="middle">4E</text>
+  <rect class="bit-m" x="214" y="162" width="34" height="26" rx="3"/>
+  <text class="bt-o" x="231" y="179" text-anchor="middle">3M</text>
+  <text class="note" x="492" y="179">±448 · 前向激活与权重</text>
+
+  <!-- Row 4: NVFP4 E2M1 -->
+  <text class="lbl" x="24" y="218">NVFP4 E2M1</text>
+  <text class="lbl-sub" x="108" y="218">4 bit</text>
+  <rect class="bit-s" x="150" y="201" width="18" height="26" rx="3"/>
+  <text class="bt-w" x="159" y="218" text-anchor="middle">1</text>
+  <rect class="bit-e" x="170" y="201" width="24" height="26" rx="3"/>
+  <text class="bt-b" x="182" y="218" text-anchor="middle">2</text>
+  <rect class="bit-m" x="196" y="201" width="18" height="26" rx="3"/>
+  <text class="bt-o" x="205" y="218" text-anchor="middle">1</text>
+  <text class="note" x="492" y="218">±6 · 仅 16 个离散刻度</text>
+
+  <!-- Lower Panel: NVFP4 Two-Level Microscaling -->
+  <rect class="panel" x="24" y="244" width="672" height="138" rx="8"/>
+  <text class="lbl" x="40" y="266">NVFP4 两级微缩放结构（每 16 元素配 1 个 FP8 局部缩放，整张张量套 1 个 FP32 全局缩放）</text>
+
+  <!-- Global FP32 scale -->
+  <rect class="card-fp32" x="40" y="294" width="132" height="48" rx="6"/>
+  <text class="h-blue" x="106" y="314" text-anchor="middle">FP32 全局缩放</text>
+  <text class="sub" x="106" y="332" text-anchor="middle">整张张量共用 1 个</text>
+
+  <line class="arr" x1="172" y1="318" x2="202" y2="318"/>
+
+  <!-- Local FP8 E4M3 scale -->
+  <rect class="card-fp8" x="206" y="294" width="124" height="48" rx="6"/>
+  <text class="h-amber" x="268" y="314" text-anchor="middle">FP8 E4M3 块缩放</text>
+  <text class="sub" x="268" y="332" text-anchor="middle">每 16 元素 1 个</text>
+
+  <line class="arr" x1="330" y1="318" x2="356" y2="318"/>
+
+  <!-- 16 E2M1 Elements -->
+  <rect class="cell" x="360" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="370" y="322" text-anchor="middle">0</text>
+  <rect class="cell" x="380" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="390" y="322" text-anchor="middle">1</text>
+  <rect class="cell" x="400" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="410" y="322" text-anchor="middle">2</text>
+  <rect class="cell" x="420" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="430" y="322" text-anchor="middle">3</text>
+  <rect class="cell-max" x="440" y="302" width="20" height="32" rx="2"/><text class="mono-g" x="450" y="322" text-anchor="middle">6</text>
+  <rect class="cell" x="460" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="470" y="322" text-anchor="middle">5</text>
+  <rect class="cell" x="480" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="490" y="322" text-anchor="middle">6</text>
+  <rect class="cell" x="500" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="510" y="322" text-anchor="middle">7</text>
+  <rect class="cell" x="520" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="530" y="322" text-anchor="middle">8</text>
+  <rect class="cell" x="540" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="550" y="322" text-anchor="middle">9</text>
+  <rect class="cell" x="560" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="570" y="322" text-anchor="middle">10</text>
+  <rect class="cell" x="580" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="590" y="322" text-anchor="middle">11</text>
+  <rect class="cell" x="600" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="610" y="322" text-anchor="middle">12</text>
+  <rect class="cell" x="620" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="630" y="322" text-anchor="middle">13</text>
+  <rect class="cell" x="640" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="650" y="322" text-anchor="middle">14</text>
+  <rect class="cell" x="660" y="302" width="20" height="32" rx="2"/><text class="mono-sm" x="670" y="322" text-anchor="middle">15</text>
+
+  <!-- Highlight callout pill for Block amax -->
+  <rect class="pill-g" x="392" y="274" width="136" height="19" rx="9"/>
+  <text class="txt-g" x="460" y="287" text-anchor="middle">块内最大值 → 满刻度 6</text>
+  <line class="arr-g" x1="450" y1="293" x2="450" y2="300"/>
+
+  <!-- Bottom summary line -->
+  <text class="note" x="40" y="366">每块 16 × 4 bit + 8 bit 缩放 = 72 bit（等效 4.5 bit/元素），E4M3 尾数吃满 ±6 刻度，同精度比 MXFP4 省 36% Token</text>
+</svg>

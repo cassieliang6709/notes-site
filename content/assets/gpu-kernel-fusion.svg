@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-red { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .panel-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+      .sec-red { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .sec-green { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .k-box { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .k-txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .hbm-box { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .hbm-txt { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .sm-box { fill: #ffffff; stroke: #16a34a; stroke-width: 1.5; }
+      .stage { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .stage-txt { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #166534; }
+      .stage-cn { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #166534; }
+      .io-r { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .io-w { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .note-g { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .arr-r { stroke: #ea580c; stroke-width: 1.5; fill: none; marker-end: url(#ao); }
+      .arr-w { stroke: #b91c1c; stroke-width: 1.5; fill: none; marker-end: url(#ar); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.5; fill: none; marker-end: url(#ag); }
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">未融合算子多次往返 HBM vs 融合 Kernel 单次读写（以 GeLU 为例）</text>
+  <text class="sub" x="24" y="48">浮点运算次数相同，耗时差近 20 倍的关键在于中间张量是否反复写回显存</text>
+
+  <!-- TOP: Unfused -->
+  <rect class="panel-red" x="24" y="64" width="672" height="156" rx="8"/>
+  <text class="sec-red" x="38" y="86">未融合（PyTorch 逐项执行）：每步独立读写 HBM，中间张量反复落地（64M 元素实测 206.28 ms）</text>
+
+  <!-- 4 Kernels -->
+  <rect class="k-box" x="50" y="98" width="130" height="34" rx="6"/>
+  <text class="k-txt" x="115" y="119" text-anchor="middle">Kernel 1：算 x³</text>
+
+  <rect class="k-box" x="214" y="98" width="130" height="34" rx="6"/>
+  <text class="k-txt" x="279" y="119" text-anchor="middle">Kernel 2：线性组合</text>
+
+  <rect class="k-box" x="378" y="98" width="130" height="34" rx="6"/>
+  <text class="k-txt" x="443" y="119" text-anchor="middle">Kernel 3：算 tanh</text>
+
+  <rect class="k-box" x="542" y="98" width="130" height="34" rx="6"/>
+  <text class="k-txt" x="607" y="119" text-anchor="middle">Kernel 4：输出缩放</text>
+
+  <!-- Round-trip arrows K1 -->
+  <line class="arr-r" x1="97" y1="176" x2="97" y2="136"/>
+  <text class="io-r" x="90" y="160" text-anchor="end">读 x</text>
+  <line class="arr-w" x1="133" y1="132" x2="133" y2="172"/>
+  <text class="io-w" x="140" y="160" text-anchor="start">写 t1</text>
+
+  <!-- Round-trip arrows K2 -->
+  <line class="arr-r" x1="261" y1="176" x2="261" y2="136"/>
+  <text class="io-r" x="254" y="160" text-anchor="end">读 t1, x</text>
+  <line class="arr-w" x1="297" y1="132" x2="297" y2="172"/>
+  <text class="io-w" x="304" y="160" text-anchor="start">写 t2</text>
+
+  <!-- Round-trip arrows K3 -->
+  <line class="arr-r" x1="425" y1="176" x2="425" y2="136"/>
+  <text class="io-r" x="418" y="160" text-anchor="end">读 t2</text>
+  <line class="arr-w" x1="461" y1="132" x2="461" y2="172"/>
+  <text class="io-w" x="468" y="160" text-anchor="start">写 t3</text>
+
+  <!-- Round-trip arrows K4 -->
+  <line class="arr-r" x1="589" y1="176" x2="589" y2="136"/>
+  <text class="io-r" x="582" y="160" text-anchor="end">读 t3, x</text>
+  <line class="arr-w" x1="625" y1="132" x2="625" y2="172"/>
+  <text class="io-w" x="632" y="160" text-anchor="start">写 y</text>
+
+  <!-- HBM Bar -->
+  <rect class="hbm-box" x="44" y="176" width="632" height="32" rx="6"/>
+  <text class="hbm-txt" x="360" y="196" text-anchor="middle">片外 HBM 显存：每一步都把 256 MB 数据搬出再写回，算力全程空等</text>
+
+  <!-- BOTTOM: Fused -->
+  <rect class="panel-green" x="24" y="232" width="672" height="142" rx="8"/>
+  <text class="sec-green" x="38" y="254">融合 Kernel（F.gelu / torch.compile）：一次读入，中间值留片上寄存器，只写回最终结果（实测 10.63 ms）</text>
+
+  <!-- Left HBM Read -->
+  <rect class="hbm-box" x="44" y="274" width="112" height="82" rx="6"/>
+  <text class="hbm-txt" x="100" y="301" text-anchor="middle">HBM 显存</text>
+  <text class="mono" x="100" y="322" text-anchor="middle">仅读 1 次 x</text>
+  <text class="sub" x="100" y="340" text-anchor="middle">256 MB</text>
+
+  <line class="arr-g" x1="156" y1="315" x2="192" y2="315"/>
+
+  <!-- Fused SM Box -->
+  <rect class="sm-box" x="196" y="268" width="328" height="94" rx="8"/>
+  <text class="sec-green" x="360" y="288" text-anchor="middle">单个融合 Kernel（全部留在片上寄存器完成）</text>
+
+  <rect class="stage" x="210" y="300" width="52" height="28" rx="5"/>
+  <text class="stage-txt" x="236" y="318" text-anchor="middle">x³</text>
+  <line class="arr-g" x1="262" y1="314" x2="278" y2="314"/>
+
+  <rect class="stage" x="281" y="300" width="68" height="28" rx="5"/>
+  <text class="stage-txt" x="315" y="318" text-anchor="middle">ax+bx³</text>
+  <line class="arr-g" x1="349" y1="314" x2="365" y2="314"/>
+
+  <rect class="stage" x="368" y="300" width="56" height="28" rx="5"/>
+  <text class="stage-txt" x="396" y="318" text-anchor="middle">tanh</text>
+  <line class="arr-g" x1="424" y1="314" x2="440" y2="314"/>
+
+  <rect class="stage" x="443" y="300" width="67" height="28" rx="5"/>
+  <text class="stage-cn" x="476" y="318" text-anchor="middle">输出缩放</text>
+
+  <text class="note-g" x="360" y="349" text-anchor="middle">中间量 t1、t2、t3 均不写回 HBM，省掉全部额外显存往返</text>
+
+  <line class="arr-g" x1="524" y1="315" x2="560" y2="315"/>
+
+  <!-- Right HBM Write -->
+  <rect class="hbm-box" x="564" y="274" width="112" height="82" rx="6"/>
+  <text class="hbm-txt" x="620" y="301" text-anchor="middle">HBM 显存</text>
+  <text class="mono" x="620" y="322" text-anchor="middle">仅写 1 次 y</text>
+  <text class="sub" x="620" y="340" text-anchor="middle">256 MB</text>
+</svg>

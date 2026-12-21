@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-ppo { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .panel-grpo { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; }
+      .h-ppo { font: 600 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .h-grpo { font: 600 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .box-train { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .box-critic { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.3; }
+      .box-frozen { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .box-gone { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .box-rule { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; }
+      .box-calc { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .box-calc-g { fill: #ffffff; stroke: #86efac; stroke-width: 1.2; }
+      .m-name { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .m-gone { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #94a3b8; text-decoration: line-through; }
+      .m-sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .m-sub-g { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .txt { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .pill-pos { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .pill-neg { fill: #fee2e2; stroke: #dc2626; stroke-width: 1; }
+      .mono-pos { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .mono-neg { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">PPO 四模型显存布局 vs GRPO 组内均值基线对比</text>
+  <text class="sub" x="24" y="48">GRPO 砍掉同尺寸价值网络（Critic）并改用规则检查器，训练时只更新 1 个大模型</text>
+
+  <!-- LEFT: PPO -->
+  <rect class="panel-ppo" x="24" y="66" width="326" height="302" rx="8"/>
+  <text class="h-ppo" x="40" y="90">PPO：4 套模型常驻显存</text>
+
+  <rect class="box-train" x="40" y="104" width="140" height="56" rx="6"/>
+  <text class="m-name" x="110" y="126" text-anchor="middle">Policy 策略模型</text>
+  <text class="m-sub" x="110" y="145" text-anchor="middle">可训练 · 权重+梯度+优化器</text>
+
+  <rect class="box-critic" x="194" y="104" width="140" height="56" rx="6"/>
+  <text class="m-name" x="264" y="126" text-anchor="middle">Value 价值网络</text>
+  <text class="m-sub" x="264" y="145" text-anchor="middle">可训练 · 估基准分 V(s)</text>
+
+  <rect class="box-frozen" x="40" y="172" width="140" height="52" rx="6"/>
+  <text class="m-name" x="110" y="193" text-anchor="middle">Reference 参考模型</text>
+  <text class="m-sub" x="110" y="211" text-anchor="middle">冻结 · 计算 KL 惩罚</text>
+
+  <rect class="box-frozen" x="194" y="172" width="140" height="52" rx="6"/>
+  <text class="m-name" x="264" y="193" text-anchor="middle">Reward 奖励模型</text>
+  <text class="m-sub" x="264" y="211" text-anchor="middle">冻结 · 给回答打代理分</text>
+
+  <rect class="box-calc" x="40" y="238" width="294" height="62" rx="6"/>
+  <text class="txt" x="52" y="258">优势估计：依赖 Critic 逐位预测期望分</text>
+  <text class="mono" x="52" y="278">A = Reward(x, y) − Value(x, y)</text>
+  <text class="txt-s" x="52" y="294">需与 Policy 同尺寸，额外吃掉近一半显存</text>
+
+  <text class="txt-s" x="40" y="324">• Policy 与 Value 同步更新，超参敏感难调</text>
+  <text class="txt-s" x="40" y="344">• 每次采样后多步更新需靠 ratio 裁剪防跑偏</text>
+
+  <!-- RIGHT: GRPO -->
+  <rect class="panel-grpo" x="364" y="66" width="332" height="302" rx="8"/>
+  <text class="h-grpo" x="380" y="90">GRPO：砍掉 Critic，用组内均值当基线</text>
+
+  <rect class="box-train" x="380" y="104" width="144" height="56" rx="6"/>
+  <text class="m-name" x="452" y="126" text-anchor="middle">Policy 策略模型</text>
+  <text class="m-sub" x="452" y="145" text-anchor="middle">唯一可训练 · 同题采样 G 次</text>
+
+  <rect class="box-frozen" x="536" y="104" width="144" height="56" rx="6"/>
+  <text class="m-name" x="608" y="126" text-anchor="middle">Reference 参考模型</text>
+  <text class="m-sub" x="608" y="145" text-anchor="middle">冻结 · 计算 KL 惩罚</text>
+
+  <rect class="box-gone" x="380" y="172" width="144" height="52" rx="6"/>
+  <text class="m-gone" x="452" y="193" text-anchor="middle">Value 价值网络</text>
+  <text class="m-sub-g" x="452" y="211" text-anchor="middle">已移除 · 省去第二套训练态</text>
+
+  <rect class="box-rule" x="536" y="172" width="144" height="52" rx="6"/>
+  <text class="m-name" x="608" y="193" text-anchor="middle">规则检查器（无参数）</text>
+  <text class="m-sub" x="608" y="211" text-anchor="middle">核对答案 / 单测 → 0 或 1</text>
+
+  <rect class="box-calc-g" x="380" y="238" width="300" height="62" rx="6"/>
+  <text class="txt" x="390" y="257">同题采样 G = 4 次，按组内均值算相对优势：</text>
+  <rect class="pill-pos" x="389" y="267" width="66" height="24" rx="5"/>
+  <text class="mono-pos" x="422" y="283" text-anchor="middle">1 → +1.73</text>
+  <rect class="pill-neg" x="461" y="267" width="66" height="24" rx="5"/>
+  <text class="mono-neg" x="494" y="283" text-anchor="middle">0 → -0.58</text>
+  <rect class="pill-neg" x="533" y="267" width="66" height="24" rx="5"/>
+  <text class="mono-neg" x="566" y="283" text-anchor="middle">0 → -0.58</text>
+  <rect class="pill-neg" x="605" y="267" width="66" height="24" rx="5"/>
+  <text class="mono-neg" x="638" y="283" text-anchor="middle">0 → -0.58</text>
+
+  <text class="txt-s" x="380" y="324">• 比组内均分高就鼓励，低就压低，无需训基线</text>
+  <text class="txt-s" x="380" y="344">• 全对或全错时优势全 0，训练前需按难度筛题</text>
+</svg>

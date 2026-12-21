@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .domain { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h-domain { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .box-blue { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .box-orange { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.4; }
+      .box-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }
+      .box-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.4; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-green { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .dim-blue { fill: #2563eb; }
+      .dim-orange { fill: #ea580c; }
+      .dim-green { fill: #16a34a; }
+      .dim-red { fill: #dc2626; }
+      .dim-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .ortho-pill { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .ortho-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .lbl-pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .footer-bar { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="379" rx="10"/>
+  <text class="title" x="24" y="29">矩阵 A（m × n，秩为 r）的四个基本子空间与正交关系</text>
+  <text class="sub" x="24" y="47">输入拆成行空间与零空间两个垂直分量，零空间归零，行空间一一映射到列空间</text>
+
+  <!-- Left Domain: R^n -->
+  <rect class="domain" x="24" y="64" width="256" height="266" rx="8"/>
+  <text class="h-domain" x="152" y="86" text-anchor="middle">输入空间 ℝⁿ（总维数 n）</text>
+
+  <!-- Row space C(A^T) -->
+  <rect class="box-blue" x="40" y="98" width="224" height="86" rx="6"/>
+  <text class="h-blue" x="54" y="121">行空间 C(Aᵀ)</text>
+  <rect class="dim-blue" x="194" y="106" width="58" height="20" rx="10"/>
+  <text class="dim-txt" x="223" y="120" text-anchor="middle">维数 r</text>
+  <text class="body" x="54" y="146">输入里的有效分量 xᵣ</text>
+  <text class="sub" x="54" y="168">标准正交基：SVD 中 V 的前 r 列</text>
+
+  <!-- Orthogonal symbol left -->
+  <line x1="152" y1="184" x2="152" y2="224" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <rect class="ortho-pill" x="82" y="193" width="140" height="22" rx="11"/>
+  <text class="ortho-txt" x="152" y="208" text-anchor="middle">C(Aᵀ) ⊥ N(A)（正交）</text>
+
+  <!-- Null space N(A) -->
+  <rect class="box-orange" x="40" y="224" width="224" height="90" rx="6"/>
+  <text class="h-orange" x="54" y="247">零空间 N(A)</text>
+  <rect class="dim-orange" x="180" y="232" width="72" height="20" rx="10"/>
+  <text class="dim-txt" x="216" y="246" text-anchor="middle">维数 n − r</text>
+  <text class="body" x="54" y="272">满足 Axₙ = 0 的全部解</text>
+  <text class="sub" x="54" y="294">标准正交基：SVD 中 V 的后 n − r 列</text>
+
+  <!-- Right Codomain: R^m -->
+  <rect class="domain" x="440" y="64" width="256" height="266" rx="8"/>
+  <text class="h-domain" x="568" y="86" text-anchor="middle">输出空间 ℝᵐ（总维数 m）</text>
+
+  <!-- Column space C(A) -->
+  <rect class="box-green" x="456" y="98" width="224" height="86" rx="6"/>
+  <text class="h-green" x="470" y="121">列空间 C(A)</text>
+  <rect class="dim-green" x="610" y="106" width="58" height="20" rx="10"/>
+  <text class="dim-txt" x="639" y="120" text-anchor="middle">维数 r</text>
+  <text class="body" x="470" y="146">所有可能输出 b = Ax 的集合</text>
+  <text class="sub" x="470" y="168">标准正交基：SVD 中 U 的前 r 列</text>
+
+  <!-- Orthogonal symbol right -->
+  <line x1="568" y1="184" x2="568" y2="224" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <rect class="ortho-pill" x="498" y="193" width="140" height="22" rx="11"/>
+  <text class="ortho-txt" x="568" y="208" text-anchor="middle">C(A) ⊥ N(Aᵀ)（正交）</text>
+
+  <!-- Left null space N(A^T) -->
+  <rect class="box-red" x="456" y="224" width="224" height="90" rx="6"/>
+  <text class="h-red" x="470" y="247">左零空间 N(Aᵀ)</text>
+  <rect class="dim-red" x="596" y="232" width="72" height="20" rx="10"/>
+  <text class="dim-txt" x="632" y="246" text-anchor="middle">维数 m − r</text>
+  <text class="body" x="470" y="272">最小二乘误差 e = b − Ax̂ 落于此</text>
+  <text class="sub" x="470" y="294">标准正交基：SVD 中 U 的后 m − r 列</text>
+
+  <!-- Middle mapping arrows (channel x=280..440, 160px wide) -->
+  <!-- Forward A: row space -> col space -->
+  <line x1="284" y1="130" x2="434" y2="130" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect class="lbl-pill" x="294" y="102" width="132" height="22" rx="11"/>
+  <text class="ortho-txt" x="360" y="117" text-anchor="middle">A：一一映射（可逆）</text>
+
+  <!-- Reverse A+: col space -> row space -->
+  <line x1="436" y1="158" x2="286" y2="158" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>
+  <rect class="lbl-pill" x="298" y="164" width="124" height="22" rx="11"/>
+  <text class="ortho-txt" x="360" y="179" text-anchor="middle">A⁺ 伪逆（还原 xᵣ）</text>
+
+  <!-- Zero point in R^m where C(A) and N(A^T) meet -->
+  <circle cx="456" cy="204" r="9" fill="#0f172a"/>
+  <text class="mono" x="456" y="208" text-anchor="middle" style="fill:#ffffff; font-size:10.5px;">0</text>
+
+  <!-- Null space -> 0 vector -->
+  <path d="M 284 268 Q 372 268 445 212" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <rect class="lbl-pill" x="292" y="274" width="136" height="22" rx="11"/>
+  <text class="ortho-txt" x="360" y="289" text-anchor="middle">Axₙ = 0（全部归零）</text>
+
+  <!-- Bottom rank-nullity summary bar -->
+  <rect class="footer-bar" x="24" y="342" width="672" height="26" rx="6"/>
+  <text class="mono" x="360" y="359" text-anchor="middle">秩-零化度定理：dim C(Aᵀ) + dim N(A) = r + (n − r) = n    |    dim C(A) + dim N(Aᵀ) = r + (m − r) = m</text>
+</svg>

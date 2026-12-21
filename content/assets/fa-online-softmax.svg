@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-hi { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; }
+      .card-ok { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; }
+      .panel-bot { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .inner { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .inner-hi { fill: #ffffff; stroke: #fdba74; stroke-width: 1.2; }
+      .sec-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .badge-txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .txt-b { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .txt-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt-o { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .txt-g { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .mono-o { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .mono-b { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .arr { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#agray); }
+    </style>
+    <marker id="agray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="29">Online Softmax：遇到更大值时用 exp(m_old − m_new) 增量修正分母与输出</text>
+  <text class="sub" x="24" y="47">以输入 x = [1, 3, 2] 为例，只扫一遍就能得到与两遍 Safe Softmax 完全一致的结果</text>
+
+  <!-- Step 1 -->
+  <rect class="card" x="24" y="64" width="200" height="182" rx="8"/>
+  <rect fill="#475569" x="36" y="76" width="176" height="24" rx="12"/>
+  <text class="badge-txt" x="124" y="92" text-anchor="middle">第 1 步 · 读入 x₁ = 1</text>
+
+  <text class="mono" x="124" y="122" text-anchor="middle">m_old = -∞ → m_new = 1</text>
+  <text class="txt-s" x="124" y="142" text-anchor="middle">确立首个基准 m = 1</text>
+
+  <rect class="inner" x="32" y="154" width="184" height="54" rx="6"/>
+  <text class="mono" x="124" y="175" text-anchor="middle">d = 0 + e^(1−1)</text>
+  <text class="mono-b" x="124" y="196" text-anchor="middle">d = 1.0000</text>
+  <text class="txt-s" x="124" y="230" text-anchor="middle">旧项此时为空，直接累加</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="arr" x1="226" y1="155" x2="256" y2="155"/>
+
+  <!-- Step 2 (Highlight) -->
+  <rect class="card-hi" x="260" y="64" width="200" height="182" rx="8"/>
+  <rect fill="#ea580c" x="272" y="76" width="176" height="24" rx="12"/>
+  <text class="badge-txt" x="360" y="92" text-anchor="middle">第 2 步 · 读入 x₂ = 3（新高）</text>
+
+  <text class="mono-o" x="360" y="122" text-anchor="middle">m_old = 1 → m_new = 3</text>
+  <rect fill="#ffedd5" x="272" y="130" width="176" height="20" rx="4"/>
+  <text class="txt-o" x="360" y="144" text-anchor="middle">修正因子 α = e^(1−3) = 0.1353</text>
+
+  <rect class="inner-hi" x="268" y="156" width="184" height="54" rx="6"/>
+  <text class="mono" x="360" y="177" text-anchor="middle">d = 1.0 × α + e^(3−3)</text>
+  <text class="mono-o" x="360" y="198" text-anchor="middle">d = 1.1353</text>
+  <text class="txt-o" x="360" y="230" text-anchor="middle">旧累加和无须重读，直接换基准</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="arr" x1="462" y1="155" x2="492" y2="155"/>
+
+  <!-- Step 3 -->
+  <rect class="card-ok" x="496" y="64" width="200" height="182" rx="8"/>
+  <rect fill="#16a34a" x="508" y="76" width="176" height="24" rx="12"/>
+  <text class="badge-txt" x="596" y="92" text-anchor="middle">第 3 步 · 读入 x₃ = 2（未超）</text>
+
+  <text class="mono" x="596" y="122" text-anchor="middle">m_old = 3 → m_new = 3</text>
+  <text class="txt-s" x="596" y="142" text-anchor="middle">基准不变，α = e^(3−3) = 1</text>
+
+  <rect class="inner" x="504" y="154" width="184" height="54" rx="6"/>
+  <text class="mono" x="596" y="175" text-anchor="middle">d = 1.1353 × 1 + e^(2−3)</text>
+  <text class="mono-b" x="596" y="196" text-anchor="middle">d = 1.5032</text>
+  <text class="txt-g" x="596" y="230" text-anchor="middle">与两遍算法结果 1.5032 一致</text>
+
+  <!-- Bottom Panel: Extension to Blocked Attention -->
+  <rect class="panel-bot" x="24" y="260" width="672" height="114" rx="8"/>
+  <text class="sec-blue" x="40" y="282">扩展到分块注意力：分母 l 与输出分子 O 共用同一个基准 m 和修正因子 α</text>
+
+  <rect class="inner" x="40" y="294" width="204" height="66" rx="6"/>
+  <text class="txt-b" x="142" y="313" text-anchor="middle">同一修正因子（恒 ≤ 1）</text>
+  <text class="mono-o" x="142" y="333" text-anchor="middle">α = exp(m_old − m_new)</text>
+  <text class="txt-s" x="142" y="350" text-anchor="middle">指数 ≤ 0，换基准永不溢出</text>
+
+  <rect class="inner" x="258" y="294" width="204" height="66" rx="6"/>
+  <text class="txt-b" x="360" y="313" text-anchor="middle">在线更新分母 l</text>
+  <text class="mono-b" x="360" y="333" text-anchor="middle">l ← l · α + rowsum(Pⱼ)</text>
+  <text class="txt-s" x="360" y="350" text-anchor="middle">两段状态 (m, l) 支持任意合并</text>
+
+  <rect class="inner" x="476" y="294" width="204" height="66" rx="6"/>
+  <text class="txt-b" x="578" y="313" text-anchor="middle">同步更新输出 O</text>
+  <text class="mono-b" x="578" y="333" text-anchor="middle">O ← O · α + Pⱼ Vⱼ</text>
+  <text class="txt-s" x="578" y="350" text-anchor="middle">全部 KV 块扫完再统一除以 l</text>
+</svg>

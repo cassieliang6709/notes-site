@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.4; }
+      .panel-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.4; }
+      .panel-slate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-slate { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .body { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .kv-row { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .kv-row-new { fill: #fed7aa; stroke: #c2410c; stroke-width: 1.2; }
+      .state-box { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
+      .grid-line { stroke: #93c5fd; stroke-width: 0.8; }
+      .chip { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; }
+      .pill-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .badge-orange { fill: #ea580c; }
+      .badge-blue { fill: #2563eb; }
+      .badge-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .arr-o { stroke: #ea580c; stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+      .arr-b { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+      .stat-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .stat-top { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .stat-val { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2563eb; }
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="387" rx="10"/>
+  <text class="title" x="24" y="29">标准注意力 KV 缓存 vs 线性注意力状态矩阵 S</text>
+  <text class="sub" x="24" y="47">标准注意力逐词追加缓存行，线性注意力把所有历史持续压进一块固定维度矩阵</text>
+
+  <!-- Left Panel: Standard Attention KV Cache -->
+  <rect class="panel-orange" x="24" y="62" width="324" height="218" rx="8"/>
+  <text class="h-orange" x="40" y="84">标准注意力：随长度 N 膨胀的 KV 缓存</text>
+
+  <!-- K cache column -->
+  <text class="mono-sm" x="98" y="104" text-anchor="middle">K 缓存 [N × d]</text>
+  <rect class="kv-row" x="42" y="110" width="112" height="20" rx="3"/>
+  <text class="mono-sm" x="98" y="124" text-anchor="middle">tok 1 : k_1</text>
+  <rect class="kv-row" x="42" y="134" width="112" height="20" rx="3"/>
+  <text class="mono-sm" x="98" y="148" text-anchor="middle">tok 2 : k_2</text>
+  <rect class="kv-row" x="42" y="158" width="112" height="20" rx="3"/>
+  <text class="mono-sm" x="98" y="172" text-anchor="middle">... 历史行 ...</text>
+  <rect class="kv-row-new" x="42" y="182" width="112" height="20" rx="3"/>
+  <text class="mono" x="98" y="196" text-anchor="middle">tok N : k_N</text>
+
+  <!-- V cache column -->
+  <text class="mono-sm" x="226" y="104" text-anchor="middle">V 缓存 [N × d]</text>
+  <rect class="kv-row" x="170" y="110" width="112" height="20" rx="3"/>
+  <text class="mono-sm" x="226" y="124" text-anchor="middle">tok 1 : v_1</text>
+  <rect class="kv-row" x="170" y="134" width="112" height="20" rx="3"/>
+  <text class="mono-sm" x="226" y="148" text-anchor="middle">tok 2 : v_2</text>
+  <rect class="kv-row" x="170" y="158" width="112" height="20" rx="3"/>
+  <text class="mono-sm" x="226" y="172" text-anchor="middle">... 历史行 ...</text>
+  <rect class="kv-row-new" x="170" y="182" width="112" height="20" rx="3"/>
+  <text class="mono" x="226" y="196" text-anchor="middle">tok N : v_N</text>
+
+  <!-- Vertical growth arrow -->
+  <line class="arr-o" x1="306" y1="114" x2="306" y2="198"/>
+  <rect class="pill-bg" x="288" y="144" width="36" height="22" rx="6"/>
+  <text class="mono-sm" x="306" y="159" text-anchor="middle">+N</text>
+
+  <rect class="badge-orange" x="42" y="216" width="288" height="24" rx="12"/>
+  <text class="badge-txt" x="186" y="232" text-anchor="middle">Prefill 算力 O(N²) · Decode 缓存与搬运 O(N)</text>
+  <text class="body" x="186" y="262" text-anchor="middle">每吐 1 词都要重读全部 N 行历史，长文撞带宽墙</text>
+
+  <!-- Right Panel: Linear Attention Fixed State -->
+  <rect class="panel-blue" x="372" y="62" width="324" height="218" rx="8"/>
+  <text class="h-blue" x="388" y="84">线性注意力：固定尺寸的状态矩阵 S</text>
+
+  <!-- Input chip -->
+  <rect class="chip" x="386" y="128" width="76" height="48" rx="6"/>
+  <text class="body" x="424" y="148" text-anchor="middle">新词输入</text>
+  <text class="mono" x="424" y="165" text-anchor="middle">k_t, v_t</text>
+
+  <line class="arr-b" x1="462" y1="152" x2="488" y2="152"/>
+
+  <!-- Fixed d x d State Matrix -->
+  <rect class="state-box" x="492" y="112" width="80" height="80" rx="6"/>
+  <line class="grid-line" x1="512" y1="112" x2="512" y2="192"/>
+  <line class="grid-line" x1="532" y1="112" x2="532" y2="192"/>
+  <line class="grid-line" x1="552" y1="112" x2="552" y2="192"/>
+  <line class="grid-line" x1="492" y1="132" x2="572" y2="132"/>
+  <line class="grid-line" x1="492" y1="152" x2="572" y2="152"/>
+  <line class="grid-line" x1="492" y1="172" x2="572" y2="172"/>
+  <rect class="pill-bg" x="500" y="139" width="64" height="26" rx="5"/>
+  <text class="mono" x="532" y="156" text-anchor="middle">S_t d×d</text>
+
+  <!-- Self-loop update above S_t -->
+  <path class="arr-b" d="M514 112 C514 94, 550 94, 550 110"/>
+  <rect class="pill-bg" x="502" y="88" width="60" height="18" rx="9"/>
+  <text class="mono-sm" x="532" y="100" text-anchor="middle">原地更新</text>
+
+  <line class="arr-b" x1="572" y1="152" x2="598" y2="152"/>
+
+  <!-- Output chip -->
+  <rect class="chip" x="602" y="128" width="80" height="48" rx="6"/>
+  <text class="body" x="642" y="148" text-anchor="middle">查询输出</text>
+  <text class="mono" x="642" y="165" text-anchor="middle">o_t = S_t q_t</text>
+
+  <rect class="badge-blue" x="390" y="216" width="288" height="24" rx="12"/>
+  <text class="badge-txt" x="534" y="232" text-anchor="middle">Prefill 算力 O(N) · Decode 状态与搬运 O(1)</text>
+  <text class="body" x="534" y="262" text-anchor="middle">无论多长只读写 1 张 d × d 状态表，开销恒定</text>
+
+  <!-- Bottom Quantitative Strip -->
+  <rect class="panel-slate" x="24" y="294" width="672" height="78" rx="8"/>
+  <text class="h-slate" x="38" y="314">单请求显存对比：64 层 · 32 头 · d = 128（GQA-8 BF16 缓存 vs 纯 GDN FP32 状态）</text>
+
+  <rect class="stat-card" x="36" y="324" width="154" height="38" rx="5"/>
+  <text class="stat-top" x="113" y="339" text-anchor="middle">512 词（持平拐点）</text>
+  <text class="stat-val" x="113" y="355" text-anchor="middle">128 MiB vs 128 MiB</text>
+
+  <rect class="stat-card" x="200" y="324" width="154" height="38" rx="5"/>
+  <text class="stat-top" x="277" y="339" text-anchor="middle">32K 词（省 64 倍）</text>
+  <text class="stat-val" x="277" y="355" text-anchor="middle">8 GiB vs 0.125 GiB</text>
+
+  <rect class="stat-card" x="364" y="324" width="154" height="38" rx="5"/>
+  <text class="stat-top" x="441" y="339" text-anchor="middle">128K 词（省 256 倍）</text>
+  <text class="stat-val" x="441" y="355" text-anchor="middle">32 GiB vs 0.125 GiB</text>
+
+  <rect class="stat-card" x="528" y="324" width="154" height="38" rx="5"/>
+  <text class="stat-top" x="605" y="339" text-anchor="middle">1M 词（省 2048 倍）</text>
+  <text class="stat-val" x="605" y="355" text-anchor="middle">256 GiB vs 0.125 GiB</text>
+</svg>

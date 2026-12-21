@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 392" width="700" height="392">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #64748b; }
+      .axis-label { font: 500 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .tick { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis { stroke: #475569; stroke-width: 1.4; }
+      .isoflop { stroke: #ea580c; stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+      .isoloss { stroke: #94a3b8; stroke-width: 1.8; fill: none; }
+      .isoloss-hi { stroke: #64748b; stroke-width: 2.1; fill: none; }
+      .frontier { stroke: #2563eb; stroke-width: 3; stroke-linecap: round; fill: none; }
+      .lbl-blue { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .lbl-org { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .lbl-loss { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .dot-t { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .dot-s { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .zone { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .leader { stroke: #64748b; stroke-width: 1.1; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="699" height="391" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="28" y="30">固定算力预算下 Chinchilla 最优分配（D ≈ 20N）与等高线</text>
+  <text class="sub" x="28" y="48">双对数坐标（模型参数量 N vs 训练词数 D）｜橙色虚线为固定算力 C = 6ND，灰色曲线为等 Loss 线</text>
+
+  <!-- Plot Area: x0=80, x1=636 (w=556); y0=70, y1=318 (h=248) -->
+  <!-- Background split along D = 20N: (177.2,318) -> (636,113.3) -->
+  <polygon points="80,70 636,70 636,113.3 177.2,318 80,318" fill="#eff6ff" opacity="0.45"/>
+  <polygon points="177.2,318 636,113.3 636,318" fill="#fff7ed" opacity="0.45"/>
+
+  <!-- Grid lines -->
+  <!-- Y ticks: 10B(318), 100B(256), 1T(194), 10T(132), 100T(70) -->
+  <line class="grid" x1="80" y1="256" x2="636" y2="256"/>
+  <line class="grid" x1="80" y1="194" x2="636" y2="194"/>
+  <line class="grid" x1="80" y1="132" x2="636" y2="132"/>
+  <line class="grid" x1="80" y1="70"  x2="636" y2="70"/>
+
+  <!-- X ticks: 0.1B(80), 1B(219), 10B(358), 100B(497), 1T(636) -->
+  <line class="grid" x1="219" y1="70" x2="219" y2="318"/>
+  <line class="grid" x1="358" y1="70" x2="358" y2="318"/>
+  <line class="grid" x1="497" y1="70" x2="497" y2="318"/>
+  <line class="grid" x1="636" y1="70" x2="636" y2="318"/>
+
+  <!-- Exact Besiroglu 2024 Iso-Loss Contours -->
+  <polyline class="isoloss" points="170.6,74.3 188.7,172.5 206.8,210.0 224.9,232.6 243.0,248.3 261.2,260.1 279.3,269.3 297.4,276.7 315.5,282.8 333.6,287.8 351.7,292.1 369.8,295.8 388.0,299.0 406.1,301.7 424.2,304.1 442.3,306.1 460.4,308.0 478.5,309.6 496.7,311.0 514.8,312.2 532.9,313.3 551.0,314.3 569.1,315.2 587.2,316.0 605.3,316.7 623.5,317.3 636.0,317.7"/>
+  <polyline class="isoloss-hi" points="381.0,72.6 390.7,101.0 400.5,120.4 410.3,135.0 420.0,146.5 429.8,156.0 439.5,164.0 449.3,170.8 459.0,176.7 468.8,181.9 478.5,186.4 488.3,190.5 498.0,194.2 507.8,197.5 517.6,200.5 527.3,203.2 537.1,205.7 546.8,207.9 556.6,210.0 566.3,211.9 576.1,213.7 585.8,215.4 595.6,216.9 605.3,218.3 615.1,219.6 624.9,220.8 634.6,221.9 636.0,222.1"/>
+  <polyline class="isoloss" points="481.3,71.1 486.9,81.7 492.5,90.7 498.0,98.5 503.6,105.4 509.2,111.4 514.8,116.9 520.3,121.8 525.9,126.2 531.5,130.3 537.1,134.0 542.6,137.5 548.2,140.7 553.8,143.6 559.4,146.4 564.9,149.0 570.5,151.4 576.1,153.7 581.7,155.8 587.2,157.8 592.8,159.7 598.4,161.5 603.9,163.2 609.5,164.8 615.1,166.3 620.7,167.7 626.2,169.1 631.8,170.4 636.0,171.3"/>
+
+  <!-- IsoFLOP Constant-Compute Lines (C = 6ND) -->
+  <!-- C = 1e21: (80, 180.2) -> (388.9, 318) -->
+  <line class="isoflop" x1="80" y1="180.2" x2="388.9" y2="318"/>
+  <!-- C = 5.76e23: (216.5, 70) -> (636, 257.1) -->
+  <line class="isoflop" x1="216.5" y1="70" x2="636" y2="257.1"/>
+  <!-- C = 1e25: (388.9, 70) -> (636, 180.2) -->
+  <line class="isoflop" x1="388.9" y1="70" x2="636" y2="180.2"/>
+
+  <!-- Chinchilla Compute-Optimal Frontier: D = 20N -->
+  <line class="frontier" x1="177.2" y1="318" x2="636" y2="113.3"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="80" y1="318" x2="636" y2="318"/>
+  <line class="axis" x1="80" y1="70"  x2="80"  y2="318"/>
+
+  <!-- Y tick labels -->
+  <text class="tick" x="72" y="322" text-anchor="end">10B</text>
+  <text class="tick" x="72" y="260" text-anchor="end">100B</text>
+  <text class="tick" x="72" y="198" text-anchor="end">1T</text>
+  <text class="tick" x="72" y="136" text-anchor="end">10T</text>
+  <text class="tick" x="72" y="74"  text-anchor="end">100T</text>
+
+  <!-- X tick labels -->
+  <text class="tick" x="80"  y="335" text-anchor="middle">0.1B</text>
+  <text class="tick" x="219" y="335" text-anchor="middle">1B</text>
+  <text class="tick" x="358" y="335" text-anchor="middle">10B</text>
+  <text class="tick" x="497" y="335" text-anchor="middle">100B</text>
+  <text class="tick" x="636" y="335" text-anchor="middle">1T</text>
+
+  <!-- Axis titles -->
+  <text class="axis-label" x="358" y="358" text-anchor="middle">模型参数量 N（对数刻度）</text>
+  <text class="axis-label" x="22" y="194" text-anchor="middle" transform="rotate(-90 22 194)">训练词数 D（token 数）</text>
+
+  <!-- Iso-Loss Labels on right edge -->
+  <rect x="640" y="305" width="52" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="lbl-loss" x="644" y="318">L=2.31</text>
+
+  <rect x="640" y="211" width="52" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="lbl-loss" x="644" y="224">L=1.97</text>
+
+  <rect x="640" y="160" width="52" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="lbl-loss" x="644" y="173">L=1.91</text>
+
+  <!-- IsoFLOP Labels with white translucent pills -->
+  <rect x="86" y="189" width="76" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="lbl-org" x="92" y="202">C = 10²¹</text>
+
+  <rect x="234" y="75" width="98" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="lbl-org" x="240" y="88">C = 5.76×10²³</text>
+
+  <rect x="404" y="75" width="74" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="lbl-org" x="410" y="88">C = 10²⁵</text>
+
+  <!-- Zone Tags -->
+  <rect x="88" y="76" width="126" height="32" rx="5" fill="#ffffff" opacity="0.92"/>
+  <text class="zone" x="95" y="90">推理友好过训练区</text>
+  <text class="zone" x="95" y="104">（D &gt; 20N）</text>
+
+  <rect x="442" y="286" width="184" height="22" rx="5" fill="#ffffff" opacity="0.92"/>
+  <text class="zone" x="534" y="301" text-anchor="middle">欠训练区（D &lt; 20N，数据不足）</text>
+
+  <!-- Frontier Label -->
+  <rect x="514" y="79" width="118" height="24" rx="5" fill="#ffffff" opacity="0.92" stroke="#bfdbfe" stroke-width="1"/>
+  <text class="lbl-blue" x="573" y="95" text-anchor="middle">最优线 D ≈ 20N</text>
+  <line x1="598" y1="103" x2="608" y2="123" stroke="#2563eb" stroke-width="1.2"/>
+
+  <!-- Landmark Model Dots & Non-overlapping Callout Pills -->
+  <!-- 1. LLaMA 3 8B: (344.5, 121.1) -->
+  <circle cx="344.5" cy="121.1" r="4.8" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <line class="leader" x1="339" y1="121.1" x2="322" y2="121.1"/>
+  <rect x="196" y="110" width="126" height="29" rx="5" fill="#ffffff" opacity="0.92" stroke="#bbf7d0" stroke-width="1"/>
+  <text class="dot-t" x="204" y="123">LLaMA 3 8B</text>
+  <text class="dot-s" x="204" y="135">8B · 15T（1900×）</text>
+
+  <!-- 2. LLaMA 2 7B: (333.8, 175.3) -->
+  <circle cx="333.8" cy="175.3" r="4.8" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <line class="leader" x1="328" y1="175.3" x2="310" y2="175.3"/>
+  <rect x="196" y="162" width="114" height="28" rx="5" fill="#ffffff" opacity="0.92" stroke="#bbf7d0" stroke-width="1"/>
+  <text class="dot-t" x="203" y="175">LLaMA 2 7B</text>
+  <text class="dot-s" x="203" y="187">6.7B · 2T</text>
+
+  <!-- 3. Chinchilla: (475.5, 184.9) -->
+  <circle cx="475.5" cy="184.9" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.6"/>
+  <line class="leader" x1="471" y1="189" x2="458" y2="200"/>
+  <rect x="332" y="198" width="128" height="29" rx="5" fill="#ffffff" opacity="0.94" stroke="#93c5fd" stroke-width="1.2"/>
+  <text class="dot-t" x="340" y="211" fill="#1d4ed8">Chinchilla（切点）</text>
+  <text class="dot-s" x="340" y="223">70B · 1.4T（20×）</text>
+
+  <!-- 4. GPT-3: (530.8, 226.4) -->
+  <circle cx="530.8" cy="226.4" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <line class="leader" x1="526" y1="230" x2="508" y2="244"/>
+  <rect x="396" y="242" width="114" height="28" rx="5" fill="#ffffff" opacity="0.92" stroke="#fecaca" stroke-width="1"/>
+  <text class="dot-t" x="404" y="255">GPT-3</text>
+  <text class="dot-s" x="404" y="267">175B · 300B</text>
+
+  <!-- 5. Gopher: (559.1, 226.4) -->
+  <circle cx="559.1" cy="226.4" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <line class="leader" x1="562" y1="231" x2="574" y2="246"/>
+  <rect x="526" y="246" width="102" height="28" rx="5" fill="#ffffff" opacity="0.92" stroke="#fecaca" stroke-width="1"/>
+  <text class="dot-t" x="534" y="259">Gopher</text>
+  <text class="dot-s" x="534" y="271">280B · 300B</text>
+
+  <!-- Bottom legend -->
+  <circle cx="90" cy="376" r="4" fill="#2563eb"/>
+  <text class="sub" x="100" y="380">算力最优切点（Chinchilla）</text>
+  <circle cx="268" cy="376" r="4" fill="#16a34a"/>
+  <text class="sub" x="278" y="380">推理导向过训练模型</text>
+  <circle cx="426" cy="376" r="4" fill="#dc2626"/>
+  <text class="sub" x="436" y="380">早期欠训练大模型（同算力下 Loss 更高）</text>
+</svg>

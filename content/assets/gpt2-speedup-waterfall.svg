@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .col-hd { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .stage { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .stage-em { font: 700 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .note { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .note-em { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .val { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .val-w { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .tick { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; }
+      .sep { stroke: #cbd5e1; stroke-width: 1.1; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="397" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="30">GPT-2 124M 训练吞吐阶梯提速（A100 80GB，序列长度 T = 1024）</text>
+  <text class="sub" x="24" y="49">单卡前五步固定微批次 B = 16（16,384 tok/step）；第 6 步扩展至 8 卡并行，右端用断轴标出百万级跃迁</text>
+
+  <!-- Column headers -->
+  <text class="col-hd" x="24" y="74">优化阶段</text>
+  <text class="col-hd" x="182" y="74">训练吞吐（tokens/s）· 单步耗时 · 相对基线</text>
+  <text class="col-hd" x="534" y="74">主要消除的瓶颈</text>
+  <line x1="24" y1="81" x2="696" y2="81" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Plot grid (x0=182, 0..200K -> 182..382, 1px = 1K tok/s) -->
+  <line class="axis" x1="182" y1="86" x2="182" y2="354"/>
+  <line class="grid" x1="232" y1="86" x2="232" y2="354"/>
+  <line class="grid" x1="282" y1="86" x2="282" y2="354"/>
+  <line class="grid" x1="332" y1="86" x2="332" y2="354"/>
+  <line class="grid" x1="382" y1="86" x2="382" y2="354"/>
+
+  <!-- Row 1: FP32 baseline (16.4K, 1000 ms, 1.0x) -->
+  <text class="stage" x="24" y="109">1. FP32 基线</text>
+  <rect x="182" y="92" width="16.4" height="24" rx="4" fill="#94a3b8"/>
+  <rect x="204" y="94" width="162" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="val" x="208" y="108">16.4K · 1000 ms · 1.0×</text>
+  <text class="note" x="534" y="108">仅用 FP32 算力（19.5T）</text>
+
+  <!-- Row 2: TF32 -> BF16 (54.6K, 300 ms, 3.3x) -->
+  <text class="stage" x="24" y="151">2. TF32 → BF16</text>
+  <rect x="182" y="134" width="54.6" height="24" rx="4" fill="#60a5fa"/>
+  <rect x="242" y="136" width="154" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="val" x="246" y="150">54.6K · 300 ms · 3.3×</text>
+  <text class="note" x="534" y="150">启 Tensor Core 少搬激活</text>
+
+  <!-- Row 3: torch.compile (126K, 130 ms, 7.7x) -->
+  <text class="stage" x="24" y="193">3. torch.compile</text>
+  <rect x="182" y="176" width="126" height="24" rx="4" fill="#3b82f6"/>
+  <rect x="314" y="178" width="150" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="val" x="318" y="192">126K · 130 ms · 7.7×</text>
+  <text class="note" x="534" y="192">合并逐元素算子少访 HBM</text>
+
+  <!-- Row 4: FlashAttention (171K, 96 ms, 10.4x) -->
+  <text class="stage" x="24" y="235">4. FlashAttention</text>
+  <rect x="182" y="218" width="171" height="24" rx="4" fill="#2563eb"/>
+  <rect x="359" y="220" width="154" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="val" x="363" y="234">171K · 96 ms · 10.4×</text>
+  <text class="note" x="534" y="234">片上分块免写 T×T 矩阵</text>
+
+  <!-- Row 5: Vocab 50304 + fused AdamW (182K, 90 ms, 11.1x) -->
+  <text class="stage" x="24" y="277">5. 词表 50304 + 融合</text>
+  <rect x="182" y="260" width="182" height="24" rx="4" fill="#1d4ed8"/>
+  <rect x="370" y="262" width="154" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text class="val" x="374" y="276">182K · 90 ms · 11.1×</text>
+  <text class="note" x="534" y="276">贴合 128 分块与融合更新</text>
+
+  <!-- Divider between 1-GPU and 8-GPU -->
+  <line class="sep" x1="24" y1="302" x2="696" y2="302"/>
+
+  <!-- Row 6: 8x A100 DDP (~1.5M tok/s, ~91x) -->
+  <text class="stage-em" x="24" y="335">6. 8 卡 DDP 并行</text>
+  <rect x="182" y="318" width="204" height="26" rx="4" fill="#16a34a"/>
+  <text class="val-w" x="284" y="335" text-anchor="middle">~1.5M tok/s · ~91×</text>
+
+  <!-- Broken axis diagonal slashes -->
+  <line x1="391" y1="347" x2="399" y2="315" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="398" y1="347" x2="406" y2="315" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Bar extension past axis break -->
+  <rect x="411" y="318" width="96" height="26" rx="4" fill="#15803d"/>
+  <text class="val-w" x="459" y="335" text-anchor="middle">8× A100</text>
+  <text class="note-em" x="534" y="335">8 卡分担批次并重叠梯度通信</text>
+
+  <!-- Bottom axis & ticks -->
+  <line class="axis" x1="182" y1="354" x2="512" y2="354"/>
+  <text class="tick" x="182" y="369" text-anchor="middle">0</text>
+  <text class="tick" x="232" y="369" text-anchor="middle">50K</text>
+  <text class="tick" x="282" y="369" text-anchor="middle">100K</text>
+  <text class="tick" x="332" y="369" text-anchor="middle">150K</text>
+  <text class="tick" x="382" y="369" text-anchor="middle">200K</text>
+  <text class="tick" x="398" y="369" text-anchor="middle">//</text>
+  <text class="tick" x="468" y="369" text-anchor="middle">1.5M tok/s</text>
+
+  <!-- Footnote -->
+  <text class="foot" x="24" y="388">注：数据取自课程 8×A100 渐进实测（第 2 步含 TF32 333 ms → BF16 300 ms；第 5 步含词表补齐 93 ms → 融合 AdamW 90 ms）</text>
+</svg>

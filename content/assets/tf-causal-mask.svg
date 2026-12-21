@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-l { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-r { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .h-l { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .h-r { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .cell-ok { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .cell-mask { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1; stroke-dasharray: 3 2; }
+      .tok-chip { fill: #ffffff; stroke: #64748b; stroke-width: 1.1; }
+      .bar-ok { fill: #2563eb; }
+      .bar-no { fill: #fee2e2; stroke: #fca5a5; stroke-width: 1; stroke-dasharray: 3 2; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-b { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .mono-r { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+      .mono-w { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .txt-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt-b { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .note-box { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.1; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="349" rx="10"/>
+  <text class="title" x="24" y="30">因果注意力掩码（Causal Mask）与自回归信息流</text>
+  <text class="sub" x="24" y="48">以 4 个词「Lucy saw a cat」为例：每个位置只能看自己与前文，把未来位置遮成 −∞</text>
+
+  <!-- LEFT PANEL: 4x4 Lower-triangular Attention Matrix -->
+  <rect class="panel-l" x="24" y="64" width="328" height="264" rx="8"/>
+  <text class="h-l" x="40" y="86">1. 注意力权重矩阵（掩码加在 Softmax 之前）</text>
+
+  <!-- Column headers -->
+  <text class="txt-s" x="68" y="114" text-anchor="middle">Query \ Key</text>
+  <text class="mono" x="134" y="114" text-anchor="middle">0:Lucy</text>
+  <text class="mono" x="192" y="114" text-anchor="middle">1:saw</text>
+  <text class="mono" x="250" y="114" text-anchor="middle">2:a</text>
+  <text class="mono" x="308" y="114" text-anchor="middle">3:cat</text>
+
+  <!-- Row 0 -->
+  <text class="mono" x="98" y="143" text-anchor="end">0:Lucy</text>
+  <rect class="cell-ok" x="108" y="124" width="52" height="30" rx="4"/><text class="mono-b" x="134" y="143" text-anchor="middle">1.00</text>
+  <rect class="cell-mask" x="166" y="124" width="52" height="30" rx="4"/><text class="mono-r" x="192" y="143" text-anchor="middle">-∞→0</text>
+  <rect class="cell-mask" x="224" y="124" width="52" height="30" rx="4"/><text class="mono-r" x="250" y="143" text-anchor="middle">-∞→0</text>
+  <rect class="cell-mask" x="282" y="124" width="52" height="30" rx="4"/><text class="mono-r" x="308" y="143" text-anchor="middle">-∞→0</text>
+
+  <!-- Row 1 -->
+  <text class="mono" x="98" y="179" text-anchor="end">1:saw</text>
+  <rect class="cell-ok" x="108" y="160" width="52" height="30" rx="4"/><text class="mono-b" x="134" y="179" text-anchor="middle">0.62</text>
+  <rect class="cell-ok" x="166" y="160" width="52" height="30" rx="4"/><text class="mono-b" x="192" y="179" text-anchor="middle">0.38</text>
+  <rect class="cell-mask" x="224" y="160" width="52" height="30" rx="4"/><text class="mono-r" x="250" y="179" text-anchor="middle">-∞→0</text>
+  <rect class="cell-mask" x="282" y="160" width="52" height="30" rx="4"/><text class="mono-r" x="308" y="179" text-anchor="middle">-∞→0</text>
+
+  <!-- Row 2 -->
+  <text class="mono" x="98" y="215" text-anchor="end">2:a</text>
+  <rect class="cell-ok" x="108" y="196" width="52" height="30" rx="4"/><text class="mono-b" x="134" y="215" text-anchor="middle">0.18</text>
+  <rect class="cell-ok" x="166" y="196" width="52" height="30" rx="4"/><text class="mono-b" x="192" y="215" text-anchor="middle">0.51</text>
+  <rect class="cell-ok" x="224" y="196" width="52" height="30" rx="4"/><text class="mono-b" x="250" y="215" text-anchor="middle">0.31</text>
+  <rect class="cell-mask" x="282" y="196" width="52" height="30" rx="4"/><text class="mono-r" x="308" y="215" text-anchor="middle">-∞→0</text>
+
+  <!-- Row 3 -->
+  <text class="mono" x="98" y="251" text-anchor="end">3:cat</text>
+  <rect class="cell-ok" x="108" y="232" width="52" height="30" rx="4"/><text class="mono-b" x="134" y="251" text-anchor="middle">0.42</text>
+  <rect class="cell-ok" x="166" y="232" width="52" height="30" rx="4"/><text class="mono-b" x="192" y="251" text-anchor="middle">0.25</text>
+  <rect class="cell-ok" x="224" y="232" width="52" height="30" rx="4"/><text class="mono-b" x="250" y="251" text-anchor="middle">0.12</text>
+  <rect class="cell-ok" x="282" y="232" width="52" height="30" rx="4"/><text class="mono-b" x="308" y="251" text-anchor="middle">0.21</text>
+
+  <text class="txt-s" x="40" y="286">• 上三角在 Softmax 前填 −∞，经 exp 变为严格 0</text>
+  <text class="txt-s" x="40" y="306">• 下三角每行权重之和保持为 1，按内容动态分配</text>
+
+  <!-- RIGHT PANEL: Parallel Next-Token Information Flow -->
+  <rect class="panel-r" x="368" y="64" width="328" height="264" rx="8"/>
+  <text class="h-r" x="384" y="86">2. 一次前向并行产出 4 条训练样本</text>
+
+  <!-- Header token boxes -->
+  <rect class="tok-chip" x="384" y="102" width="48" height="24" rx="4"/><text class="mono" x="408" y="118" text-anchor="middle">Lucy</text>
+  <rect class="tok-chip" x="438" y="102" width="48" height="24" rx="4"/><text class="mono" x="462" y="118" text-anchor="middle">saw</text>
+  <rect class="tok-chip" x="492" y="102" width="48" height="24" rx="4"/><text class="mono" x="516" y="118" text-anchor="middle">a</text>
+  <rect class="tok-chip" x="546" y="102" width="48" height="24" rx="4"/><text class="mono" x="570" y="118" text-anchor="middle">cat</text>
+  <text class="txt-b" x="644" y="118" text-anchor="middle">预测目标</text>
+
+  <!-- Row 0 sightline -->
+  <rect class="bar-ok" x="384" y="138" width="48" height="24" rx="4"/><text class="mono-w" x="408" y="154" text-anchor="middle">可见</text>
+  <rect class="bar-no" x="438" y="138" width="48" height="24" rx="4"/><text class="mono-r" x="462" y="154" text-anchor="middle">遮挡</text>
+  <rect class="bar-no" x="492" y="138" width="48" height="24" rx="4"/><text class="mono-r" x="516" y="154" text-anchor="middle">遮挡</text>
+  <rect class="bar-no" x="546" y="138" width="48" height="24" rx="4"/><text class="mono-r" x="570" y="154" text-anchor="middle">遮挡</text>
+  <text class="mono-b" x="606" y="154">→ saw</text>
+
+  <!-- Row 1 sightline -->
+  <rect class="bar-ok" x="384" y="170" width="102" height="24" rx="4"/><text class="mono-w" x="435" y="186" text-anchor="middle">可见 0..1</text>
+  <rect class="bar-no" x="492" y="170" width="48" height="24" rx="4"/><text class="mono-r" x="516" y="186" text-anchor="middle">遮挡</text>
+  <rect class="bar-no" x="546" y="170" width="48" height="24" rx="4"/><text class="mono-r" x="570" y="186" text-anchor="middle">遮挡</text>
+  <text class="mono-b" x="606" y="186">→ a</text>
+
+  <!-- Row 2 sightline -->
+  <rect class="bar-ok" x="384" y="202" width="156" height="24" rx="4"/><text class="mono-w" x="462" y="218" text-anchor="middle">可见 0..2</text>
+  <rect class="bar-no" x="546" y="202" width="48" height="24" rx="4"/><text class="mono-r" x="570" y="218" text-anchor="middle">遮挡</text>
+  <text class="mono-b" x="606" y="218">→ cat</text>
+
+  <!-- Row 3 sightline -->
+  <rect class="bar-ok" x="384" y="234" width="210" height="24" rx="4"/><text class="mono-w" x="489" y="250" text-anchor="middle">可见 0..3（全部前文）</text>
+  <text class="mono-b" x="606" y="250">→ 下一词</text>
+
+  <!-- Bottom note inside right panel -->
+  <rect class="note-box" x="384" y="274" width="296" height="40" rx="6"/>
+  <text class="txt-s" x="396" y="291">去掉掩码：位置 0 会直接看见「saw」，靠抄答案</text>
+  <text class="txt-s" x="396" y="307">把训练损失压到接近 0，推理时面对新句子完全失效</text>
+</svg>

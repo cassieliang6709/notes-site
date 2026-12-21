@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-l { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-r { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .lbl-red { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .lbl-green { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .lbl-blue { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .meta { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-m { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .tok-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.2; }
+      .router-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .exp-on { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.4; }
+      .exp-off { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .sum-box { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }
+      .bias-box { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .arr-on { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+      .arr-off { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+      .arr-g { stroke: #16a34a; stroke-width: 1.6; fill: none; marker-end: url(#ag); }
+      .axis { stroke: #94a3b8; stroke-width: 1.1; }
+      .mean-line { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .bar-hot { fill: #fca5a5; stroke: #dc2626; stroke-width: 1.2; }
+      .bar-cold { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.1; }
+      .bar-ok { fill: #86efac; stroke: #16a34a; stroke-width: 1.2; }
+      .pill-bg { fill: #ffffff; opacity: 0.92; }
+      .mean-pill { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="395" rx="10"/>
+  <text class="title" x="20" y="29">稀疏 MoE 门控路由（Top-2 激活）与负载均衡</text>
+  <text class="sub" x="20" y="47">单 token 经路由器只激活 k 个专家；训练时通过负载调节防止热门专家垄断</text>
+
+  <!-- ==================== LEFT PANEL: TOP-K ROUTING ==================== -->
+  <rect class="panel-l" x="20" y="64" width="368" height="312" rx="8"/>
+  <text class="h-blue" x="34" y="87">1. 稀疏前向：路由器挑 Top-2 专家</text>
+
+  <!-- Input Token -->
+  <rect class="tok-box" x="30" y="176" width="54" height="48" rx="6"/>
+  <text class="txt" x="57" y="197" text-anchor="middle">Token</text>
+  <text class="mono-m" x="57" y="213" text-anchor="middle">x (d)</text>
+
+  <line class="arr-on" x1="84" y1="200" x2="104" y2="200"/>
+
+  <!-- Router -->
+  <rect class="router-box" x="108" y="160" width="72" height="80" rx="7"/>
+  <text class="h-blue" x="144" y="183" text-anchor="middle">Router</text>
+  <text class="mono" x="144" y="201" text-anchor="middle">Softmax</text>
+  <text class="meta" x="144" y="217" text-anchor="middle">+ 偏置 bᵢ</text>
+  <text class="lbl-blue" x="144" y="232" text-anchor="middle">选 Top-2</text>
+
+  <!-- Routing arrows to 4 experts -->
+  <path class="arr-on" d="M180,182 C196,182 198,124 214,124"/>
+  <path class="arr-off" d="M180,194 C196,194 198,174 214,174"/>
+  <path class="arr-on" d="M180,206 C196,206 198,224 214,224"/>
+  <path class="arr-off" d="M180,218 C196,218 198,274 214,274"/>
+
+  <!-- 4 Experts -->
+  <rect class="exp-on" x="218" y="104" width="78" height="40" rx="6"/>
+  <text class="txt" x="257" y="121" text-anchor="middle">专家 E1</text>
+  <text class="mono" x="257" y="136" text-anchor="middle">w₁ = 0.62</text>
+
+  <rect class="exp-off" x="218" y="154" width="78" height="40" rx="6"/>
+  <text class="meta" x="257" y="171" text-anchor="middle">专家 E2</text>
+  <text class="meta" x="257" y="186" text-anchor="middle">未选中跳过</text>
+
+  <rect class="exp-on" x="218" y="204" width="78" height="40" rx="6"/>
+  <text class="txt" x="257" y="221" text-anchor="middle">专家 E3</text>
+  <text class="mono" x="257" y="236" text-anchor="middle">w₃ = 0.38</text>
+
+  <rect class="exp-off" x="218" y="254" width="78" height="40" rx="6"/>
+  <text class="meta" x="257" y="271" text-anchor="middle">专家 E4</text>
+  <text class="meta" x="257" y="286" text-anchor="middle">未选中跳过</text>
+
+  <!-- Weighted sum arrows -->
+  <path class="arr-g" d="M296,124 C312,124 312,190 326,192"/>
+  <path class="arr-g" d="M296,224 C312,224 312,208 326,206"/>
+
+  <!-- Sum Output -->
+  <rect class="sum-box" x="330" y="172" width="48" height="56" rx="6"/>
+  <text class="lbl-green" x="354" y="194" text-anchor="middle">加权和</text>
+  <text class="mono" x="354" y="211" text-anchor="middle">Σ w·h</text>
+
+  <!-- Left panel notes -->
+  <text class="body" x="34" y="320">• 梯度经选中权重 w₁、w₃ 反传给 Router</text>
+  <text class="body" x="34" y="339">• 仅算 2/4 专家，但 4 份权重全部驻留显存</text>
+  <text class="meta" x="34" y="358">• DeepSeekMoE 另设共享专家承载通用知识</text>
+
+  <!-- ==================== RIGHT PANEL: LOAD BALANCING ==================== -->
+  <rect class="panel-r" x="400" y="64" width="300" height="312" rx="8"/>
+  <text class="h-orange" x="414" y="87">2. 路由坍缩与负载均衡效果</text>
+
+  <!-- Top chart: Imbalanced -->
+  <text class="lbl-red" x="414" y="110">无平衡约束：少数专家过载，其余空转</text>
+
+  <!-- Mean line at y=166 (20px = 1.0x, baseline y=186) -->
+  <line class="mean-line" x1="418" y1="166" x2="604" y2="166"/>
+  <rect class="mean-pill" x="608" y="156" width="76" height="20" rx="10"/>
+  <text class="meta" x="646" y="170" text-anchor="middle">均值 1.0×</text>
+
+  <!-- Baseline -->
+  <line class="axis" x1="418" y1="186" x2="604" y2="186"/>
+
+  <!-- Bars: scale 20px per 1.0x -->
+  <!-- E1: 2.40x -> h=48, y=138 -->
+  <rect class="bar-hot" x="430" y="138" width="30" height="48" rx="3"/>
+  <rect class="pill-bg" x="427" y="120" width="36" height="15" rx="3"/>
+  <text class="mono" x="445" y="131" text-anchor="middle">2.40×</text>
+  <text class="meta" x="445" y="201" text-anchor="middle">E1</text>
+
+  <!-- E2: 0.90x -> h=18, y=168 -->
+  <rect class="bar-cold" x="474" y="168" width="30" height="18" rx="3"/>
+  <rect class="pill-bg" x="471" y="150" width="36" height="15" rx="3"/>
+  <text class="mono" x="489" y="161" text-anchor="middle">0.90×</text>
+  <text class="meta" x="489" y="201" text-anchor="middle">E2</text>
+
+  <!-- E3: 0.54x -> h=11, y=175 -->
+  <rect class="bar-cold" x="518" y="175" width="30" height="11" rx="3"/>
+  <rect class="pill-bg" x="515" y="157" width="36" height="15" rx="3"/>
+  <text class="mono" x="533" y="168" text-anchor="middle">0.54×</text>
+  <text class="meta" x="533" y="201" text-anchor="middle">E3</text>
+
+  <!-- E4: 0.16x -> h=4, y=182 -->
+  <rect class="bar-cold" x="562" y="182" width="30" height="4" rx="3"/>
+  <rect class="pill-bg" x="559" y="164" width="36" height="15" rx="3"/>
+  <text class="mono" x="577" y="175" text-anchor="middle">0.16×</text>
+  <text class="meta" x="577" y="201" text-anchor="middle">E4</text>
+
+  <!-- Middle feedback mechanism box -->
+  <rect class="bias-box" x="414" y="215" width="272" height="42" rx="6"/>
+  <text class="lbl-blue" x="550" y="232" text-anchor="middle">无辅助损失调节（DeepSeek-V3）</text>
+  <text class="body" x="550" y="249" text-anchor="middle">过载降 bᵢ、闲置升 bᵢ（仅影响选谁，不改权重）</text>
+
+  <!-- Bottom chart: Balanced -->
+  <text class="lbl-green" x="414" y="276">调节 300 步后：负载收敛到 0.89×–1.16×</text>
+
+  <!-- Mean line at y=316 (30px = 1.0x, baseline y=346) -->
+  <line class="mean-line" x1="418" y1="316" x2="604" y2="316"/>
+  <rect class="mean-pill" x="608" y="306" width="76" height="20" rx="10"/>
+  <text class="meta" x="646" y="320" text-anchor="middle">均值 1.0×</text>
+
+  <line class="axis" x1="418" y1="346" x2="604" y2="346"/>
+
+  <!-- E1: 1.16x -> h=35, y=311 -->
+  <rect class="bar-ok" x="430" y="311" width="30" height="35" rx="3"/>
+  <rect class="pill-bg" x="427" y="293" width="36" height="15" rx="3"/>
+  <text class="mono" x="445" y="304" text-anchor="middle">1.16×</text>
+  <text class="meta" x="445" y="362" text-anchor="middle">E1</text>
+
+  <!-- E2: 1.03x -> h=31, y=315 -->
+  <rect class="bar-ok" x="474" y="315" width="30" height="31" rx="3"/>
+  <rect class="pill-bg" x="471" y="297" width="36" height="15" rx="3"/>
+  <text class="mono" x="489" y="308" text-anchor="middle">1.03×</text>
+  <text class="meta" x="489" y="362" text-anchor="middle">E2</text>
+
+  <!-- E3: 0.92x -> h=28, y=318 -->
+  <rect class="bar-ok" x="518" y="318" width="30" height="28" rx="3"/>
+  <rect class="pill-bg" x="515" y="300" width="36" height="15" rx="3"/>
+  <text class="mono" x="533" y="311" text-anchor="middle">0.92×</text>
+  <text class="meta" x="533" y="362" text-anchor="middle">E3</text>
+
+  <!-- E4: 0.89x -> h=27, y=319 -->
+  <rect class="bar-ok" x="562" y="319" width="30" height="27" rx="3"/>
+  <rect class="pill-bg" x="559" y="301" width="36" height="15" rx="3"/>
+  <text class="mono" x="577" y="312" text-anchor="middle">0.89×</text>
+  <text class="meta" x="577" y="362" text-anchor="middle">E4</text>
+</svg>

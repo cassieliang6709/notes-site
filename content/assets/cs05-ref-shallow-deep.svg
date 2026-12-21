@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .box-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.4; }
+      .box-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .h { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .name { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .lbl { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .arrow { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .arrow-orange { stroke: #ea580c; stroke-width: 1.6; fill: none; }
+      .divider { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="309" rx="10"/>
+  <line class="divider" x1="244" y1="20" x2="244" y2="290"/>
+  <line class="divider" x1="476" y1="20" x2="476" y2="290"/>
+
+  <!-- Panel 1: names bound to one object -->
+  <text class="title" x="24" y="30">名字绑定同一对象</text>
+  <text class="sub" x="24" y="48">b = a 没有复制</text>
+
+  <rect class="box-blue" x="48" y="72" width="64" height="26" rx="13"/>
+  <text class="name" x="80" y="90" text-anchor="middle">a</text>
+  <rect class="box-blue" x="148" y="72" width="64" height="26" rx="13"/>
+  <text class="name" x="180" y="90" text-anchor="middle">b</text>
+
+  <line class="arrow-orange" x1="82" y1="100" x2="112" y2="144" marker-end="url(#arr-o)"/>
+  <line class="arrow-orange" x1="178" y1="100" x2="148" y2="144" marker-end="url(#arr-o)"/>
+
+  <rect class="box-orange" x="64" y="146" width="132" height="56" rx="8"/>
+  <text class="h" x="78" y="168">list 对象</text>
+  <text class="mono" x="78" y="188">[1, 2, 3]</text>
+
+  <text class="lbl" x="24" y="250">b.append(3) 改对象，a 也看到</text>
+  <text class="lbl" x="24" y="268">b = [9] 只改 b 的指向，a 不变</text>
+
+  <!-- Panel 2: shallow copy -->
+  <text class="title" x="264" y="30">浅拷贝 copy.copy</text>
+  <text class="sub" x="264" y="48">外层新建，内层共享</text>
+
+  <rect class="box-blue" x="266" y="72" width="86" height="64" rx="8"/>
+  <text class="h" x="278" y="92">base</text>
+  <text class="mono" x="278" y="108">lr 0.001</text>
+  <text class="mono" x="278" y="124">layers</text>
+
+  <rect class="box-blue" x="368" y="72" width="86" height="64" rx="8"/>
+  <text class="h" x="380" y="92">shallow</text>
+  <text class="mono" x="380" y="108">lr 0.01</text>
+  <text class="mono" x="380" y="124">layers</text>
+
+  <line class="arrow-orange" x1="312" y1="138" x2="332" y2="174" marker-end="url(#arr-o)"/>
+  <line class="arrow-orange" x1="410" y1="138" x2="390" y2="174" marker-end="url(#arr-o)"/>
+
+  <rect class="box-orange" x="300" y="176" width="120" height="56" rx="8"/>
+  <text class="h" x="314" y="198">list 共用</text>
+  <text class="mono" x="314" y="216">[64, 64, 128]</text>
+
+  <text class="lbl" x="264" y="250">外层 dict 是新的，lr 各自独立</text>
+  <text class="lbl" x="264" y="268">layers 仍指向同一个 list</text>
+
+  <!-- Panel 3: deep copy -->
+  <text class="title" x="496" y="30">深拷贝 deepcopy</text>
+  <text class="sub" x="496" y="48">整张对象图都复制</text>
+
+  <rect class="box-blue" x="496" y="72" width="112" height="64" rx="8"/>
+  <text class="h" x="508" y="92">base</text>
+  <text class="mono" x="508" y="116">layers</text>
+
+  <rect class="box-blue" x="620" y="72" width="70" height="64" rx="8"/>
+  <text class="h" x="632" y="92">deep</text>
+  <text class="mono" x="632" y="116">layers</text>
+
+  <line class="arrow" x1="552" y1="138" x2="552" y2="174" marker-end="url(#arr)"/>
+  <line class="arrow" x1="655" y1="138" x2="655" y2="174" marker-end="url(#arr)"/>
+
+  <rect class="box-green" x="496" y="176" width="112" height="56" rx="8"/>
+  <text class="h" x="508" y="198">list</text>
+  <text class="mono" x="508" y="216">[64, 64, 128]</text>
+
+  <rect class="box-green" x="620" y="176" width="70" height="56" rx="8"/>
+  <text class="h" x="632" y="198">list</text>
+  <text class="mono" x="632" y="216">[64, 64]</text>
+
+  <text class="lbl" x="496" y="250">递归复制，base 和 deep 互不影响</text>
+  <text class="lbl" x="496" y="268">改 deep 的 layers，base 不变</text>
+</svg>

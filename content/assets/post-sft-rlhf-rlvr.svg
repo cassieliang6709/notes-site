@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .c1 { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+      .c2 { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.3; }
+      .c3 { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.3; }
+      .c4 { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; }
+      .h1 { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .h2 { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h3 { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h4 { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .tag { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-m { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .warn { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .div { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 3; }
+      .arr { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#a-gray); }
+      .foot { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .foot-b { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .foot-t { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+    </style>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="379" rx="10"/>
+  <text class="title" x="24" y="30">预训练到后训练的四代演进：监督信号与能力边界</text>
+  <text class="sub" x="24" y="48">每一代新方法都为了绕开上一代的信号瓶颈，从模仿人类示范走向规则可验证的自主探索</text>
+
+  <!-- Card 1: Pretraining -->
+  <rect class="c1" x="24" y="68" width="148" height="224" rx="8"/>
+  <text class="h1" x="36" y="90">1. 预训练</text>
+  <text class="sub" x="36" y="106">通用续写基座</text>
+  <line class="div" x1="36" y1="116" x2="160" y2="116"/>
+
+  <text class="tag" x="36" y="133">监督信号</text>
+  <text class="txt" x="36" y="150">海量网页下一词预测</text>
+  <text class="txt" x="36" y="166">无问答角色与停止边界</text>
+  <line class="div" x1="36" y1="178" x2="160" y2="178"/>
+
+  <text class="tag" x="36" y="195">学到什么</text>
+  <text class="txt" x="36" y="212">语言规律与世界知识</text>
+  <line class="div" x1="36" y1="224" x2="160" y2="224"/>
+
+  <text class="tag" x="36" y="241">卡在哪里</text>
+  <text class="warn" x="36" y="258">按网页习惯乱接下文</text>
+  <text class="warn" x="36" y="274">不答问题、停不下来</text>
+
+  <line class="arr" x1="175" y1="180" x2="195" y2="180"/>
+
+  <!-- Card 2: SFT -->
+  <rect class="c2" x="198" y="68" width="148" height="224" rx="8"/>
+  <text class="h2" x="210" y="90">2. SFT</text>
+  <text class="sub" x="210" y="106">对话示范微调</text>
+  <line class="div" x1="210" y1="116" x2="334" y2="116"/>
+
+  <text class="tag" x="210" y="133">监督信号</text>
+  <text class="txt" x="210" y="150">人工或模型写标准答案</text>
+  <text class="txt" x="210" y="166">只对回答与结束符算损</text>
+  <line class="div" x1="210" y1="178" x2="334" y2="178"/>
+
+  <text class="tag" x="210" y="195">学到什么</text>
+  <text class="txt" x="210" y="212">读懂指令与按时结束</text>
+  <line class="div" x1="210" y1="224" x2="334" y2="224"/>
+
+  <text class="tag" x="210" y="241">卡在哪里</text>
+  <text class="warn" x="210" y="258">上限锁死在示范质量</text>
+  <text class="warn" x="210" y="274">硬塞陌生知识易编造</text>
+
+  <line class="arr" x1="349" y1="180" x2="369" y2="180"/>
+
+  <!-- Card 3: RLHF / DPO -->
+  <rect class="c3" x="372" y="68" width="148" height="224" rx="8"/>
+  <text class="h3" x="384" y="90">3. RLHF / DPO</text>
+  <text class="sub" x="384" y="106">人类偏好优化</text>
+  <line class="div" x1="384" y1="116" x2="508" y2="116"/>
+
+  <text class="tag" x="384" y="133">监督信号</text>
+  <text class="txt" x="384" y="150">同一问题多答排优劣</text>
+  <text class="txt" x="384" y="166">奖励模型或隐含概率差</text>
+  <line class="div" x1="384" y1="178" x2="508" y2="178"/>
+
+  <text class="tag" x="384" y="195">学到什么</text>
+  <text class="txt" x="384" y="212">更贴近人类判优标准</text>
+  <line class="div" x1="384" y1="224" x2="508" y2="224"/>
+
+  <text class="tag" x="384" y="241">卡在哪里</text>
+  <text class="warn" x="384" y="258">奖励模型易被钻空子</text>
+  <text class="warn" x="384" y="274">过度优化后质量回落</text>
+
+  <line class="arr" x1="523" y1="180" x2="543" y2="180"/>
+
+  <!-- Card 4: RLVR / GRPO -->
+  <rect class="c4" x="546" y="68" width="148" height="224" rx="8"/>
+  <text class="h4" x="558" y="90">4. RLVR / GRPO</text>
+  <text class="sub" x="558" y="106">可验证推理训练</text>
+  <line class="div" x1="558" y1="116" x2="682" y2="116"/>
+
+  <text class="tag" x="558" y="133">监督信号</text>
+  <text class="txt" x="558" y="150">规则检查器给 0/1 分</text>
+  <text class="txt" x="558" y="166">核对数学答案或跑单测</text>
+  <line class="div" x1="558" y1="178" x2="682" y2="178"/>
+
+  <text class="tag" x="558" y="195">学到什么</text>
+  <text class="txt" x="558" y="212">长链推理与自我纠错</text>
+  <line class="div" x1="558" y1="224" x2="682" y2="224"/>
+
+  <text class="tag" x="558" y="241">卡在哪里</text>
+  <text class="warn" x="558" y="258">仅适用可自动判对错</text>
+  <text class="warn" x="558" y="274">全对或全错题无梯度</text>
+
+  <!-- Bottom summary bar -->
+  <rect class="foot" x="24" y="308" width="670" height="54" rx="8"/>
+  <text class="foot-b" x="38" y="330">训练目标切换：</text>
+  <text class="foot-t" x="128" y="330">阶段 1–2 拟合参考文本分布（交叉熵模仿）；阶段 3–4 最大化期望回报（强化学习探索）</text>
+  <text class="foot-b" x="38" y="350">信号防作弊度：</text>
+  <text class="foot-t" x="128" y="350">奖励模型是学出来的代理，算力加大易崩；规则检查器无代理误差，可持续投入算力</text>
+</svg>
