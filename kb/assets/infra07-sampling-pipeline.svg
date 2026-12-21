@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box-blue { fill: #f8fafc; stroke: #93c5fd; stroke-width: 1.3; }
+      .box-orange { fill: #f8fafc; stroke: #fdba74; stroke-width: 1.3; }
+      .box-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+      .box-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .h { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .pill-slate { fill: #e2e8f0; }
+      .pill-blue { fill: #dbeafe; }
+      .pill-orange { fill: #ffedd5; }
+      .pill-red { fill: #fee2e2; }
+      .pill-green { fill: #dcfce7; }
+      .pill-white { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .tag-slate { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .tag-blue { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .tag-orange { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .tag-red { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .tag-green { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .arrow { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .note-panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">单步采样流水线：从 128k 原始 Logits 到最终 Token</text>
+  <text class="sub" x="24" y="48">顺序决定结果：先压重复、再调温度、先盖语法掩码、最后截断候选池并抽签</text>
+
+  <!-- Row 1: Step 1 -> Step 4 -->
+  <rect class="box" x="24" y="66" width="148" height="94" rx="8"/>
+  <rect class="pill-slate" x="34" y="75" width="78" height="18" rx="9"/>
+  <text class="tag-slate" x="73" y="88" text-anchor="middle">Step 1 · GPU</text>
+  <text class="h" x="34" y="112">原始 Logits</text>
+  <text class="lbl" x="34" y="130">LM Head 输出打分</text>
+  <text class="mono" x="34" y="148">V = 128,256 维</text>
+
+  <line class="arrow" x1="173" y1="113" x2="195" y2="113" marker-end="url(#arr)"/>
+
+  <rect class="box-orange" x="198" y="66" width="148" height="94" rx="8"/>
+  <rect class="pill-orange" x="208" y="75" width="78" height="18" rx="9"/>
+  <text class="tag-orange" x="247" y="88" text-anchor="middle">Step 2 · GPU</text>
+  <text class="h" x="208" y="112">重复惩罚</text>
+  <text class="lbl" x="208" y="130">正分 ÷ θ，负分 × θ</text>
+  <text class="mono" x="208" y="148">6.0→5.0, -2→-2.4</text>
+
+  <line class="arrow" x1="347" y1="113" x2="369" y2="113" marker-end="url(#arr)"/>
+
+  <rect class="box-blue" x="372" y="66" width="148" height="94" rx="8"/>
+  <rect class="pill-blue" x="382" y="75" width="78" height="18" rx="9"/>
+  <text class="tag-blue" x="421" y="88" text-anchor="middle">Step 3 · GPU</text>
+  <text class="h" x="382" y="112">温度缩放</text>
+  <text class="lbl" x="382" y="130">z' = z / T（T=0 贪心）</text>
+  <text class="mono" x="382" y="148">T&lt;1 尖锐 / T&gt;1 扁平</text>
+
+  <line class="arrow" x1="521" y1="113" x2="543" y2="113" marker-end="url(#arr)"/>
+
+  <rect class="box-red" x="546" y="66" width="150" height="94" rx="8"/>
+  <rect class="pill-red" x="556" y="75" width="106" height="18" rx="9"/>
+  <text class="tag-red" x="609" y="88" text-anchor="middle">Step 4 · CPU+GPU</text>
+  <text class="h" x="556" y="112">语法掩码</text>
+  <text class="lbl" x="556" y="130">FSM 传 16 KB 位图</text>
+  <text class="mono" x="556" y="148">非法词强置 -∞</text>
+
+  <!-- Stepped connector from Step 4 to Step 5 -->
+  <path class="arrow" d="M 621 160 L 621 180 L 127 180 L 127 197" marker-end="url(#arr)"/>
+  <rect class="pill-white" x="268" y="170" width="212" height="20" rx="10"/>
+  <text class="tag-slate" x="374" y="184" text-anchor="middle">合法词 Logits 进入归一化与截断</text>
+
+  <!-- Row 2: Step 5 -> Step 7 -->
+  <rect class="box-blue" x="24" y="200" width="206" height="94" rx="8"/>
+  <rect class="pill-blue" x="36" y="209" width="78" height="18" rx="9"/>
+  <text class="tag-blue" x="75" y="222" text-anchor="middle">Step 5 · GPU</text>
+  <text class="h" x="36" y="246">数值稳定 Softmax</text>
+  <text class="lbl" x="36" y="264">先减最大值防 exp 溢出</text>
+  <text class="mono" x="36" y="282">非法词 -∞ 经 exp 归 0</text>
+
+  <line class="arrow" x1="231" y1="247" x2="254" y2="247" marker-end="url(#arr)"/>
+
+  <rect class="box-orange" x="257" y="200" width="206" height="94" rx="8"/>
+  <rect class="pill-orange" x="269" y="209" width="78" height="18" rx="9"/>
+  <text class="tag-orange" x="308" y="222" text-anchor="middle">Step 6 · GPU</text>
+  <text class="h" x="269" y="246">候选池截断</text>
+  <text class="lbl" x="269" y="264">先 Top-k，再 Top-p / Min-p</text>
+  <text class="mono" x="269" y="282">留第 1 名防池空并重归一化</text>
+
+  <line class="arrow" x1="464" y1="247" x2="487" y2="247" marker-end="url(#arr)"/>
+
+  <rect class="box-green" x="490" y="200" width="206" height="94" rx="8"/>
+  <rect class="pill-green" x="502" y="209" width="108" height="18" rx="9"/>
+  <text class="tag-green" x="556" y="222" text-anchor="middle">Step 7 · GPU→CPU</text>
+  <text class="h" x="502" y="246">多项分布抽签</text>
+  <text class="lbl" x="502" y="264">单遍抽 1 个合法 token_id</text>
+  <text class="mono" x="502" y="282">推进 FSM + 流式反分词</text>
+
+  <!-- Bottom engineering callout -->
+  <rect class="note-panel" x="24" y="312" width="672" height="60" rx="8"/>
+  <rect class="pill-red" x="36" y="322" width="58" height="18" rx="9"/>
+  <text class="tag-red" x="65" y="335" text-anchor="middle">顺序红线</text>
+  <text class="lbl" x="104" y="335">如果先 Top-k 再盖语法掩码，留下的前 k 词可能全非法，导致整行 -∞ 算爆</text>
+
+  <rect class="pill-blue" x="36" y="346" width="58" height="18" rx="9"/>
+  <text class="tag-blue" x="65" y="359" text-anchor="middle">异步提速</text>
+  <text class="lbl" x="104" y="359">CPU 只传 16 KB 紧凑位图并与前向重叠，GPU 端用无排序采样跳过 128k 全排序</text>
+</svg>

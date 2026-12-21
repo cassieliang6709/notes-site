@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.4; }
+      .card-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.4; }
+      .card-slate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box-white { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; }
+      .box-blue { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .box-orange { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .h-blue { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-slate { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .txt-s { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .pill-bg { fill: #ffffff; opacity: 0.94; stroke: #93c5fd; stroke-width: 1; }
+      .pill-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .res-line { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+      .res-arrow { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#arr-b); }
+      .branch-line { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#arr-s); }
+      .in-arrow { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#arr-s); }
+      .plus-circle { fill: #ffffff; stroke: #2563eb; stroke-width: 1.8; }
+      .plus-txt { font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2563eb; }
+      .dot-b { fill: #2563eb; }
+    </style>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">现代 Decoder-only Transformer Block（LLaMA 风格）</text>
+  <text class="sub" x="24" y="48">顶部残差流从输入直达输出，Pre-RMSNorm 只放在支路入口，主干梯度不经归一化衰减</text>
+
+  <!-- Input node -->
+  <rect class="card-slate" x="20" y="80" width="66" height="36" rx="7"/>
+  <text class="h-slate" x="53" y="102" text-anchor="middle">输入 x</text>
+
+  <!-- Top Residual Highway -->
+  <line class="res-arrow" x1="86" y1="98" x2="358" y2="98"/>
+  <line class="res-arrow" x1="387" y1="98" x2="599" y2="98"/>
+  <line class="res-arrow" x1="628" y1="98" x2="640" y2="98"/>
+
+  <!-- Residual Labels -->
+  <rect class="pill-bg" x="158" y="67" width="154" height="21" rx="10"/>
+  <text class="pill-txt" x="235" y="81" text-anchor="middle">残差主干：原样透传 x</text>
+  <rect class="pill-bg" x="436" y="67" width="136" height="21" rx="10"/>
+  <text class="pill-txt" x="504" y="81" text-anchor="middle">残差主干：继续透传</text>
+
+  <!-- Output node -->
+  <rect class="card-slate" x="642" y="80" width="58" height="36" rx="7"/>
+  <text class="h-slate" x="671" y="102" text-anchor="middle">输出 x'</text>
+
+  <!-- Plus circles on residual highway -->
+  <circle class="plus-circle" cx="374" cy="98" r="13"/>
+  <text class="plus-txt" x="374" y="103" text-anchor="middle">+</text>
+  <circle class="plus-circle" cx="614" cy="98" r="13"/>
+  <text class="plus-txt" x="614" y="103" text-anchor="middle">+</text>
+
+  <!-- Tap 1 into Attention Branch -->
+  <circle class="dot-b" cx="104" cy="98" r="3.5"/>
+  <path class="branch-line" d="M 104 98 L 104 178 L 120 178"/>
+
+  <!-- Sub-block 1: Causal Multi-Head Attention -->
+  <rect class="card-blue" x="122" y="128" width="230" height="204" rx="8"/>
+  <text class="h-blue" x="237" y="148" text-anchor="middle">1. 因果多头注意力（跨词搬信息）</text>
+
+  <rect class="box-white" x="136" y="159" width="202" height="28" rx="5"/>
+  <text class="txt" x="237" y="177" text-anchor="middle">RMSNorm（只除均方根，无偏置）</text>
+
+  <line class="in-arrow" x1="237" y1="187" x2="237" y2="198"/>
+
+  <rect class="box-blue" x="136" y="200" width="128" height="44" rx="5"/>
+  <text class="txt" x="200" y="218" text-anchor="middle">Q / K 投影 + RoPE</text>
+  <text class="txt-s" x="200" y="235" text-anchor="middle">旋转写入相对位置</text>
+
+  <rect class="box-white" x="272" y="200" width="66" height="44" rx="5"/>
+  <text class="txt" x="305" y="218" text-anchor="middle">V 投影</text>
+  <text class="txt-s" x="305" y="235" text-anchor="middle">不旋转</text>
+
+  <line class="in-arrow" x1="237" y1="244" x2="237" y2="255"/>
+
+  <rect class="box-white" x="136" y="257" width="202" height="28" rx="5"/>
+  <text class="txt" x="237" y="275" text-anchor="middle">缩放点积 + 因果掩码 + Softmax</text>
+
+  <line class="in-arrow" x1="237" y1="285" x2="237" y2="295"/>
+
+  <rect class="box-white" x="136" y="297" width="202" height="24" rx="5"/>
+  <text class="txt" x="237" y="313" text-anchor="middle">拼接多头 → W_O 输出投影</text>
+
+  <!-- Exit 1 back to Plus 1 -->
+  <path class="branch-line" d="M 352 230 L 374 230 L 374 113"/>
+
+  <!-- Tap 2 into SwiGLU Branch -->
+  <circle class="dot-b" cx="402" cy="98" r="3.5"/>
+  <path class="branch-line" d="M 402 98 L 402 178 L 416 178"/>
+
+  <!-- Sub-block 2: SwiGLU FFN -->
+  <rect class="card-orange" x="418" y="128" width="176" height="204" rx="8"/>
+  <text class="h-orange" x="506" y="148" text-anchor="middle">2. SwiGLU（逐词加工）</text>
+
+  <rect class="box-white" x="430" y="159" width="152" height="28" rx="5"/>
+  <text class="txt" x="506" y="177" text-anchor="middle">RMSNorm</text>
+
+  <line class="in-arrow" x1="506" y1="187" x2="506" y2="198"/>
+
+  <rect class="box-orange" x="430" y="200" width="76" height="44" rx="5"/>
+  <text class="mono" x="468" y="218" text-anchor="middle">W1 + SiLU</text>
+  <text class="txt-s" x="468" y="235" text-anchor="middle">非线性支路</text>
+
+  <rect class="box-white" x="514" y="200" width="68" height="44" rx="5"/>
+  <text class="mono" x="548" y="218" text-anchor="middle">W3 线性</text>
+  <text class="txt-s" x="548" y="235" text-anchor="middle">门控支路</text>
+
+  <line class="in-arrow" x1="468" y1="244" x2="468" y2="255"/>
+  <line class="in-arrow" x1="548" y1="244" x2="548" y2="255"/>
+
+  <rect class="box-white" x="430" y="257" width="152" height="28" rx="5"/>
+  <text class="txt" x="506" y="275" text-anchor="middle">逐元素相乘（宽 8/3 d）</text>
+
+  <line class="in-arrow" x1="506" y1="285" x2="506" y2="295"/>
+
+  <rect class="box-white" x="430" y="297" width="152" height="24" rx="5"/>
+  <text class="txt" x="506" y="313" text-anchor="middle">W2 降维回 d_model</text>
+
+  <!-- Exit 2 back to Plus 2 -->
+  <path class="branch-line" d="M 594 230 L 614 230 L 614 113"/>
+
+  <!-- Footer bar -->
+  <rect class="card-slate" x="24" y="346" width="672" height="28" rx="6"/>
+  <text class="txt-s" x="360" y="364" text-anchor="middle">整网堆叠：Token Embedding → 重复 N 个 Block → 出口补 1 次 Final RMSNorm → 线性层输出词表 logits（全层 Linear 无 bias）</text>
+</svg>

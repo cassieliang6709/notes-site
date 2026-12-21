@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .ph { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .badge { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; }
+      .badge-txt { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .rk { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .c0 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .c1 { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .c2 { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .c3 { fill: #f3e8ff; stroke: #7c3aed; stroke-width: 1; }
+      .csum { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1; }
+      .cemp { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 2 2; }
+      .ct { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .cs { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #3730a3; }
+      .arr { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#ah); }
+      .albl { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .note { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="29">四大集合通信原语数据流对照（4 张 GPU 示例）</text>
+  <text class="sub" x="24" y="47">颜色区分数据来源卡；Σi 表示四卡第 i 段之和，满足 All-Reduce = Reduce-Scatter + All-Gather</text>
+
+  <!-- PANEL 1: All-Reduce (x=24, y=62, w=328, h=154) -->
+  <g transform="translate(24,62)">
+    <rect class="panel" width="328" height="154" rx="8"/>
+    <text class="ph" x="12" y="22">All-Reduce（全体求和）</text>
+    <rect class="badge" x="216" y="8" width="100" height="19" rx="9"/>
+    <text class="badge-txt" x="266" y="21" text-anchor="middle">每卡发 ≈ 2M</text>
+
+    <!-- Inputs -->
+    <text class="rk" x="12" y="50">R0</text>
+    <rect class="c0" x="32" y="37" width="22" height="18" rx="3"/><text class="ct" x="43" y="50" text-anchor="middle">A0</text>
+    <rect class="c0" x="56" y="37" width="22" height="18" rx="3"/><text class="ct" x="67" y="50" text-anchor="middle">A1</text>
+    <rect class="c0" x="80" y="37" width="22" height="18" rx="3"/><text class="ct" x="91" y="50" text-anchor="middle">A2</text>
+    <rect class="c0" x="104" y="37" width="22" height="18" rx="3"/><text class="ct" x="115" y="50" text-anchor="middle">A3</text>
+
+    <text class="rk" x="12" y="72">R1</text>
+    <rect class="c1" x="32" y="59" width="22" height="18" rx="3"/><text class="ct" x="43" y="72" text-anchor="middle">B0</text>
+    <rect class="c1" x="56" y="59" width="22" height="18" rx="3"/><text class="ct" x="67" y="72" text-anchor="middle">B1</text>
+    <rect class="c1" x="80" y="59" width="22" height="18" rx="3"/><text class="ct" x="91" y="72" text-anchor="middle">B2</text>
+    <rect class="c1" x="104" y="59" width="22" height="18" rx="3"/><text class="ct" x="115" y="72" text-anchor="middle">B3</text>
+
+    <text class="rk" x="12" y="94">R2</text>
+    <rect class="c2" x="32" y="81" width="22" height="18" rx="3"/><text class="ct" x="43" y="94" text-anchor="middle">C0</text>
+    <rect class="c2" x="56" y="81" width="22" height="18" rx="3"/><text class="ct" x="67" y="94" text-anchor="middle">C1</text>
+    <rect class="c2" x="80" y="81" width="22" height="18" rx="3"/><text class="ct" x="91" y="94" text-anchor="middle">C2</text>
+    <rect class="c2" x="104" y="81" width="22" height="18" rx="3"/><text class="ct" x="115" y="94" text-anchor="middle">C3</text>
+
+    <text class="rk" x="12" y="116">R3</text>
+    <rect class="c3" x="32" y="103" width="22" height="18" rx="3"/><text class="ct" x="43" y="116" text-anchor="middle">D0</text>
+    <rect class="c3" x="56" y="103" width="22" height="18" rx="3"/><text class="ct" x="67" y="116" text-anchor="middle">D1</text>
+    <rect class="c3" x="80" y="103" width="22" height="18" rx="3"/><text class="ct" x="91" y="116" text-anchor="middle">D2</text>
+    <rect class="c3" x="104" y="103" width="22" height="18" rx="3"/><text class="ct" x="115" y="116" text-anchor="middle">D3</text>
+
+    <!-- Arrow -->
+    <line class="arr" x1="138" y1="80" x2="196" y2="80"/>
+    <text class="albl" x="167" y="71" text-anchor="middle">按段求和</text>
+    <text class="note" x="167" y="97" text-anchor="middle">全员拿到</text>
+
+    <!-- Outputs -->
+    <rect class="csum" x="210" y="37" width="24" height="18" rx="3"/><text class="cs" x="222" y="50" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="37" width="24" height="18" rx="3"/><text class="cs" x="248" y="50" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="37" width="24" height="18" rx="3"/><text class="cs" x="274" y="50" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="37" width="24" height="18" rx="3"/><text class="cs" x="300" y="50" text-anchor="middle">Σ3</text>
+
+    <rect class="csum" x="210" y="59" width="24" height="18" rx="3"/><text class="cs" x="222" y="72" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="59" width="24" height="18" rx="3"/><text class="cs" x="248" y="72" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="59" width="24" height="18" rx="3"/><text class="cs" x="274" y="72" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="59" width="24" height="18" rx="3"/><text class="cs" x="300" y="72" text-anchor="middle">Σ3</text>
+
+    <rect class="csum" x="210" y="81" width="24" height="18" rx="3"/><text class="cs" x="222" y="94" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="81" width="24" height="18" rx="3"/><text class="cs" x="248" y="94" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="81" width="24" height="18" rx="3"/><text class="cs" x="274" y="94" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="81" width="24" height="18" rx="3"/><text class="cs" x="300" y="94" text-anchor="middle">Σ3</text>
+
+    <rect class="csum" x="210" y="103" width="24" height="18" rx="3"/><text class="cs" x="222" y="116" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="103" width="24" height="18" rx="3"/><text class="cs" x="248" y="116" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="103" width="24" height="18" rx="3"/><text class="cs" x="274" y="116" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="103" width="24" height="18" rx="3"/><text class="cs" x="300" y="116" text-anchor="middle">Σ3</text>
+
+    <text class="note" x="12" y="141">用途：DDP 同步梯度、TP 每层合并部分和</text>
+  </g>
+
+  <!-- PANEL 2: Reduce-Scatter (x=368, y=62, w=328, h=154) -->
+  <g transform="translate(368,62)">
+    <rect class="panel" width="328" height="154" rx="8"/>
+    <text class="ph" x="12" y="22">Reduce-Scatter（归约分片）</text>
+    <rect class="badge" x="216" y="8" width="100" height="19" rx="9"/>
+    <text class="badge-txt" x="266" y="21" text-anchor="middle">每卡发 ≈ M</text>
+
+    <!-- Inputs -->
+    <text class="rk" x="12" y="50">R0</text>
+    <rect class="c0" x="32" y="37" width="22" height="18" rx="3"/><text class="ct" x="43" y="50" text-anchor="middle">A0</text>
+    <rect class="c0" x="56" y="37" width="22" height="18" rx="3"/><text class="ct" x="67" y="50" text-anchor="middle">A1</text>
+    <rect class="c0" x="80" y="37" width="22" height="18" rx="3"/><text class="ct" x="91" y="50" text-anchor="middle">A2</text>
+    <rect class="c0" x="104" y="37" width="22" height="18" rx="3"/><text class="ct" x="115" y="50" text-anchor="middle">A3</text>
+
+    <text class="rk" x="12" y="72">R1</text>
+    <rect class="c1" x="32" y="59" width="22" height="18" rx="3"/><text class="ct" x="43" y="72" text-anchor="middle">B0</text>
+    <rect class="c1" x="56" y="59" width="22" height="18" rx="3"/><text class="ct" x="67" y="72" text-anchor="middle">B1</text>
+    <rect class="c1" x="80" y="59" width="22" height="18" rx="3"/><text class="ct" x="91" y="72" text-anchor="middle">B2</text>
+    <rect class="c1" x="104" y="59" width="22" height="18" rx="3"/><text class="ct" x="115" y="72" text-anchor="middle">B3</text>
+
+    <text class="rk" x="12" y="94">R2</text>
+    <rect class="c2" x="32" y="81" width="22" height="18" rx="3"/><text class="ct" x="43" y="94" text-anchor="middle">C0</text>
+    <rect class="c2" x="56" y="81" width="22" height="18" rx="3"/><text class="ct" x="67" y="94" text-anchor="middle">C1</text>
+    <rect class="c2" x="80" y="81" width="22" height="18" rx="3"/><text class="ct" x="91" y="94" text-anchor="middle">C2</text>
+    <rect class="c2" x="104" y="81" width="22" height="18" rx="3"/><text class="ct" x="115" y="94" text-anchor="middle">C3</text>
+
+    <text class="rk" x="12" y="116">R3</text>
+    <rect class="c3" x="32" y="103" width="22" height="18" rx="3"/><text class="ct" x="43" y="116" text-anchor="middle">D0</text>
+    <rect class="c3" x="56" y="103" width="22" height="18" rx="3"/><text class="ct" x="67" y="116" text-anchor="middle">D1</text>
+    <rect class="c3" x="80" y="103" width="22" height="18" rx="3"/><text class="ct" x="91" y="116" text-anchor="middle">D2</text>
+    <rect class="c3" x="104" y="103" width="22" height="18" rx="3"/><text class="ct" x="115" y="116" text-anchor="middle">D3</text>
+
+    <!-- Arrow -->
+    <line class="arr" x1="138" y1="80" x2="196" y2="80"/>
+    <text class="albl" x="167" y="71" text-anchor="middle">求和切分</text>
+    <text class="note" x="167" y="97" text-anchor="middle">各留 1/4</text>
+
+    <!-- Outputs (diagonal) -->
+    <rect class="csum" x="210" y="37" width="24" height="18" rx="3"/><text class="cs" x="222" y="50" text-anchor="middle">Σ0</text>
+    <rect class="cemp" x="236" y="37" width="24" height="18" rx="3"/><rect class="cemp" x="262" y="37" width="24" height="18" rx="3"/><rect class="cemp" x="288" y="37" width="24" height="18" rx="3"/>
+
+    <rect class="cemp" x="210" y="59" width="24" height="18" rx="3"/>
+    <rect class="csum" x="236" y="59" width="24" height="18" rx="3"/><text class="cs" x="248" y="72" text-anchor="middle">Σ1</text>
+    <rect class="cemp" x="262" y="59" width="24" height="18" rx="3"/><rect class="cemp" x="288" y="59" width="24" height="18" rx="3"/>
+
+    <rect class="cemp" x="210" y="81" width="24" height="18" rx="3"/><rect class="cemp" x="236" y="81" width="24" height="18" rx="3"/>
+    <rect class="csum" x="262" y="81" width="24" height="18" rx="3"/><text class="cs" x="274" y="94" text-anchor="middle">Σ2</text>
+    <rect class="cemp" x="288" y="81" width="24" height="18" rx="3"/>
+
+    <rect class="cemp" x="210" y="103" width="24" height="18" rx="3"/><rect class="cemp" x="236" y="103" width="24" height="18" rx="3"/><rect class="cemp" x="262" y="103" width="24" height="18" rx="3"/>
+    <rect class="csum" x="288" y="103" width="24" height="18" rx="3"/><text class="cs" x="300" y="116" text-anchor="middle">Σ3</text>
+
+    <text class="note" x="12" y="141">用途：ZeRO/FSDP 归约梯度、序列并行出口</text>
+  </g>
+
+  <!-- PANEL 3: All-Gather (x=24, y=230, w=328, h=154) -->
+  <g transform="translate(24,230)">
+    <rect class="panel" width="328" height="154" rx="8"/>
+    <text class="ph" x="12" y="22">All-Gather（收集拼回全体）</text>
+    <rect class="badge" x="216" y="8" width="100" height="19" rx="9"/>
+    <text class="badge-txt" x="266" y="21" text-anchor="middle">每卡发 ≈ M</text>
+
+    <!-- Inputs (diagonal shards) -->
+    <text class="rk" x="12" y="50">R0</text>
+    <rect class="csum" x="32" y="37" width="22" height="18" rx="3"/><text class="cs" x="43" y="50" text-anchor="middle">Σ0</text>
+    <rect class="cemp" x="56" y="37" width="22" height="18" rx="3"/><rect class="cemp" x="80" y="37" width="22" height="18" rx="3"/><rect class="cemp" x="104" y="37" width="22" height="18" rx="3"/>
+
+    <text class="rk" x="12" y="72">R1</text>
+    <rect class="cemp" x="32" y="59" width="22" height="18" rx="3"/>
+    <rect class="csum" x="56" y="59" width="22" height="18" rx="3"/><text class="cs" x="67" y="72" text-anchor="middle">Σ1</text>
+    <rect class="cemp" x="80" y="59" width="22" height="18" rx="3"/><rect class="cemp" x="104" y="59" width="22" height="18" rx="3"/>
+
+    <text class="rk" x="12" y="94">R2</text>
+    <rect class="cemp" x="32" y="81" width="22" height="18" rx="3"/><rect class="cemp" x="56" y="81" width="22" height="18" rx="3"/>
+    <rect class="csum" x="80" y="81" width="22" height="18" rx="3"/><text class="cs" x="91" y="94" text-anchor="middle">Σ2</text>
+    <rect class="cemp" x="104" y="81" width="22" height="18" rx="3"/>
+
+    <text class="rk" x="12" y="116">R3</text>
+    <rect class="cemp" x="32" y="103" width="22" height="18" rx="3"/><rect class="cemp" x="56" y="103" width="22" height="18" rx="3"/><rect class="cemp" x="80" y="103" width="22" height="18" rx="3"/>
+    <rect class="csum" x="104" y="103" width="22" height="18" rx="3"/><text class="cs" x="115" y="116" text-anchor="middle">Σ3</text>
+
+    <!-- Arrow -->
+    <line class="arr" x1="138" y1="80" x2="196" y2="80"/>
+    <text class="albl" x="167" y="71" text-anchor="middle">拼接广播</text>
+    <text class="note" x="167" y="97" text-anchor="middle">还原整块</text>
+
+    <!-- Outputs -->
+    <rect class="csum" x="210" y="37" width="24" height="18" rx="3"/><text class="cs" x="222" y="50" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="37" width="24" height="18" rx="3"/><text class="cs" x="248" y="50" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="37" width="24" height="18" rx="3"/><text class="cs" x="274" y="50" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="37" width="24" height="18" rx="3"/><text class="cs" x="300" y="50" text-anchor="middle">Σ3</text>
+
+    <rect class="csum" x="210" y="59" width="24" height="18" rx="3"/><text class="cs" x="222" y="72" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="59" width="24" height="18" rx="3"/><text class="cs" x="248" y="72" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="59" width="24" height="18" rx="3"/><text class="cs" x="274" y="72" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="59" width="24" height="18" rx="3"/><text class="cs" x="300" y="72" text-anchor="middle">Σ3</text>
+
+    <rect class="csum" x="210" y="81" width="24" height="18" rx="3"/><text class="cs" x="222" y="94" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="81" width="24" height="18" rx="3"/><text class="cs" x="248" y="94" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="81" width="24" height="18" rx="3"/><text class="cs" x="274" y="94" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="81" width="24" height="18" rx="3"/><text class="cs" x="300" y="94" text-anchor="middle">Σ3</text>
+
+    <rect class="csum" x="210" y="103" width="24" height="18" rx="3"/><text class="cs" x="222" y="116" text-anchor="middle">Σ0</text>
+    <rect class="csum" x="236" y="103" width="24" height="18" rx="3"/><text class="cs" x="248" y="116" text-anchor="middle">Σ1</text>
+    <rect class="csum" x="262" y="103" width="24" height="18" rx="3"/><text class="cs" x="274" y="116" text-anchor="middle">Σ2</text>
+    <rect class="csum" x="288" y="103" width="24" height="18" rx="3"/><text class="cs" x="300" y="116" text-anchor="middle">Σ3</text>
+
+    <text class="note" x="12" y="141">用途：ZeRO/FSDP 拼回层参数、序列并行入口</text>
+  </g>
+
+  <!-- PANEL 4: All-to-All (x=368, y=230, w=328, h=154) -->
+  <g transform="translate(368,230)">
+    <rect class="panel" width="328" height="154" rx="8"/>
+    <text class="ph" x="12" y="22">All-to-All（按列转置互发）</text>
+    <rect class="badge" x="216" y="8" width="100" height="19" rx="9"/>
+    <text class="badge-txt" x="266" y="21" text-anchor="middle">定向点对点</text>
+
+    <!-- Inputs -->
+    <text class="rk" x="12" y="50">R0</text>
+    <rect class="c0" x="32" y="37" width="22" height="18" rx="3"/><text class="ct" x="43" y="50" text-anchor="middle">A0</text>
+    <rect class="c0" x="56" y="37" width="22" height="18" rx="3"/><text class="ct" x="67" y="50" text-anchor="middle">A1</text>
+    <rect class="c0" x="80" y="37" width="22" height="18" rx="3"/><text class="ct" x="91" y="50" text-anchor="middle">A2</text>
+    <rect class="c0" x="104" y="37" width="22" height="18" rx="3"/><text class="ct" x="115" y="50" text-anchor="middle">A3</text>
+
+    <text class="rk" x="12" y="72">R1</text>
+    <rect class="c1" x="32" y="59" width="22" height="18" rx="3"/><text class="ct" x="43" y="72" text-anchor="middle">B0</text>
+    <rect class="c1" x="56" y="59" width="22" height="18" rx="3"/><text class="ct" x="67" y="72" text-anchor="middle">B1</text>
+    <rect class="c1" x="80" y="59" width="22" height="18" rx="3"/><text class="ct" x="91" y="72" text-anchor="middle">B2</text>
+    <rect class="c1" x="104" y="59" width="22" height="18" rx="3"/><text class="ct" x="115" y="72" text-anchor="middle">B3</text>
+
+    <text class="rk" x="12" y="94">R2</text>
+    <rect class="c2" x="32" y="81" width="22" height="18" rx="3"/><text class="ct" x="43" y="94" text-anchor="middle">C0</text>
+    <rect class="c2" x="56" y="81" width="22" height="18" rx="3"/><text class="ct" x="67" y="94" text-anchor="middle">C1</text>
+    <rect class="c2" x="80" y="81" width="22" height="18" rx="3"/><text class="ct" x="91" y="94" text-anchor="middle">C2</text>
+    <rect class="c2" x="104" y="81" width="22" height="18" rx="3"/><text class="ct" x="115" y="94" text-anchor="middle">C3</text>
+
+    <text class="rk" x="12" y="116">R3</text>
+    <rect class="c3" x="32" y="103" width="22" height="18" rx="3"/><text class="ct" x="43" y="116" text-anchor="middle">D0</text>
+    <rect class="c3" x="56" y="103" width="22" height="18" rx="3"/><text class="ct" x="67" y="116" text-anchor="middle">D1</text>
+    <rect class="c3" x="80" y="103" width="22" height="18" rx="3"/><text class="ct" x="91" y="116" text-anchor="middle">D2</text>
+    <rect class="c3" x="104" y="103" width="22" height="18" rx="3"/><text class="ct" x="115" y="116" text-anchor="middle">D3</text>
+
+    <!-- Arrow -->
+    <line class="arr" x1="138" y1="80" x2="196" y2="80"/>
+    <text class="albl" x="167" y="71" text-anchor="middle">矩阵转置</text>
+    <text class="note" x="167" y="97" text-anchor="middle">按目标发</text>
+
+    <!-- Outputs (transposed) -->
+    <rect class="c0" x="210" y="37" width="24" height="18" rx="3"/><text class="ct" x="222" y="50" text-anchor="middle">A0</text>
+    <rect class="c1" x="236" y="37" width="24" height="18" rx="3"/><text class="ct" x="248" y="50" text-anchor="middle">B0</text>
+    <rect class="c2" x="262" y="37" width="24" height="18" rx="3"/><text class="ct" x="274" y="50" text-anchor="middle">C0</text>
+    <rect class="c3" x="288" y="37" width="24" height="18" rx="3"/><text class="ct" x="300" y="50" text-anchor="middle">D0</text>
+
+    <rect class="c0" x="210" y="59" width="24" height="18" rx="3"/><text class="ct" x="222" y="72" text-anchor="middle">A1</text>
+    <rect class="c1" x="236" y="59" width="24" height="18" rx="3"/><text class="ct" x="248" y="72" text-anchor="middle">B1</text>
+    <rect class="c2" x="262" y="59" width="24" height="18" rx="3"/><text class="ct" x="274" y="72" text-anchor="middle">C1</text>
+    <rect class="c3" x="288" y="59" width="24" height="18" rx="3"/><text class="ct" x="300" y="72" text-anchor="middle">D1</text>
+
+    <rect class="c0" x="210" y="81" width="24" height="18" rx="3"/><text class="ct" x="222" y="94" text-anchor="middle">A2</text>
+    <rect class="c1" x="236" y="81" width="24" height="18" rx="3"/><text class="ct" x="248" y="94" text-anchor="middle">B2</text>
+    <rect class="c2" x="262" y="81" width="24" height="18" rx="3"/><text class="ct" x="274" y="94" text-anchor="middle">C2</text>
+    <rect class="c3" x="288" y="81" width="24" height="18" rx="3"/><text class="ct" x="300" y="94" text-anchor="middle">D2</text>
+
+    <rect class="c0" x="210" y="103" width="24" height="18" rx="3"/><text class="ct" x="222" y="116" text-anchor="middle">A3</text>
+    <rect class="c1" x="236" y="103" width="24" height="18" rx="3"/><text class="ct" x="248" y="116" text-anchor="middle">B3</text>
+    <rect class="c2" x="262" y="103" width="24" height="18" rx="3"/><text class="ct" x="274" y="116" text-anchor="middle">C3</text>
+    <rect class="c3" x="288" y="103" width="24" height="18" rx="3"/><text class="ct" x="300" y="116" text-anchor="middle">D3</text>
+
+    <text class="note" x="12" y="141">用途：MoE 专家并行（EP）按路由互发 token</text>
+  </g>
+</svg>

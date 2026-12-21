@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .stage { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .box-q { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+      .box-bm { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.3; }
+      .box-dn { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .box-rrf { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.3; }
+      .box-re { fill: #faf5ff; stroke: #7c3aed; stroke-width: 1.4; }
+      .box-llm { fill: #f8fafc; stroke: #0f172a; stroke-width: 1.4; }
+      .box-foot { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .h-dark { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .h-bm { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-dn { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-rrf { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-re { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #6d28d9; }
+      .txt { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .txt-b { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .pill-bm { fill: #ffedd5; }
+      .pill-dn { fill: #dbeafe; }
+      .pill-rrf { fill: #dcfce7; }
+      .pill-re { fill: #ede9fe; }
+      .pill-txt-bm { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #9a3412; }
+      .pill-txt-dn { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e40af; }
+      .pill-txt-rrf { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #166534; }
+      .pill-txt-re { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #5b21b6; }
+      .arr-gray { stroke: #64748b; stroke-width: 1.7; fill: none; marker-end: url(#ag); }
+      .arr-green { stroke: #16a34a; stroke-width: 1.8; fill: none; marker-end: url(#agr); }
+      .arr-purple { stroke: #7c3aed; stroke-width: 1.8; fill: none; marker-end: url(#ap); }
+    </style>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#64748b"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="387" rx="10"/>
+  <text class="title" x="24" y="30">混合检索与重排流水线：两路召回 → RRF 名次融合 → Cross-Encoder 精排</text>
+  <text class="sub" x="24" y="48">便宜方法保召回率（毫秒级粗筛 Top-50），昂贵模型保精度（逐词交互挑出 Top-5 送给 LLM）</text>
+
+  <!-- Stage Headers -->
+  <text class="stage" x="72" y="72" text-anchor="middle">1. 提问输入</text>
+  <text class="stage" x="237" y="72" text-anchor="middle">2. 两路并发召回（离线索引）</text>
+  <text class="stage" x="416" y="72" text-anchor="middle">3. 融合去重</text>
+  <text class="stage" x="614" y="72" text-anchor="middle">4. 精排与开卷生成</text>
+
+  <!-- Col 1: User Query -->
+  <rect class="box-q" x="24" y="138" width="96" height="100" rx="8"/>
+  <text class="h-dark" x="72" y="162" text-anchor="middle">用户提问</text>
+  <text class="txt" x="72" y="184" text-anchor="middle">「支付超时后</text>
+  <text class="txt" x="72" y="201" text-anchor="middle">怎么退钱？」</text>
+  <text class="mono" x="72" y="224" text-anchor="middle">或 E1042</text>
+
+  <!-- Fork Arrows: Col 1 -> Col 2 -->
+  <path class="arr-gray" d="M120 176 C137 176, 137 130, 152 130"/>
+  <path class="arr-gray" d="M120 200 C137 200, 137 246, 152 246"/>
+
+  <!-- Col 2 Top: BM25 -->
+  <rect class="box-bm" x="154" y="84" width="166" height="92" rx="8"/>
+  <text class="h-bm" x="237" y="105" text-anchor="middle">BM25 稀疏检索</text>
+  <text class="txt" x="237" y="124" text-anchor="middle">按词面频次与罕见词权重打分</text>
+  <text class="txt" x="237" y="141" text-anchor="middle">精准命中 E1042、型号与专名</text>
+  <rect class="pill-bm" x="174" y="150" width="126" height="20" rx="10"/>
+  <text class="pill-txt-bm" x="237" y="164" text-anchor="middle">粗筛 Top-50 词面名次</text>
+
+  <!-- Col 2 Bottom: Dense -->
+  <rect class="box-dn" x="154" y="200" width="166" height="92" rx="8"/>
+  <text class="h-dn" x="237" y="221" text-anchor="middle">向量稠密检索</text>
+  <text class="txt" x="237" y="240" text-anchor="middle">Bi-Encoder 编码 + HNSW 近邻</text>
+  <text class="txt" x="237" y="257" text-anchor="middle">把「退钱」匹配到「退款流程」</text>
+  <rect class="pill-dn" x="174" y="266" width="126" height="20" rx="10"/>
+  <text class="pill-txt-dn" x="237" y="280" text-anchor="middle">粗筛 Top-50 语义名次</text>
+
+  <!-- Merge Arrows: Col 2 -> Col 3 -->
+  <path class="arr-gray" d="M320 130 C338 130, 338 176, 354 176"/>
+  <path class="arr-gray" d="M320 246 C338 246, 338 200, 354 200"/>
+
+  <!-- Col 3: RRF -->
+  <rect class="box-rrf" x="356" y="130" width="120" height="116" rx="8"/>
+  <text class="h-rrf" x="416" y="152" text-anchor="middle">RRF 名次融合</text>
+  <text class="mono" x="416" y="173" text-anchor="middle">Σ 1 / (60 + rank)</text>
+  <text class="txt" x="416" y="194" text-anchor="middle">绕开分数尺度不可比</text>
+  <text class="txt" x="416" y="211" text-anchor="middle">按两路排名倒数累加</text>
+  <rect class="pill-rrf" x="368" y="220" width="96" height="20" rx="10"/>
+  <text class="pill-txt-rrf" x="416" y="234" text-anchor="middle">合并候选 50 篇</text>
+
+  <!-- Arrow: Col 3 -> Col 4 Top (gap = 56px: x=476..532) -->
+  <path class="arr-green" d="M476 188 C504 188, 504 138, 530 138"/>
+  <rect fill="#ffffff" opacity="0.95" x="484" y="148" width="40" height="18" rx="4"/>
+  <text class="txt-b" x="504" y="161" text-anchor="middle">50 篇</text>
+
+  <!-- Col 4 Top: Cross-Encoder Reranker -->
+  <rect class="box-re" x="532" y="84" width="164" height="108" rx="8"/>
+  <text class="h-re" x="614" y="106" text-anchor="middle">Cross-Encoder 重排</text>
+  <text class="txt" x="614" y="126" text-anchor="middle">把提问与候选拼成同一序列</text>
+  <text class="txt" x="614" y="143" text-anchor="middle">逐词交叉注意力算出相关分</text>
+  <rect class="pill-re" x="548" y="158" width="132" height="22" rx="11"/>
+  <text class="pill-txt-re" x="614" y="173" text-anchor="middle">精准收窄至 Top-3 ~ 5</text>
+
+  <!-- Arrow: Col 4 Top -> Col 4 Bottom -->
+  <line class="arr-purple" x1="596" y1="192" x2="596" y2="228"/>
+  <text class="txt-b" x="606" y="215" text-anchor="start">取 Top-5 父块</text>
+
+  <!-- Col 4 Bottom: LLM -->
+  <rect class="box-llm" x="532" y="230" width="164" height="62" rx="8"/>
+  <text class="h-dark" x="614" y="254" text-anchor="middle">LLM 开卷生成</text>
+  <text class="txt" x="614" y="275" text-anchor="middle">按精排段落作答并标注出处</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect class="box-foot" x="24" y="310" width="672" height="58" rx="7"/>
+  <text class="txt" x="38" y="332">• 分工：BM25 与向量离线建索引，毫秒级粗筛 50 篇；Cross-Encoder 无法预计算，只算这 50 篇兼顾精度与耗时。</text>
+  <text class="txt" x="38" y="354">• 样例：搜「支付超时后怎么退钱」，BM25 靠「支付超时」把 d2 排第一，向量靠「退款」把 d1 排第一，RRF 保住两篇。</text>
+</svg>

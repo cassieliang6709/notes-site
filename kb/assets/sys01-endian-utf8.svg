@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .sec-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .sec-orange { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .hdr { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .addr { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .mono-sm { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .b-msb { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .b-mid-b { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.1; }
+      .b-mid-o { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.1; }
+      .b-lsb { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .u-ascii { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .u-head { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .u-cont { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .u-ascii-t { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .u-head-t { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .u-cont-t { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="29">大端序 / 小端序内存排列与 UTF-8 变长编码格式</text>
+  <text class="sub" x="24" y="47">上图：多字节整数在不同架构里的字节顺序；下图：UTF-8 用首字节前缀区分 1 到 4 字节字符</text>
+
+  <!-- TOP PANEL: Endianness -->
+  <rect class="panel" x="24" y="60" width="672" height="132" rx="8"/>
+  <text class="sec" x="38" y="81">1. 32 位整数 0x01234567 存入内存地址 0x100..0x103</text>
+
+  <!-- Left: Big-Endian -->
+  <text class="sec-blue" x="42" y="103">大端序（网络字节序）：高位在前</text>
+  <text class="addr" x="75" y="120" text-anchor="middle">0x100</text>
+  <text class="addr" x="147" y="120" text-anchor="middle">0x101</text>
+  <text class="addr" x="219" y="120" text-anchor="middle">0x102</text>
+  <text class="addr" x="291" y="120" text-anchor="middle">0x103</text>
+
+  <rect class="b-msb" x="42" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="75" y="146" text-anchor="middle">0x01</text>
+  <rect class="b-mid-b" x="114" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="147" y="146" text-anchor="middle">0x23</text>
+  <rect class="b-mid-b" x="186" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="219" y="146" text-anchor="middle">0x45</text>
+  <rect class="b-lsb" x="258" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="291" y="146" text-anchor="middle">0x67</text>
+  <text class="txt" x="42" y="177">低地址存最高有效字节 0x01（按书写顺序）</text>
+
+  <!-- Divider -->
+  <line x1="352" y1="92" x2="352" y2="180" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Right: Little-Endian -->
+  <text class="sec-orange" x="372" y="103">小端序（x86-64 / ARM64）：低位在前</text>
+  <text class="addr" x="405" y="120" text-anchor="middle">0x100</text>
+  <text class="addr" x="477" y="120" text-anchor="middle">0x101</text>
+  <text class="addr" x="549" y="120" text-anchor="middle">0x102</text>
+  <text class="addr" x="621" y="120" text-anchor="middle">0x103</text>
+
+  <rect class="b-lsb" x="372" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="405" y="146" text-anchor="middle">0x67</text>
+  <rect class="b-mid-o" x="444" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="477" y="146" text-anchor="middle">0x45</text>
+  <rect class="b-mid-o" x="516" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="549" y="146" text-anchor="middle">0x23</text>
+  <rect class="b-msb" x="588" y="126" width="66" height="32" rx="5"/>
+  <text class="mono" x="621" y="146" text-anchor="middle">0x01</text>
+  <text class="txt" x="372" y="177">低地址存最低有效字节 0x67（截取 short 地址不变）</text>
+
+  <!-- BOTTOM PANEL: UTF-8 -->
+  <rect class="panel" x="24" y="204" width="672" height="182" rx="8"/>
+  <text class="sec" x="38" y="225">2. UTF-8 变长编码（1~4 字节）：首字节前缀标明长度，后续字节统一 10 开头</text>
+
+  <!-- Column headers -->
+  <text class="hdr" x="38" y="245">长度 / 码点范围</text>
+  <text class="hdr" x="184" y="245">字节位模式（绿 = ASCII，蓝 = 首字节，橙 = 后续字节）</text>
+  <text class="hdr" x="554" y="245">编码示例</text>
+
+  <!-- Row 1: 1 byte -->
+  <text class="mono-sm" x="38" y="270">1B · U+0000–007F</text>
+  <rect class="u-ascii" x="184" y="254" width="84" height="22" rx="4"/>
+  <text class="u-ascii-t" x="226" y="269" text-anchor="middle">0xxxxxxx</text>
+  <text class="mono-sm" x="554" y="270">A  → 41</text>
+
+  <!-- Row 2: 2 bytes -->
+  <text class="mono-sm" x="38" y="298">2B · U+0080–07FF</text>
+  <rect class="u-head" x="184" y="282" width="84" height="22" rx="4"/>
+  <text class="u-head-t" x="226" y="297" text-anchor="middle">110xxxxx</text>
+  <rect class="u-cont" x="274" y="282" width="84" height="22" rx="4"/>
+  <text class="u-cont-t" x="316" y="297" text-anchor="middle">10xxxxxx</text>
+  <text class="mono-sm" x="554" y="298">é  → c3 a9</text>
+
+  <!-- Row 3: 3 bytes -->
+  <text class="mono-sm" x="38" y="326">3B · U+0800–FFFF</text>
+  <rect class="u-head" x="184" y="310" width="84" height="22" rx="4"/>
+  <text class="u-head-t" x="226" y="325" text-anchor="middle">1110xxxx</text>
+  <rect class="u-cont" x="274" y="310" width="84" height="22" rx="4"/>
+  <text class="u-cont-t" x="316" y="325" text-anchor="middle">10xxxxxx</text>
+  <rect class="u-cont" x="364" y="310" width="84" height="22" rx="4"/>
+  <text class="u-cont-t" x="406" y="325" text-anchor="middle">10xxxxxx</text>
+  <text class="mono-sm" x="554" y="326">中 → e4 b8 ad</text>
+
+  <!-- Row 4: 4 bytes -->
+  <text class="mono-sm" x="38" y="354">4B · U+10000+</text>
+  <rect class="u-head" x="184" y="338" width="84" height="22" rx="4"/>
+  <text class="u-head-t" x="226" y="353" text-anchor="middle">11110xxx</text>
+  <rect class="u-cont" x="274" y="338" width="84" height="22" rx="4"/>
+  <text class="u-cont-t" x="316" y="353" text-anchor="middle">10xxxxxx</text>
+  <rect class="u-cont" x="364" y="338" width="84" height="22" rx="4"/>
+  <text class="u-cont-t" x="406" y="353" text-anchor="middle">10xxxxxx</text>
+  <rect class="u-cont" x="454" y="338" width="84" height="22" rx="4"/>
+  <text class="u-cont-t" x="496" y="353" text-anchor="middle">10xxxxxx</text>
+  <text class="mono-sm" x="554" y="354">🙂 → f0 9f 99 82</text>
+
+  <!-- Self-sync footer note -->
+  <text class="txt" x="38" y="378">自同步设计：从任意偏移读到 10xxxxxx 最多回退 3 字节就能定位首字节；ASCII（0xxxxxxx）永不混入多字节字符内部</text>
+</svg>

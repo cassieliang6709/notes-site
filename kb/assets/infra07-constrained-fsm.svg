@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-dim { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .node-done { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.8; }
+      .node-cur { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.4; }
+      .node-next { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.6; }
+      .node-acc { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.6; }
+      .node-txt { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .edge-done { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+      .edge-cur { stroke: #2563eb; stroke-width: 1.8; fill: none; }
+      .edge-next { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+      .pill-edge-g { fill: #ffffff; stroke: #86efac; stroke-width: 1.1; }
+      .pill-edge-b { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.1; }
+      .pill-edge-s { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .pill-cur { fill: #2563eb; }
+      .pill-ok { fill: #dcfce7; }
+      .pill-ban { fill: #fee2e2; }
+      .tag-white { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .tag-ok { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .tag-ban { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .tag-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .row-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .bar-ok { fill: #2563eb; }
+      .bar-ban { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 2; }
+    </style>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="28">有限状态机（FSM）约束解码：从 JSON Schema 到 128k 词表掩码</text>
+  <text class="sub" x="24" y="46">目标 Schema：{"age": &lt;1~3 位数字&gt;}；已快进跳过 {"age": ，状态机停在 S1，仅放行数字词</text>
+
+  <!-- TOP PANEL: FSM state transitions -->
+  <rect class="panel" x="24" y="60" width="672" height="116" rx="8"/>
+  <text class="h" x="38" y="80">1. CPU 端字节级有限状态机（按已生成字节流实时推进，唯一出边处直接快进）</text>
+
+  <!-- S0 -->
+  <circle class="node-done" cx="72" cy="124" r="19"/>
+  <text class="node-txt" x="72" y="128" text-anchor="middle">S0</text>
+
+  <!-- Edge S0 -> S1 -->
+  <line class="edge-done" x1="92" y1="124" x2="210" y2="124" marker-end="url(#arr-g)"/>
+  <rect class="pill-edge-g" x="113" y="96" width="76" height="19" rx="9.5"/>
+  <text class="mono" x="151" y="109" text-anchor="middle">{"age": </text>
+  <text class="sub" x="151" y="144" text-anchor="middle">唯一出边 · 可快进</text>
+
+  <!-- S1 (Current) -->
+  <circle class="node-cur" cx="234" cy="124" r="20"/>
+  <text class="node-txt" x="234" y="128" text-anchor="middle">S1</text>
+  <rect class="pill-cur" x="204" y="150" width="60" height="18" rx="9"/>
+  <text class="tag-white" x="234" y="163" text-anchor="middle">当前状态</text>
+
+  <!-- Edge S1 -> S2 -->
+  <line class="edge-cur" x1="255" y1="124" x2="379" y2="124" marker-end="url(#arr-b)"/>
+  <rect class="pill-edge-b" x="275" y="96" width="84" height="19" rx="9.5"/>
+  <text class="tag-b" x="317" y="109" text-anchor="middle">[0-9]{1,3}</text>
+  <text class="sub" x="317" y="144" text-anchor="middle">仅放行数字词</text>
+
+  <!-- S2 -->
+  <circle class="node-next" cx="402" cy="124" r="19"/>
+  <text class="node-txt" x="402" y="128" text-anchor="middle">S2</text>
+
+  <!-- Edge S2 -> S3 -->
+  <line class="edge-next" x1="422" y1="124" x2="533" y2="124" marker-end="url(#arr-s)"/>
+  <rect class="pill-edge-s" x="462" y="96" width="32" height="19" rx="9.5"/>
+  <text class="mono" x="478" y="109" text-anchor="middle">}</text>
+  <text class="sub" x="478" y="144" text-anchor="middle">闭合对象</text>
+
+  <!-- S3 (Accept double circle) -->
+  <circle class="node-acc" cx="556" cy="124" r="19"/>
+  <circle class="node-acc" cx="556" cy="124" r="14.5"/>
+  <text class="node-txt" x="556" y="128" text-anchor="middle">S3</text>
+  <text class="lbl" x="586" y="128">合法结束 (EOS)</text>
+
+  <!-- BOTTOM LEFT PANEL: 128k Vocab Bitmask -->
+  <rect class="panel" x="24" y="190" width="304" height="192" rx="8"/>
+  <text class="h" x="38" y="212">2. 128k 词表位图索引（S1 状态）</text>
+  <text class="sub" x="38" y="229">每词占 1 bit，整表仅 16 KB，离线预编译 99%+</text>
+
+  <!-- Row 1: 25 -->
+  <rect class="row-bg" x="36" y="242" width="280" height="24" rx="5"/>
+  <text class="mono" x="46" y="258">25</text>
+  <rect class="pill-ok" x="104" y="245" width="118" height="18" rx="9"/>
+  <text class="tag-ok" x="163" y="258" text-anchor="middle">合法 · bit = 1</text>
+  <text class="lbl" x="234" y="258">进 S2</text>
+
+  <!-- Row 2: 18} -->
+  <rect class="row-bg" x="36" y="272" width="280" height="24" rx="5"/>
+  <text class="mono" x="46" y="288">18}</text>
+  <rect class="pill-ok" x="104" y="275" width="118" height="18" rx="9"/>
+  <text class="tag-ok" x="163" y="288" text-anchor="middle">跨界合法 · bit = 1</text>
+  <text class="lbl" x="234" y="288">直达 S3</text>
+
+  <!-- Row 3: 岁 -->
+  <rect class="row-bg" x="36" y="302" width="280" height="24" rx="5"/>
+  <text class="lbl" x="46" y="318">岁</text>
+  <rect class="pill-ban" x="104" y="305" width="118" height="18" rx="9"/>
+  <text class="tag-ban" x="163" y="318" text-anchor="middle">非法 · bit = 0</text>
+  <text class="mono-dim" x="234" y="318">置 -∞</text>
+
+  <!-- Row 4: "25" -->
+  <rect class="row-bg" x="36" y="332" width="280" height="24" rx="5"/>
+  <text class="mono" x="46" y="348">"25"</text>
+  <rect class="pill-ban" x="104" y="335" width="118" height="18" rx="9"/>
+  <text class="tag-ban" x="163" y="348" text-anchor="middle">含引号 · bit = 0</text>
+  <text class="mono-dim" x="234" y="348">置 -∞</text>
+
+  <text class="sub" x="38" y="373">运行时 CPU 只动态核查 &lt;1% 跨边界上下文相关词</text>
+
+  <!-- Middle connector between panels (gap x=328..392, 64px wide) -->
+  <line class="edge-cur" x1="331" y1="286" x2="388" y2="286" marker-end="url(#arr-b)"/>
+  <rect class="pill-edge-b" x="331" y="256" width="58" height="20" rx="10"/>
+  <text class="tag-b" x="360" y="270" text-anchor="middle">16 KB</text>
+  <text class="sub" x="360" y="304" text-anchor="middle">异步位图</text>
+
+  <!-- BOTTOM RIGHT PANEL: GPU Masked Probs -->
+  <rect class="panel" x="392" y="190" width="304" height="192" rx="8"/>
+  <text class="h" x="406" y="212">3. GPU 掩码后 Softmax 概率</text>
+  <text class="sub" x="406" y="229">非法词原分再高也被置 -∞，Softmax 后归 0</text>
+
+  <!-- Bar 1: 25 -->
+  <text class="mono" x="438" y="258" text-anchor="end">25</text>
+  <rect class="bar-ok" x="446" y="245" width="102" height="18" rx="3"/>
+  <text class="mono" x="556" y="258">5.2 → p=0.73</text>
+
+  <!-- Bar 2: 18} -->
+  <text class="mono" x="438" y="288" text-anchor="end">18}</text>
+  <rect class="bar-ok" x="446" y="275" width="38" height="18" rx="3"/>
+  <text class="mono" x="492" y="288">4.2 → p=0.27</text>
+
+  <!-- Bar 3: 岁 -->
+  <text class="lbl" x="438" y="318" text-anchor="end">岁</text>
+  <rect class="bar-ban" x="446" y="305" width="114" height="18" rx="3"/>
+  <text class="mono-dim" x="568" y="318">6.8 → -∞ (0)</text>
+
+  <!-- Bar 4: "25" -->
+  <text class="mono" x="438" y="348" text-anchor="end">"25"</text>
+  <rect class="bar-ban" x="446" y="335" width="100" height="18" rx="3"/>
+  <text class="mono-dim" x="554" y="348">6.1 → -∞ (0)</text>
+
+  <text class="sub" x="406" y="373">即使「岁」原分最高 (6.8)，仍被屏蔽，100% 合法</text>
+</svg>

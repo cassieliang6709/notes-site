@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .box-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .box-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .box-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+      .h { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .mono-blue { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .gray { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .arrow { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .arrow-orange { stroke: #ea580c; stroke-width: 1.6; fill: none; }
+      .divider { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="379" rx="10"/>
+  <line class="divider" x1="352" y1="20" x2="352" y2="360"/>
+
+  <!-- Left: generator -->
+  <text class="title" x="24" y="30">生成器：yield 暂停，next 恢复</text>
+  <text class="sub" x="24" y="48">countdown(3) 的执行过程，局部变量跨 next 保留</text>
+
+  <rect class="box" x="24" y="68" width="300" height="52" rx="8"/>
+  <text class="h" x="38" y="90">创建生成器对象</text>
+  <text class="lbl" x="38" y="108">函数体一行都没执行</text>
+
+  <line class="arrow" x1="74" y1="122" x2="74" y2="146" marker-end="url(#arr)"/>
+  <text class="mono-blue" x="86" y="138">next(g)</text>
+
+  <rect class="box-blue" x="24" y="148" width="300" height="52" rx="8"/>
+  <text class="h" x="38" y="170">暂停在 yield 3</text>
+  <text class="mono" x="38" y="188">n = 3，已打印 start</text>
+
+  <line class="arrow" x1="74" y1="202" x2="74" y2="226" marker-end="url(#arr)"/>
+  <text class="mono-blue" x="86" y="218">next(g)</text>
+
+  <rect class="box-blue" x="24" y="228" width="300" height="52" rx="8"/>
+  <text class="h" x="38" y="250">暂停在 yield 2</text>
+  <text class="mono" x="38" y="268">n = 2，帧原样保留</text>
+
+  <line class="arrow" x1="74" y1="282" x2="74" y2="306" marker-end="url(#arr)"/>
+  <text class="mono-blue" x="86" y="298">再 next 两次</text>
+
+  <rect class="box-red" x="24" y="308" width="300" height="52" rx="8"/>
+  <text class="h" x="38" y="330">yield 1 之后函数体结束</text>
+  <text class="lbl" x="38" y="348">抛出 StopIteration，for 循环正常退出</text>
+
+  <!-- Right: interpreter -->
+  <text class="title" x="372" y="30">解释器：parse → eval ⇄ apply</text>
+  <text class="sub" x="372" y="48">求值和调用两个函数互相递归</text>
+
+  <rect class="box" x="372" y="68" width="116" height="52" rx="8"/>
+  <text class="h" x="384" y="90">程序文本</text>
+  <text class="mono" x="384" y="108">(+ 1 (* 2 3))</text>
+
+  <line class="arrow" x1="490" y1="94" x2="578" y2="94" marker-end="url(#arr)"/>
+  <text class="mono-blue" x="534" y="87" text-anchor="middle">parse</text>
+
+  <rect class="box-blue" x="580" y="68" width="116" height="52" rx="8"/>
+  <text class="h" x="592" y="90">嵌套列表</text>
+  <text class="mono" x="592" y="108">['+', 1, [...]]</text>
+
+  <line class="arrow" x1="638" y1="122" x2="638" y2="150" marker-end="url(#arr)"/>
+
+  <rect class="box-orange" x="580" y="152" width="116" height="64" rx="8"/>
+  <text class="h" x="592" y="176">scheme_eval</text>
+  <text class="lbl" x="592" y="196">对树求值</text>
+
+  <rect class="box-orange" x="372" y="152" width="116" height="64" rx="8"/>
+  <text class="h" x="384" y="176">scheme_apply</text>
+  <text class="lbl" x="384" y="196">调用函数</text>
+
+  <line class="arrow-orange" x1="578" y1="172" x2="490" y2="172" marker-end="url(#arr-o)"/>
+  <text class="mono" x="534" y="165" text-anchor="middle">proc, args</text>
+  <line class="arrow-orange" x1="490" y1="198" x2="578" y2="198" marker-end="url(#arr-o)"/>
+  <text class="gray" x="534" y="212" text-anchor="middle">新帧里求值</text>
+
+  <line class="arrow" x1="430" y1="218" x2="430" y2="252" marker-end="url(#arr)"/>
+  <text class="gray" x="440" y="240">新建</text>
+
+  <rect class="box-green" x="372" y="254" width="150" height="64" rx="8"/>
+  <text class="h" x="384" y="278">新帧 Frame</text>
+  <text class="mono" x="384" y="298">parent = proc.env</text>
+
+  <rect class="box-green" x="546" y="254" width="150" height="64" rx="8"/>
+  <text class="h" x="558" y="278">Lambda 对象</text>
+  <text class="mono" x="558" y="298">params, body, env</text>
+
+  <line class="arrow" x1="544" y1="286" x2="524" y2="286" marker-end="url(#arr)"/>
+  <text class="gray" x="372" y="342">lambda 记下定义时的 env，调用时它成为新帧的父帧</text>
+</svg>

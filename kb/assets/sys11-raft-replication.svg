@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .sec { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .card-slate { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .card-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .card-green { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; }
+      .node-ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .node-self { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .node-dead { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.1; stroke-dasharray: 3 2; }
+      .node-wait { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; }
+      .lane-head { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; }
+      .lane-head-l { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .lane-head-d { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.1; stroke-dasharray: 3 2; }
+      .h-dark { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .h-blue { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-orange { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-red { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .small { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .pill-blue { fill: #ffffff; stroke: #93c5fd; stroke-width: 1; }
+      .pill-green { fill: #ffffff; stroke: #86efac; stroke-width: 1; }
+      .lane { stroke: #cbd5e1; stroke-width: 1.4; }
+      .lane-dead { stroke: #fca5a5; stroke-width: 1.3; stroke-dasharray: 4 3; }
+      .arr { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#a-gray); }
+      .arr-b { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#a-blue); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.6; fill: none; marker-end: url(#a-green); }
+      .arr-d { stroke: #dc2626; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="379" rx="10"/>
+  <text class="title" x="24" y="29">Raft Leader 选举与日志复制两阶段提交（5 节点集群，过半门槛 = 3）</text>
+  <text class="sub" x="24" y="47">左：任期递增与随机超时防瓜分选票；右：过半存盘即提交，随后在下次心跳通知 Follower 应用</text>
+
+  <!-- LEFT PANEL: Leader Election -->
+  <rect class="panel" x="24" y="62" width="278" height="294" rx="8"/>
+  <text class="sec" x="38" y="82">1. Leader 选举（Term T → T + 1）</text>
+
+  <!-- Step 1 -->
+  <rect class="card-slate" x="38" y="92" width="250" height="46" rx="6"/>
+  <text class="h-dark" x="163" y="111" text-anchor="middle">Follower 心跳超时（150–300 ms 随机）</text>
+  <text class="body" x="163" y="128" text-anchor="middle">任期号 +1 转为 Candidate，先投自己 1 票</text>
+
+  <line class="arr" x1="163" y1="138" x2="163" y2="154"/>
+
+  <!-- Step 2 -->
+  <rect class="card-orange" x="38" y="156" width="250" height="82" rx="6"/>
+  <text class="h-orange" x="163" y="174" text-anchor="middle">广播 RequestVote（附最新日志任期与索引）</text>
+
+  <rect class="node-self" x="45" y="184" width="44" height="26" rx="4"/>
+  <text class="mono" x="67" y="201" text-anchor="middle">N1 自</text>
+
+  <rect class="node-ok" x="93" y="184" width="44" height="26" rx="4"/>
+  <text class="mono" x="115" y="201" text-anchor="middle">N2 赞</text>
+
+  <rect class="node-ok" x="141" y="184" width="44" height="26" rx="4"/>
+  <text class="mono" x="163" y="201" text-anchor="middle">N3 赞</text>
+
+  <rect class="node-dead" x="189" y="184" width="44" height="26" rx="4"/>
+  <text class="h-red" x="211" y="201" text-anchor="middle">N4 断</text>
+
+  <rect class="node-wait" x="237" y="184" width="44" height="26" rx="4"/>
+  <text class="small" x="259" y="201" text-anchor="middle">N5 拒</text>
+
+  <text class="small" x="163" y="229" text-anchor="middle">每任期只投 1 票，只投日志至少一样新的候选者</text>
+
+  <line class="arr" x1="163" y1="238" x2="163" y2="254"/>
+
+  <!-- Step 3 -->
+  <rect class="card-blue" x="38" y="256" width="250" height="48" rx="6"/>
+  <text class="h-blue" x="163" y="275" text-anchor="middle">获得 3 / 5 票（过半）当选 Leader</text>
+  <text class="body" x="163" y="293" text-anchor="middle">立刻发送周期心跳，重置其他节点超时计时</text>
+
+  <!-- Step 4 footer note -->
+  <rect class="pill" x="38" y="316" width="250" height="28" rx="6"/>
+  <text class="small" x="163" y="334" text-anchor="middle">收到更大任期号 → 任何节点立刻退回 Follower</text>
+
+  <!-- RIGHT PANEL: Log Replication -->
+  <rect class="panel" x="318" y="62" width="378" height="294" rx="8"/>
+  <text class="sec" x="332" y="82">2. 日志复制两阶段提交（写操作 SET x = 7）</text>
+
+  <!-- Swimlane headers -->
+  <rect class="lane-head" x="330" y="92" width="54" height="24" rx="5"/>
+  <text class="h-dark" x="357" y="108" text-anchor="middle">Client</text>
+
+  <rect class="lane-head-l" x="402" y="92" width="72" height="24" rx="5"/>
+  <text class="h-blue" x="438" y="108" text-anchor="middle">Leader N1</text>
+
+  <rect class="lane-head" x="546" y="92" width="72" height="24" rx="5"/>
+  <text class="h-dark" x="582" y="108" text-anchor="middle">N2 / N3</text>
+
+  <rect class="lane-head-d" x="632" y="92" width="54" height="24" rx="5"/>
+  <text class="h-red" x="659" y="108" text-anchor="middle">N4 宕机</text>
+
+  <!-- Lifelines -->
+  <line class="lane" x1="357" y1="116" x2="357" y2="318"/>
+  <line class="lane" x1="438" y1="116" x2="438" y2="318"/>
+  <line class="lane" x1="582" y1="116" x2="582" y2="318"/>
+  <line class="lane-dead" x1="659" y1="116" x2="659" y2="318"/>
+
+  <!-- Message 1: Client -> Leader -->
+  <line class="arr-b" x1="357" y1="146" x2="434" y2="146"/>
+  <rect class="pill-blue" x="364" y="124" width="66" height="17" rx="4"/>
+  <text class="small" x="397" y="136" text-anchor="middle">1. 写 x=7</text>
+
+  <!-- Message 2: Leader -> Followers (AppendEntries) -->
+  <line class="arr-b" x1="438" y1="178" x2="578" y2="178"/>
+  <rect class="pill-blue" x="454" y="156" width="112" height="17" rx="4"/>
+  <text class="mono" x="510" y="168" text-anchor="middle">2. AppendEntries</text>
+
+  <!-- Failed message to N4 -->
+  <line class="arr-d" x1="582" y1="178" x2="634" y2="178"/>
+  <line stroke="#dc2626" stroke-width="2" x1="631" y1="173" x2="641" y2="183"/>
+  <line stroke="#dc2626" stroke-width="2" x1="641" y1="173" x2="631" y2="183"/>
+  <rect class="pill" x="626" y="190" width="58" height="16" rx="4"/>
+  <text class="h-red" x="655" y="202" text-anchor="middle">超时无回</text>
+
+  <!-- Message 3: Followers -> Leader (ACK) -->
+  <line class="arr-g" x1="582" y1="210" x2="442" y2="210"/>
+  <rect class="pill-green" x="462" y="188" width="96" height="17" rx="4"/>
+  <text class="h-green" x="510" y="200" text-anchor="middle">3. 存盘确认 ACK</text>
+
+  <!-- Milestone box on Leader: Quorum Commit -->
+  <rect class="card-green" x="372" y="223" width="144" height="26" rx="5"/>
+  <text class="h-green" x="444" y="240" text-anchor="middle">过半 (3/5) 提交并应用</text>
+
+  <!-- Message 4: Leader -> Client (Reply) -->
+  <line class="arr-g" x1="438" y1="274" x2="361" y2="274"/>
+  <rect class="pill-green" x="364" y="254" width="68" height="16" rx="4"/>
+  <text class="h-green" x="398" y="266" text-anchor="middle">4. 返回成功</text>
+
+  <!-- Message 5: Leader -> Followers (Commit Index in Heartbeat) -->
+  <line class="arr-b" x1="438" y1="304" x2="578" y2="304"/>
+  <rect class="pill-blue" x="454" y="283" width="112" height="17" rx="4"/>
+  <text class="h-blue" x="510" y="295" text-anchor="middle">5. 下次心跳通知应用</text>
+
+  <!-- Bottom takeaway -->
+  <rect class="pill" x="330" y="324" width="356" height="22" rx="5"/>
+  <text class="small" x="508" y="339" text-anchor="middle">只要 3 台存盘即生效，N4 宕机不阻塞写入，恢复后自动补齐日志</text>
+</svg>

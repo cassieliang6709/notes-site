@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card-b { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .card-o { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .card-g { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .h-b { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-o { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-g { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .box-w { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .box-b { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.1; }
+      .box-o { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .box-g { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .box-mem { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; }
+      .lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt { font: 400 10.8px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .pill-b { fill: #2563eb; }
+      .pill-o { fill: #ea580c; }
+      .pill-g { fill: #16a34a; }
+      .pill-t { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .arr-b { stroke: #2563eb; stroke-width: 1.5; fill: none; marker-end: url(#ab); }
+      .arr-o { stroke: #ea580c; stroke-width: 1.5; fill: none; marker-end: url(#ao); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.5; fill: none; marker-end: url(#ag); }
+      .arr-s { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#as); marker-start: url(#ass); }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#ea580c"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#64748b"/></marker>
+    <marker id="ass" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10 1L2 5L10 9Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="395" rx="10"/>
+  <text class="title" x="20" y="28">三种藏片外访存延迟的芯片路线：GPU vs 昇腾 NPU vs Google TPU</text>
+  <text class="sub" x="20" y="46">硅片面积在「硬件动态调度」与「专用矩阵阵列 + 软件直管 SRAM」之间的三向取舍</text>
+
+  <!-- COLUMN 1: GPU -->
+  <rect class="card-b" x="20" y="62" width="216" height="314" rx="8"/>
+  <text class="h-b" x="128" y="84" text-anchor="middle">NVIDIA GPU（多 SM 灵活调度）</text>
+
+  <rect class="box-w" x="32" y="96" width="192" height="46" rx="6"/>
+  <text class="lbl" x="128" y="114" text-anchor="middle">Warp Scheduler + 记分牌</text>
+  <text class="txt" x="128" y="132" text-anchor="middle">硬件实时查依赖 · 1 周期切 Warp</text>
+
+  <line class="arr-b" x1="128" y1="142" x2="128" y2="158"/>
+
+  <rect class="box-b" x="32" y="160" width="192" height="74" rx="6"/>
+  <text class="lbl" x="128" y="178" text-anchor="middle">SIMT 多线程计算阵列</text>
+  <rect class="box-w" x="40" y="186" width="84" height="22" rx="4"/>
+  <text class="mono" x="82" y="201" text-anchor="middle">CUDA Core</text>
+  <rect class="box-w" x="132" y="186" width="84" height="22" rx="4"/>
+  <text class="mono" x="174" y="201" text-anchor="middle">Tensor Core</text>
+  <text class="txt" x="128" y="226" text-anchor="middle">大物理寄存器堆常驻几十组 Warp</text>
+
+  <line class="arr-s" x1="128" y1="236" x2="128" y2="252"/>
+
+  <rect class="box-w" x="32" y="254" width="192" height="42" rx="6"/>
+  <text class="lbl" x="128" y="271" text-anchor="middle">硬件自动 L1 / L2 Cache</text>
+  <text class="txt" x="128" y="287" text-anchor="middle">+ 软件可选 Shared Memory</text>
+
+  <line class="arr-s" x1="128" y1="298" x2="128" y2="312"/>
+  <rect class="box-mem" x="32" y="314" width="192" height="22" rx="5"/>
+  <text class="mono" x="128" y="329" text-anchor="middle">片外 HBM 显存</text>
+
+  <rect class="pill-b" x="32" y="344" width="192" height="22" rx="11"/>
+  <text class="pill-t" x="128" y="359" text-anchor="middle">海量细粒度线程自动藏延迟</text>
+
+  <!-- COLUMN 2: Ascend NPU -->
+  <rect class="card-o" x="252" y="62" width="216" height="314" rx="8"/>
+  <text class="h-o" x="360" y="84" text-anchor="middle">昇腾 NPU（达芬奇显式流水）</text>
+
+  <rect class="box-w" x="264" y="96" width="192" height="46" rx="6"/>
+  <text class="lbl" x="360" y="114" text-anchor="middle">轻量顺序 Scalar 单元</text>
+  <text class="txt" x="360" y="132" text-anchor="middle">不切细线程 · 派发整块大指令</text>
+
+  <line class="arr-o" x1="360" y1="142" x2="360" y2="158"/>
+
+  <rect class="box-o" x="264" y="160" width="192" height="74" rx="6"/>
+  <text class="lbl" x="360" y="178" text-anchor="middle">Cube + Vector 专用阵列</text>
+  <rect class="box-w" x="272" y="186" width="84" height="22" rx="4"/>
+  <text class="mono" x="314" y="201" text-anchor="middle">Cube 矩阵</text>
+  <rect class="box-w" x="364" y="186" width="84" height="22" rx="4"/>
+  <text class="mono" x="406" y="201" text-anchor="middle">Vector 向量</text>
+  <text class="txt" x="360" y="226" text-anchor="middle">单拍 16×16×16 · 256B 宽向量</text>
+
+  <line class="arr-s" x1="360" y1="236" x2="360" y2="252"/>
+
+  <rect class="box-w" x="264" y="254" width="192" height="42" rx="6"/>
+  <text class="lbl" x="360" y="271" text-anchor="middle">软件直管片上 SRAM（192KB UB）</text>
+  <text class="txt" x="360" y="287" text-anchor="middle">显式切块偏移 + 双缓冲同步</text>
+
+  <line class="arr-s" x1="360" y1="298" x2="360" y2="312"/>
+  <rect class="box-mem" x="264" y="314" width="192" height="22" rx="5"/>
+  <text class="mono" x="360" y="329" text-anchor="middle">独立 DMA (MTE2/3) ↔ HBM</text>
+
+  <rect class="pill-o" x="264" y="344" width="192" height="22" rx="11"/>
+  <text class="pill-t" x="360" y="359" text-anchor="middle">编译 / 算子显式排双缓冲藏延迟</text>
+
+  <!-- COLUMN 3: Google TPU -->
+  <rect class="card-g" x="484" y="62" width="216" height="314" rx="8"/>
+  <text class="h-g" x="592" y="84" text-anchor="middle">Google TPU（脉动阵列 + VLIW）</text>
+
+  <rect class="box-w" x="496" y="96" width="192" height="46" rx="6"/>
+  <text class="lbl" x="592" y="114" text-anchor="middle">XLA 静态编排 VLIW 指令</text>
+  <text class="txt" x="592" y="132" text-anchor="middle">单条长指令同拍捆绑搬运与计算</text>
+
+  <line class="arr-g" x1="592" y1="142" x2="592" y2="158"/>
+
+  <rect class="box-g" x="496" y="160" width="192" height="74" rx="6"/>
+  <text class="lbl" x="592" y="178" text-anchor="middle">128×128 MXU 脉动阵列</text>
+  <rect class="box-w" x="504" y="186" width="84" height="22" rx="4"/>
+  <text class="mono" x="546" y="201" text-anchor="middle">VPU 向量</text>
+  <rect class="box-w" x="596" y="186" width="84" height="22" rx="4"/>
+  <text class="mono" x="638" y="201" text-anchor="middle">SparseCore</text>
+  <text class="txt" x="592" y="226" text-anchor="middle">权重驻留 · 激活沿邻格流动复用</text>
+
+  <line class="arr-s" x1="592" y1="236" x2="592" y2="252"/>
+
+  <rect class="box-w" x="496" y="254" width="192" height="42" rx="6"/>
+  <text class="lbl" x="592" y="271" text-anchor="middle">一整块软件直管 VMEM</text>
+  <text class="txt" x="592" y="287" text-anchor="middle">无硬件多级 Cache · 专用累加器</text>
+
+  <line class="arr-s" x1="592" y1="298" x2="592" y2="312"/>
+  <rect class="box-mem" x="496" y="314" width="192" height="22" rx="5"/>
+  <text class="mono" x="592" y="329" text-anchor="middle">XLA 静态 DMA 预取 ↔ HBM</text>
+
+  <rect class="pill-g" x="496" y="344" width="192" height="22" rx="11"/>
+  <text class="pill-t" x="592" y="359" text-anchor="middle">静态图编排换极限每瓦算力</text>
+</svg>

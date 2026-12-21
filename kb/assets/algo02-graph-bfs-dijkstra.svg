@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .sec-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .panel-old { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .panel-new { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .layer-band { fill: #ffffff; opacity: 0.55; stroke: #fecaca; stroke-width: 1; stroke-dasharray: 3 3; }
+      .node-s { fill: #0f172a; stroke: #0f172a; stroke-width: 1.5; }
+      .node-bfs { fill: #ffffff; stroke: #dc2626; stroke-width: 1.5; }
+      .node-ok { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.6; }
+      .node-fin { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.6; }
+      .edge-muted { stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; marker-end: url(#am); }
+      .edge-red { stroke: #dc2626; stroke-width: 2; fill: none; marker-end: url(#ar); }
+      .edge-blue { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#ab); }
+      .wpill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .wpill-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1; }
+      .wpill-r { fill: #fef2f2; stroke: #dc2626; stroke-width: 1; }
+      .badge-r { fill: #ffffff; stroke: #fca5a5; stroke-width: 1; }
+      .badge-b { fill: #ffffff; stroke: #93c5fd; stroke-width: 1; }
+      .badge-g { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .box-r { fill: #ffffff; stroke: #fecaca; stroke-width: 1; }
+      .ntxt-w { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .ntxt { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .txt-m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .txt-mb { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .txt-mr { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .txt-mg { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .txt-s { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .note-r { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .note-b { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+    </style>
+    <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">BFS 层次遍历 vs Dijkstra 优先队列松弛最短路</text>
+  <text class="sub" x="24" y="48">边带非负权重时，边数少不等于路程短；把普通队列换成小根堆并持续松弛，才能锁定最短路</text>
+
+  <!-- LEFT PANEL: BFS -->
+  <rect class="panel-old" x="24" y="62" width="328" height="306" rx="8"/>
+  <text class="sec-red" x="38" y="84">BFS：按边数分层（带权图会误判）</text>
+
+  <!-- Layer background bands -->
+  <rect class="layer-band" x="48" y="96" width="56" height="178" rx="6"/>
+  <rect class="layer-band" x="150" y="96" width="76" height="178" rx="6"/>
+  <rect class="layer-band" x="272" y="96" width="56" height="178" rx="6"/>
+  <text class="txt-s" x="76" y="110" text-anchor="middle">第 0 层</text>
+  <text class="txt-s" x="188" y="110" text-anchor="middle">第 1 层</text>
+  <text class="txt-s" x="300" y="110" text-anchor="middle">第 2 层</text>
+
+  <!-- BFS Edges -->
+  <!-- A(76,196) -> B(188,154) -->
+  <line class="edge-red" x1="91" y1="190" x2="170" y2="161"/>
+  <!-- A(76,196) -> C(188,238) -->
+  <line class="edge-red" x1="91" y1="202" x2="170" y2="231"/>
+  <!-- C(188,238) -> B(188,154) ignored by BFS -->
+  <line class="edge-muted" x1="188" y1="222" x2="188" y2="173"/>
+  <!-- B(188,154) -> D(300,196) -->
+  <line class="edge-red" x1="203" y1="160" x2="282" y2="189"/>
+  <!-- C(188,238) -> D(300,196) -->
+  <line class="edge-muted" x1="203" y1="232" x2="282" y2="203"/>
+
+  <!-- Weight pills on BFS edges -->
+  <rect class="wpill-r" x="120" y="165" width="20" height="18" rx="4"/>
+  <text class="txt-mr" x="130" y="178" text-anchor="middle">4</text>
+
+  <rect class="wpill" x="120" y="209" width="20" height="18" rx="4"/>
+  <text class="txt-m" x="130" y="222" text-anchor="middle">1</text>
+
+  <rect class="wpill" x="178" y="187" width="20" height="18" rx="4"/>
+  <text class="txt-m" x="188" y="200" text-anchor="middle">2</text>
+
+  <rect class="wpill-r" x="232" y="165" width="20" height="18" rx="4"/>
+  <text class="txt-mr" x="242" y="178" text-anchor="middle">1</text>
+
+  <rect class="wpill" x="232" y="209" width="20" height="18" rx="4"/>
+  <text class="txt-m" x="242" y="222" text-anchor="middle">5</text>
+
+  <!-- BFS Nodes -->
+  <circle class="node-s" cx="76" cy="196" r="16"/>
+  <text class="ntxt-w" x="76" y="200" text-anchor="middle">A</text>
+
+  <circle class="node-bfs" cx="188" cy="154" r="16"/>
+  <text class="ntxt" x="188" y="158" text-anchor="middle">B</text>
+
+  <circle class="node-bfs" cx="188" cy="238" r="16"/>
+  <text class="ntxt" x="188" y="242" text-anchor="middle">C</text>
+
+  <circle class="node-bfs" cx="300" cy="196" r="16"/>
+  <text class="ntxt" x="300" y="200" text-anchor="middle">D</text>
+
+  <!-- BFS Node Badges -->
+  <rect class="badge-r" x="155" y="117" width="66" height="18" rx="9"/>
+  <text class="txt-mr" x="188" y="130" text-anchor="middle">先到定 4</text>
+
+  <rect class="badge-r" x="267" y="221" width="66" height="18" rx="9"/>
+  <text class="txt-mr" x="300" y="234" text-anchor="middle">2 边=5</text>
+
+  <!-- BFS Bottom Summary Card -->
+  <rect class="box-r" x="38" y="286" width="300" height="70" rx="6"/>
+  <text class="txt-m" x="48" y="305">FIFO 队列：A → [B, C] → D</text>
+  <text class="note-r" x="48" y="325">A→B 只走 1 条边，BFS 首次到达即标为已访问</text>
+  <text class="note-r" x="48" y="344">错过更短的绕路 A→C→B（权 3）与 A→C→B→D（权 4）</text>
+
+  <!-- RIGHT PANEL: Dijkstra -->
+  <rect class="panel-new" x="368" y="62" width="328" height="306" rx="8"/>
+  <text class="sec-blue" x="382" y="84">Dijkstra：小根堆按当前最小距离弹出并松弛</text>
+
+  <!-- Dijkstra Edges -->
+  <!-- A(420,196) -> B(532,154) suboptimal -->
+  <line class="edge-muted" x1="435" y1="190" x2="514" y2="161"/>
+  <!-- A(420,196) -> C(532,238) optimal -->
+  <line class="edge-blue" x1="435" y1="202" x2="514" y2="231"/>
+  <!-- C(532,238) -> B(532,154) optimal relaxation -->
+  <line class="edge-blue" x1="532" y1="222" x2="532" y2="173"/>
+  <!-- B(532,154) -> D(644,196) optimal relaxation -->
+  <line class="edge-blue" x1="547" y1="160" x2="626" y2="189"/>
+  <!-- C(532,238) -> D(644,196) suboptimal -->
+  <line class="edge-muted" x1="547" y1="232" x2="626" y2="203"/>
+
+  <!-- Weight pills on Dijkstra edges -->
+  <rect class="wpill" x="464" y="165" width="20" height="18" rx="4"/>
+  <text class="txt-m" x="474" y="178" text-anchor="middle">4</text>
+
+  <rect class="wpill-b" x="464" y="209" width="20" height="18" rx="4"/>
+  <text class="txt-mb" x="474" y="222" text-anchor="middle">1</text>
+
+  <rect class="wpill-b" x="522" y="187" width="20" height="18" rx="4"/>
+  <text class="txt-mb" x="532" y="200" text-anchor="middle">2</text>
+
+  <rect class="wpill-b" x="576" y="165" width="20" height="18" rx="4"/>
+  <text class="txt-mb" x="586" y="178" text-anchor="middle">1</text>
+
+  <rect class="wpill" x="576" y="209" width="20" height="18" rx="4"/>
+  <text class="txt-m" x="586" y="222" text-anchor="middle">5</text>
+
+  <!-- Dijkstra Nodes -->
+  <circle class="node-s" cx="420" cy="196" r="16"/>
+  <text class="ntxt-w" x="420" y="200" text-anchor="middle">A</text>
+
+  <circle class="node-ok" cx="532" cy="154" r="16"/>
+  <text class="ntxt" x="532" y="158" text-anchor="middle">B</text>
+
+  <circle class="node-ok" cx="532" cy="238" r="16"/>
+  <text class="ntxt" x="532" y="242" text-anchor="middle">C</text>
+
+  <circle class="node-fin" cx="644" cy="196" r="16"/>
+  <text class="ntxt" x="644" y="200" text-anchor="middle">D</text>
+
+  <!-- Dijkstra Node State Badges (placed clear of all edges) -->
+  <rect class="badge-b" x="392" y="222" width="56" height="19" rx="9"/>
+  <text class="txt-mb" x="420" y="235" text-anchor="middle">① d=0</text>
+
+  <rect class="badge-b" x="492" y="114" width="80" height="19" rx="9"/>
+  <text class="txt-mb" x="532" y="127" text-anchor="middle">③ d: 4→3</text>
+
+  <rect class="badge-b" x="504" y="260" width="56" height="19" rx="9"/>
+  <text class="txt-mb" x="532" y="273" text-anchor="middle">② d=1</text>
+
+  <rect class="badge-g" x="604" y="222" width="80" height="19" rx="9"/>
+  <text class="txt-mg" x="644" y="235" text-anchor="middle">④ d: 6→4</text>
+
+  <!-- Dijkstra Bottom Step Card -->
+  <rect class="box" x="382" y="286" width="300" height="70" rx="6"/>
+  <text class="txt-m" x="392" y="305">1. 弹 A(0) → 入堆 C(1), B(4)</text>
+  <text class="txt-mb" x="392" y="325">2. 弹 C(1) → 松弛 B: 4→3，入堆 D(6)</text>
+  <text class="txt-mg" x="392" y="344">3. 弹 B(3) → 松弛 D: 6→4；弹 D(4) 锁定最优</text>
+</svg>
