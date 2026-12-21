@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card-mha { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+      .card-gqa { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .card-mqa { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .card-mla { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .h-mha { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .h-gqa { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-mqa { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-mla { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .meta { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .q-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.1; }
+      .q-g1 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .q-g2 { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.1; }
+      .q-txt { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .hbm-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .kv-mha { fill: #fee2e2; stroke: #dc2626; stroke-width: 1; }
+      .kv-g1 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .kv-g2 { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.1; }
+      .kv-mqa { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .kv-mla-c { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .kv-mla-r { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.2; }
+      .absorb-pill { fill: #ffffff; stroke: #16a34a; stroke-width: 1.1; }
+      .absorb-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .badge-mha { fill: #dc2626; }
+      .badge-gqa { fill: #2563eb; }
+      .badge-mqa { fill: #ea580c; }
+      .badge-mla { fill: #16a34a; }
+      .badge-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .wire { stroke: #94a3b8; stroke-width: 1.1; fill: none; }
+      .wire-b { stroke: #3b82f6; stroke-width: 1.2; fill: none; }
+      .wire-i { stroke: #6366f1; stroke-width: 1.2; fill: none; }
+      .wire-o { stroke: #f97316; stroke-width: 1.1; fill: none; }
+      .wire-g { stroke: #16a34a; stroke-width: 1.3; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="20" y="29">KV 缓存结构对照：MHA、GQA、MQA 与 DeepSeek MLA</text>
+  <text class="sub" x="20" y="47">以 8 个查询头（Q）为例，对比单层单个 token 写入显存的缓存结构与压缩幅度</text>
+
+  <!-- ==================== COL 1: MHA ==================== -->
+  <rect class="card-mha" x="20" y="64" width="161" height="316" rx="8"/>
+  <text class="h-mha" x="100.5" y="86" text-anchor="middle">MHA（标准多头）</text>
+  <text class="meta" x="100.5" y="103" text-anchor="middle">每头独享一份 K / V</text>
+
+  <text class="meta" x="100.5" y="121" text-anchor="middle">8 个 Q 头</text>
+  <!-- 8 Q boxes: x=34.5 + i*17, w=13, h=18 -->
+  <rect class="q-box" x="34.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="51.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="68.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="85.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="102.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="119.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="136.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="153.5" y="127" width="13" height="18" rx="3"/>
+
+  <!-- 1-to-1 wires -->
+  <line class="wire" x1="41" y1="145" x2="41" y2="180"/>
+  <line class="wire" x1="58" y1="145" x2="58" y2="180"/>
+  <line class="wire" x1="75" y1="145" x2="75" y2="180"/>
+  <line class="wire" x1="92" y1="145" x2="92" y2="180"/>
+  <line class="wire" x1="109" y1="145" x2="109" y2="180"/>
+  <line class="wire" x1="126" y1="145" x2="126" y2="180"/>
+  <line class="wire" x1="143" y1="145" x2="143" y2="180"/>
+  <line class="wire" x1="160" y1="145" x2="160" y2="180"/>
+
+  <!-- HBM cache box -->
+  <rect class="hbm-box" x="28" y="180" width="145" height="76" rx="6"/>
+  <text class="meta" x="100.5" y="195" text-anchor="middle">显存缓存：8 组 K 与 V</text>
+  <!-- 8 K boxes -->
+  <rect class="kv-mha" x="34.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="51.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="68.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="85.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="102.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="119.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="136.5" y="203" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="153.5" y="203" width="13" height="19" rx="2.5"/>
+  <!-- 8 V boxes -->
+  <rect class="kv-mha" x="34.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="51.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="68.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="85.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="102.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="119.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="136.5" y="227" width="13" height="19" rx="2.5"/>
+  <rect class="kv-mha" x="153.5" y="227" width="13" height="19" rx="2.5"/>
+
+  <rect class="badge-mha" x="38" y="270" width="125" height="22" rx="11"/>
+  <text class="badge-txt" x="100.5" y="285" text-anchor="middle">缓存基准 1×（最大）</text>
+  <text class="mono" x="100.5" y="314" text-anchor="middle">70B: 2560 KiB/tok</text>
+  <text class="body" x="100.5" y="336" text-anchor="middle">算术强度约 1 FLOP/B</text>
+  <text class="meta" x="100.5" y="356" text-anchor="middle">质量基线，显存搬运最重</text>
+
+  <!-- ==================== COL 2: GQA ==================== -->
+  <rect class="card-gqa" x="193" y="64" width="161" height="316" rx="8"/>
+  <text class="h-gqa" x="273.5" y="86" text-anchor="middle">GQA（分组查询）</text>
+  <text class="meta" x="273.5" y="103" text-anchor="middle">每组 Q 共用 1 份 K / V</text>
+
+  <text class="meta" x="273.5" y="121" text-anchor="middle">8 个 Q 头（分 2 组）</text>
+  <rect class="q-g1" x="207.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g1" x="224.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g1" x="241.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g1" x="258.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g2" x="275.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g2" x="292.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g2" x="309.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-g2" x="326.5" y="127" width="13" height="18" rx="3"/>
+
+  <!-- Group 1 converging wires to x=239.5 -->
+  <path class="wire-b" d="M214,145 L214,158 L239.5,168 L239.5,180"/>
+  <path class="wire-b" d="M231,145 L231,158 L239.5,168"/>
+  <path class="wire-b" d="M248,145 L248,158 L239.5,168"/>
+  <path class="wire-b" d="M265,145 L265,158 L239.5,168"/>
+  <!-- Group 2 converging wires to x=307.5 -->
+  <path class="wire-i" d="M282,145 L282,158 L307.5,168 L307.5,180"/>
+  <path class="wire-i" d="M299,145 L299,158 L307.5,168"/>
+  <path class="wire-i" d="M316,145 L316,158 L307.5,168"/>
+  <path class="wire-i" d="M333,145 L333,158 L307.5,168"/>
+
+  <rect class="hbm-box" x="201" y="180" width="145" height="76" rx="6"/>
+  <text class="meta" x="273.5" y="195" text-anchor="middle">显存缓存：G 组 K 与 V</text>
+  <rect class="kv-g1" x="215" y="203" width="49" height="19" rx="3"/>
+  <text class="q-txt" x="239.5" y="216" text-anchor="middle">K₁</text>
+  <rect class="kv-g1" x="215" y="227" width="49" height="19" rx="3"/>
+  <text class="q-txt" x="239.5" y="240" text-anchor="middle">V₁</text>
+  <rect class="kv-g2" x="283" y="203" width="49" height="19" rx="3"/>
+  <text class="q-txt" x="307.5" y="216" text-anchor="middle">K₂</text>
+  <rect class="kv-g2" x="283" y="227" width="49" height="19" rx="3"/>
+  <text class="q-txt" x="307.5" y="240" text-anchor="middle">V₂</text>
+
+  <rect class="badge-gqa" x="208" y="270" width="131" height="22" rx="11"/>
+  <text class="badge-txt" x="273.5" y="285" text-anchor="middle">压至 1/g（常用 1/8）</text>
+  <text class="mono" x="273.5" y="314" text-anchor="middle">70B: 320 KiB/tok</text>
+  <text class="body" x="273.5" y="336" text-anchor="middle">算术强度提高 g 倍</text>
+  <text class="meta" x="273.5" y="356" text-anchor="middle">LLaMA 3 / Qwen 主流方案</text>
+
+  <!-- ==================== COL 3: MQA ==================== -->
+  <rect class="card-mqa" x="366" y="64" width="161" height="316" rx="8"/>
+  <text class="h-mqa" x="446.5" y="86" text-anchor="middle">MQA（多查询）</text>
+  <text class="meta" x="446.5" y="103" text-anchor="middle">全部 Q 共用 1 份 K / V</text>
+
+  <text class="meta" x="446.5" y="121" text-anchor="middle">8 个 Q 头（合为 1 组）</text>
+  <rect class="q-box" x="380.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="397.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="414.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="431.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="448.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="465.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="482.5" y="127" width="13" height="18" rx="3"/>
+  <rect class="q-box" x="499.5" y="127" width="13" height="18" rx="3"/>
+
+  <!-- All 8 wires converge to center x=446.5 -->
+  <path class="wire-o" d="M387,145 L387,156 L446.5,168 L446.5,180"/>
+  <path class="wire-o" d="M404,145 L404,156 L446.5,168"/>
+  <path class="wire-o" d="M421,145 L421,156 L446.5,168"/>
+  <path class="wire-o" d="M438,145 L438,156 L446.5,168"/>
+  <path class="wire-o" d="M455,145 L455,156 L446.5,168"/>
+  <path class="wire-o" d="M472,145 L472,156 L446.5,168"/>
+  <path class="wire-o" d="M489,145 L489,156 L446.5,168"/>
+  <path class="wire-o" d="M506,145 L506,156 L446.5,168"/>
+
+  <rect class="hbm-box" x="374" y="180" width="145" height="76" rx="6"/>
+  <text class="meta" x="446.5" y="195" text-anchor="middle">显存缓存：仅 1 组 K 与 V</text>
+  <rect class="kv-mqa" x="418.5" y="203" width="56" height="19" rx="3"/>
+  <text class="q-txt" x="446.5" y="216" text-anchor="middle">K</text>
+  <rect class="kv-mqa" x="418.5" y="227" width="56" height="19" rx="3"/>
+  <text class="q-txt" x="446.5" y="240" text-anchor="middle">V</text>
+
+  <rect class="badge-mqa" x="383" y="270" width="127" height="22" rx="11"/>
+  <text class="badge-txt" x="446.5" y="285" text-anchor="middle">压至 1/H（头数极限）</text>
+  <text class="mono" x="446.5" y="314" text-anchor="middle">70B: 40 KiB/tok</text>
+  <text class="body" x="446.5" y="336" text-anchor="middle">省显存，吞吐上限高</text>
+  <text class="meta" x="446.5" y="356" text-anchor="middle">代价：质量易降、训练易抖</text>
+
+  <!-- ==================== COL 4: MLA ==================== -->
+  <rect class="card-mla" x="539" y="64" width="161" height="316" rx="8"/>
+  <text class="h-mla" x="619.5" y="86" text-anchor="middle">MLA（低秩潜向量）</text>
+  <text class="meta" x="619.5" y="103" text-anchor="middle">联合压缩 K / V 为低维向量</text>
+
+  <text class="meta" x="619.5" y="121" text-anchor="middle">所有 Q 吸收升维矩阵</text>
+  <rect class="q-box" x="553.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="570.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="587.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="604.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="621.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="638.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="655.5" y="127" width="13" height="16" rx="3"/>
+  <rect class="q-box" x="672.5" y="127" width="13" height="16" rx="3"/>
+
+  <!-- Matrix absorption pill -->
+  <line class="wire-g" x1="619.5" y1="143" x2="619.5" y2="152"/>
+  <rect class="absorb-pill" x="552" y="152" width="135" height="20" rx="10"/>
+  <text class="absorb-txt" x="619.5" y="166" text-anchor="middle">W_UK 并入 Q 直接点积</text>
+  <line class="wire-g" x1="619.5" y1="172" x2="619.5" y2="180"/>
+
+  <rect class="hbm-box" x="547" y="180" width="145" height="76" rx="6"/>
+  <text class="meta" x="619.5" y="195" text-anchor="middle">显存缓存：512 + 64 维</text>
+  <rect class="kv-mla-c" x="554" y="206" width="76" height="38" rx="4"/>
+  <text class="mono" x="592" y="223" text-anchor="middle">潜向量 c_t</text>
+  <text class="meta" x="592" y="238" text-anchor="middle">512 维</text>
+  <rect class="kv-mla-r" x="636" y="206" width="49" height="38" rx="4"/>
+  <text class="mono" x="660.5" y="223" text-anchor="middle">RoPE</text>
+  <text class="meta" x="660.5" y="238" text-anchor="middle">64 维</text>
+
+  <rect class="badge-mla" x="552" y="270" width="135" height="22" rx="11"/>
+  <text class="badge-txt" x="619.5" y="285" text-anchor="middle">V3 较 MHA 压至 1/57</text>
+  <text class="mono" x="619.5" y="314" text-anchor="middle">V3: 68.6 KiB/tok</text>
+  <text class="body" x="619.5" y="336" text-anchor="middle">推理免展开完整 K / V</text>
+  <text class="meta" x="619.5" y="356" text-anchor="middle">质量不降，需专用核函数</text>
+</svg>

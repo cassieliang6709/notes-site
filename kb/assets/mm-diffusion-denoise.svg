@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .latent-zone { fill: #f8fafc; stroke: #93c5fd; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .zone-title { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .px-card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; }
+      .px-out { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .lat-clean { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .lat-mid { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.3; }
+      .lat-noise { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.3; }
+      .lat-gen { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; }
+      .net-box { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.5; }
+      .cond-box { fill: #eff6ff; stroke: #6366f1; stroke-width: 1.3; }
+      .lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl-blue { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .lbl-orange { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .lbl-green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .lbl-indigo { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #4338ca; }
+      .note { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .arr-blue { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+      .arr-orange { stroke: #ea580c; stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+      .arr-green { stroke: #16a34a; stroke-width: 1.6; fill: none; marker-end: url(#ag); }
+      .arr-indigo { stroke: #6366f1; stroke-width: 1.5; fill: none; marker-end: url(#ai); }
+      .arr-slate { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; marker-end: url(#as); }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#ea580c"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#6366f1"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="28">潜在扩散模型：VAE 压缩、前向加噪与反向逐步去噪</text>
+  <text class="sub" x="24" y="46">先用 VAE 把像素图压进低维连续空间，所有加噪与去噪都在潜在网格里完成，省下数十倍计算量</text>
+
+  <!-- LEFT: PIXEL SPACE -->
+  <rect class="px-card" x="24" y="72" width="120" height="114" rx="8"/>
+  <text class="lbl" x="84" y="91" text-anchor="middle">训练原图 x0</text>
+  <g transform="translate(52,99)">
+    <rect x="0" y="0" width="64" height="48" rx="5" fill="#e0f2fe" stroke="#94a3b8" stroke-width="1"/>
+    <circle cx="48" cy="14" r="7" fill="#fbbf24"/>
+    <path d="M2 46 L22 22 L38 38 L48 28 L62 46 Z" fill="#38bdf8"/>
+    <path d="M0 46 L18 30 L34 46 Z" fill="#0284c7"/>
+  </g>
+  <text class="mono" x="84" y="164" text-anchor="middle">512×512×3</text>
+  <text class="note" x="84" y="179" text-anchor="middle">约 78.6 万像素值</text>
+
+  <rect class="px-out" x="24" y="250" width="120" height="114" rx="8"/>
+  <text class="lbl-green" x="84" y="269" text-anchor="middle">生成图像</text>
+  <g transform="translate(52,277)">
+    <rect x="0" y="0" width="64" height="48" rx="5" fill="#dcfce7" stroke="#4ade80" stroke-width="1"/>
+    <circle cx="48" cy="14" r="7" fill="#f59e0b"/>
+    <path d="M2 46 L22 22 L38 38 L48 28 L62 46 Z" fill="#22c55e"/>
+    <path d="M0 46 L18 30 L34 46 Z" fill="#15803d"/>
+  </g>
+  <text class="mono" x="84" y="342" text-anchor="middle">512×512×3</text>
+  <text class="note" x="84" y="357" text-anchor="middle">一次解码还原画面</text>
+
+  <!-- VAE Bridges -->
+  <line class="arr-blue" x1="146" y1="130" x2="224" y2="130"/>
+  <text class="lbl-blue" x="185" y="119" text-anchor="middle">VAE 编码</text>
+  <text class="note" x="185" y="146" text-anchor="middle">压缩 48 倍</text>
+
+  <line class="arr-green" x1="224" y1="306" x2="146" y2="306"/>
+  <text class="lbl-green" x="185" y="295" text-anchor="middle">VAE 解码</text>
+  <text class="note" x="185" y="322" text-anchor="middle">还原像素</text>
+
+  <!-- RIGHT: LATENT SPACE CONTAINER -->
+  <rect class="latent-zone" x="228" y="64" width="468" height="316" rx="10"/>
+  <text class="zone-title" x="242" y="83">潜在空间（64×64×4，约 1.6 万连续浮点数）</text>
+  <text class="note" x="682" y="83" text-anchor="end">上行：前向加噪　下行：反向去噪</text>
+
+  <!-- UPPER TRACK: Forward Noising -->
+  <rect class="lat-clean" x="242" y="96" width="88" height="72" rx="7"/>
+  <text class="lbl-blue" x="286" y="114" text-anchor="middle">干净潜在 z0</text>
+  <g transform="translate(268,122)">
+    <rect x="0" y="0" width="36" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+    <rect x="4" y="4" width="12" height="12" rx="2" fill="#3b82f6"/>
+    <rect x="20" y="4" width="12" height="12" rx="2" fill="#93c5fd"/>
+    <rect x="4" y="20" width="12" height="12" rx="2" fill="#60a5fa"/>
+    <rect x="20" y="20" width="12" height="12" rx="2" fill="#1d4ed8"/>
+  </g>
+
+  <line class="arr-orange" x1="332" y1="132" x2="416" y2="132"/>
+  <text class="lbl-orange" x="374" y="121" text-anchor="middle">加高斯噪声 ε</text>
+  <text class="note" x="374" y="148" text-anchor="middle">一步采样到 t</text>
+
+  <rect class="lat-mid" x="420" y="96" width="96" height="72" rx="7"/>
+  <text class="lbl-orange" x="468" y="114" text-anchor="middle">半噪潜在 z(t)</text>
+  <g transform="translate(450,122)">
+    <rect x="0" y="0" width="36" height="36" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9"/>
+    <rect x="4" y="4" width="12" height="12" rx="2" fill="#93c5fd"/>
+    <rect x="20" y="4" width="12" height="12" rx="2" fill="#cbd5e1"/>
+    <rect x="4" y="20" width="12" height="12" rx="2" fill="#fdba74"/>
+    <rect x="20" y="20" width="12" height="12" rx="2" fill="#64748b"/>
+    <circle cx="10" cy="10" r="2" fill="#475569"/>
+    <circle cx="28" cy="14" r="1.8" fill="#ea580c"/>
+    <circle cx="14" cy="28" r="1.8" fill="#0f172a"/>
+  </g>
+
+  <line class="arr-orange" x1="518" y1="132" x2="588" y2="132"/>
+  <text class="note" x="553" y="121" text-anchor="middle">继续加噪</text>
+  <text class="note" x="553" y="148" text-anchor="middle">趋近纯噪声</text>
+
+  <rect class="lat-noise" x="592" y="96" width="90" height="72" rx="7"/>
+  <text class="lbl" x="637" y="114" text-anchor="middle">纯噪声 z(T)</text>
+  <g transform="translate(619,122)">
+    <rect x="0" y="0" width="36" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="0.9"/>
+    <rect x="3" y="3" width="6" height="6" fill="#94a3b8"/>
+    <rect x="11" y="5" width="6" height="6" fill="#475569"/>
+    <rect x="21" y="3" width="6" height="6" fill="#cbd5e1"/>
+    <rect x="28" y="8" width="5" height="5" fill="#64748b"/>
+    <rect x="5" y="15" width="6" height="6" fill="#334155"/>
+    <rect x="15" y="17" width="6" height="6" fill="#94a3b8"/>
+    <rect x="25" y="19" width="6" height="6" fill="#475569"/>
+    <rect x="4" y="26" width="6" height="6" fill="#64748b"/>
+    <rect x="16" y="27" width="6" height="6" fill="#334155"/>
+    <rect x="27" y="27" width="6" height="6" fill="#94a3b8"/>
+  </g>
+
+  <!-- MIDDLE ROW: Text Conditioning + Denoiser -->
+  <rect class="cond-box" x="242" y="194" width="144" height="52" rx="7"/>
+  <text class="lbl-indigo" x="314" y="214" text-anchor="middle">文字条件 + CFG</text>
+  <text class="note" x="314" y="233" text-anchor="middle">交叉注意力引导画面</text>
+
+  <line class="arr-indigo" x1="388" y1="220" x2="416" y2="220"/>
+
+  <rect class="net-box" x="420" y="190" width="164" height="60" rx="7"/>
+  <text class="lbl-orange" x="502" y="210" text-anchor="middle">去噪网络（U-Net / DiT）</text>
+  <text class="note" x="502" y="226" text-anchor="middle">输入 z(t)、步数 t 与文字条件</text>
+  <text class="mono" x="502" y="242" text-anchor="middle">预测噪声 ε（MSE 训练）</text>
+
+  <!-- Vertical Connectors -->
+  <line class="arr-orange" x1="468" y1="170" x2="468" y2="188"/>
+  <line class="arr-green" x1="468" y1="252" x2="468" y2="269"/>
+
+  <line class="arr-slate" x1="637" y1="170" x2="637" y2="269"/>
+  <rect x="605" y="209" width="64" height="20" rx="4" fill="#f8fafc" opacity="0.95"/>
+  <text class="note" x="637" y="223" text-anchor="middle">推理起点</text>
+
+  <!-- LOWER TRACK: Reverse Denoising (Right to Left) -->
+  <rect class="lat-noise" x="592" y="272" width="90" height="72" rx="7"/>
+  <text class="lbl" x="637" y="290" text-anchor="middle">采样纯噪声</text>
+  <g transform="translate(619,298)">
+    <rect x="0" y="0" width="36" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="0.9"/>
+    <rect x="4" y="4" width="6" height="6" fill="#64748b"/>
+    <rect x="14" y="6" width="6" height="6" fill="#94a3b8"/>
+    <rect x="24" y="4" width="6" height="6" fill="#475569"/>
+    <rect x="6" y="16" width="6" height="6" fill="#334155"/>
+    <rect x="18" y="15" width="6" height="6" fill="#64748b"/>
+    <rect x="27" y="18" width="6" height="6" fill="#94a3b8"/>
+    <rect x="5" y="26" width="6" height="6" fill="#94a3b8"/>
+    <rect x="17" y="26" width="6" height="6" fill="#475569"/>
+    <rect x="27" y="27" width="5" height="5" fill="#334155"/>
+  </g>
+
+  <line class="arr-green" x1="590" y1="308" x2="518" y2="308"/>
+  <text class="lbl-green" x="554" y="297" text-anchor="middle">减去噪声</text>
+  <text class="note" x="554" y="324" text-anchor="middle">循环去噪</text>
+
+  <rect class="lat-gen" x="420" y="272" width="96" height="72" rx="7"/>
+  <text class="lbl-green" x="468" y="290" text-anchor="middle">逐步清晰 z(t-1)</text>
+  <g transform="translate(450,298)">
+    <rect x="0" y="0" width="36" height="36" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="0.9"/>
+    <rect x="4" y="4" width="12" height="12" rx="2" fill="#86efac"/>
+    <rect x="20" y="4" width="12" height="12" rx="2" fill="#bbf7d0"/>
+    <rect x="4" y="20" width="12" height="12" rx="2" fill="#4ade80"/>
+    <rect x="20" y="20" width="12" height="12" rx="2" fill="#22c55e"/>
+    <circle cx="16" cy="18" r="1.5" fill="#64748b"/>
+  </g>
+
+  <line class="arr-green" x1="418" y1="308" x2="332" y2="308"/>
+  <text class="lbl-green" x="375" y="297" text-anchor="middle">迭代数十步</text>
+  <text class="mono" x="375" y="324" text-anchor="middle">t → 0</text>
+
+  <rect class="lat-gen" x="242" y="272" width="88" height="72" rx="7"/>
+  <text class="lbl-green" x="286" y="290" text-anchor="middle">去噪潜在 z0</text>
+  <g transform="translate(268,298)">
+    <rect x="0" y="0" width="36" height="36" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+    <rect x="4" y="4" width="12" height="12" rx="2" fill="#22c55e"/>
+    <rect x="20" y="4" width="12" height="12" rx="2" fill="#86efac"/>
+    <rect x="4" y="20" width="12" height="12" rx="2" fill="#4ade80"/>
+    <rect x="20" y="20" width="12" height="12" rx="2" fill="#15803d"/>
+  </g>
+
+  <!-- Footer caption inside latent zone -->
+  <text class="note" x="462" y="366" text-anchor="middle">训练：随机挑步数 t 加噪并预测噪声　|　推理：纯噪声逐步去噪，经 VAE 一次解码</text>
+</svg>

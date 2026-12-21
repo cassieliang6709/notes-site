@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-ok { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-err { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .h-blue { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-red { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .cyc { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .row-lbl { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .row-lbl-red { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+      .row-lbl-green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #166534; }
+      .st-if { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .st-id { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.1; }
+      .st-ex { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .st-ex-miss { fill: #fed7aa; stroke: #dc2626; stroke-width: 2; }
+      .st-mem { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .st-wb { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.1; }
+      .st-bub { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-dasharray: 3 2; }
+      .t-if { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e40af; }
+      .t-id { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #5b21b6; }
+      .t-ex { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9a3412; }
+      .t-mem { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #166534; }
+      .t-wb { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .t-bub { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .card-ok { fill: #ffffff; stroke: #86efac; stroke-width: 1.2; }
+      .card-miss { fill: #ffffff; stroke: #fca5a5; stroke-width: 1.2; }
+      .note-green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .note-red { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .note-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .foot { font: 500 10.8px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #7f1d1d; }
+      .split-line { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">CPU 指令五级流水线与分支预测失误气泡</text>
+  <text class="sub" x="24" y="48">IF 取指 · ID 译码 · EX 执行 · MEM 访存 · WB 写回（横向每格为 1 个时钟周期）</text>
+
+  <!-- TOP PANEL: Ideal 5-Stage Pipeline -->
+  <rect class="panel-ok" x="24" y="62" width="672" height="126" rx="8"/>
+  <text class="h-blue" x="38" y="82">正常流水线：不同指令错开进入 5 个阶段，稳定后每个周期写回 1 条指令</text>
+
+  <!-- Cycle Headers Top -->
+  <text class="cyc" x="183" y="100" text-anchor="middle">T1</text>
+  <text class="cyc" x="241" y="100" text-anchor="middle">T2</text>
+  <text class="cyc" x="299" y="100" text-anchor="middle">T3</text>
+  <text class="cyc" x="357" y="100" text-anchor="middle">T4</text>
+  <text class="cyc" x="415" y="100" text-anchor="middle">T5</text>
+  <text class="cyc" x="473" y="100" text-anchor="middle">T6</text>
+  <text class="cyc" x="531" y="100" text-anchor="middle">T7</text>
+  <text class="cyc" x="589" y="100" text-anchor="middle">T8</text>
+  <text class="cyc" x="647" y="100" text-anchor="middle">T9</text>
+
+  <!-- Row 1: Instruction 1 -->
+  <text class="row-lbl" x="38" y="122">指令 1</text>
+  <rect class="st-if" x="156" y="107" width="54" height="22" rx="4"/><text class="t-if" x="183" y="122" text-anchor="middle">IF</text>
+  <rect class="st-id" x="214" y="107" width="54" height="22" rx="4"/><text class="t-id" x="241" y="122" text-anchor="middle">ID</text>
+  <rect class="st-ex" x="272" y="107" width="54" height="22" rx="4"/><text class="t-ex" x="299" y="122" text-anchor="middle">EX</text>
+  <rect class="st-mem" x="330" y="107" width="54" height="22" rx="4"/><text class="t-mem" x="357" y="122" text-anchor="middle">MEM</text>
+  <rect class="st-wb" x="388" y="107" width="54" height="22" rx="4"/><text class="t-wb" x="415" y="122" text-anchor="middle">WB</text>
+
+  <!-- Row 2: Instruction 2 -->
+  <text class="row-lbl" x="38" y="148">指令 2</text>
+  <rect class="st-if" x="214" y="133" width="54" height="22" rx="4"/><text class="t-if" x="241" y="148" text-anchor="middle">IF</text>
+  <rect class="st-id" x="272" y="133" width="54" height="22" rx="4"/><text class="t-id" x="299" y="148" text-anchor="middle">ID</text>
+  <rect class="st-ex" x="330" y="133" width="54" height="22" rx="4"/><text class="t-ex" x="357" y="148" text-anchor="middle">EX</text>
+  <rect class="st-mem" x="388" y="133" width="54" height="22" rx="4"/><text class="t-mem" x="415" y="148" text-anchor="middle">MEM</text>
+  <rect class="st-wb" x="446" y="133" width="54" height="22" rx="4"/><text class="t-wb" x="473" y="148" text-anchor="middle">WB</text>
+
+  <!-- Row 3: Instruction 3 -->
+  <text class="row-lbl" x="38" y="174">指令 3</text>
+  <rect class="st-if" x="272" y="159" width="54" height="22" rx="4"/><text class="t-if" x="299" y="174" text-anchor="middle">IF</text>
+  <rect class="st-id" x="330" y="159" width="54" height="22" rx="4"/><text class="t-id" x="357" y="174" text-anchor="middle">ID</text>
+  <rect class="st-ex" x="388" y="159" width="54" height="22" rx="4"/><text class="t-ex" x="415" y="174" text-anchor="middle">EX</text>
+  <rect class="st-mem" x="446" y="159" width="54" height="22" rx="4"/><text class="t-mem" x="473" y="174" text-anchor="middle">MEM</text>
+  <rect class="st-wb" x="504" y="159" width="54" height="22" rx="4"/><text class="t-wb" x="531" y="174" text-anchor="middle">WB</text>
+
+  <!-- Top Right Callout -->
+  <rect class="card-ok" x="514" y="107" width="172" height="44" rx="6"/>
+  <text class="note-green" x="526" y="125">T5 起每周期完成 1 条</text>
+  <text class="note-s" x="526" y="142">延迟不变，吞吐接近 5 倍</text>
+
+  <!-- BOTTOM PANEL: Branch Misprediction Flush -->
+  <rect class="panel-err" x="24" y="200" width="672" height="176" rx="8"/>
+  <text class="h-red" x="38" y="220">分支预测失误：EX 阶段揭晓猜错后，已进流水线的错误指令全部作废并产生气泡</text>
+
+  <!-- Cycle Headers Bottom -->
+  <text class="cyc" x="183" y="237" text-anchor="middle">T1</text>
+  <text class="cyc" x="241" y="237" text-anchor="middle">T2</text>
+  <text class="cyc" x="299" y="237" text-anchor="middle">T3</text>
+  <text class="cyc" x="357" y="237" text-anchor="middle">T4</text>
+  <text class="cyc" x="415" y="237" text-anchor="middle">T5</text>
+  <text class="cyc" x="473" y="237" text-anchor="middle">T6</text>
+  <text class="cyc" x="531" y="237" text-anchor="middle">T7</text>
+  <text class="cyc" x="589" y="237" text-anchor="middle">T8</text>
+  <text class="cyc" x="647" y="237" text-anchor="middle">T9</text>
+
+  <!-- Vertical flush line between T3 and T4 -->
+  <line class="split-line" x1="328" y1="241" x2="328" y2="345"/>
+
+  <!-- Row 1: Branch instruction -->
+  <text class="row-lbl" x="38" y="259">条件跳转 jne</text>
+  <rect class="st-if" x="156" y="244" width="54" height="22" rx="4"/><text class="t-if" x="183" y="259" text-anchor="middle">IF</text>
+  <rect class="st-id" x="214" y="244" width="54" height="22" rx="4"/><text class="t-id" x="241" y="259" text-anchor="middle">ID</text>
+  <rect class="st-ex-miss" x="272" y="244" width="54" height="22" rx="4"/><text class="t-ex" x="299" y="259" text-anchor="middle">EX !</text>
+  <rect class="st-mem" x="330" y="244" width="54" height="22" rx="4"/><text class="t-mem" x="357" y="259" text-anchor="middle">MEM</text>
+  <rect class="st-wb" x="388" y="244" width="54" height="22" rx="4"/><text class="t-wb" x="415" y="259" text-anchor="middle">WB</text>
+
+  <!-- Row 2: Wrong-path instruction A -->
+  <text class="row-lbl-red" x="38" y="285">猜错指令 A</text>
+  <rect class="st-if" x="214" y="270" width="54" height="22" rx="4"/><text class="t-if" x="241" y="285" text-anchor="middle">IF</text>
+  <rect class="st-id" x="272" y="270" width="54" height="22" rx="4"/><text class="t-id" x="299" y="285" text-anchor="middle">ID</text>
+  <rect class="st-bub" x="330" y="270" width="54" height="22" rx="4"/><text class="t-bub" x="357" y="285" text-anchor="middle">作废</text>
+  <rect class="st-bub" x="388" y="270" width="54" height="22" rx="4"/><text class="t-bub" x="415" y="285" text-anchor="middle">气泡</text>
+
+  <!-- Row 3: Wrong-path instruction B -->
+  <text class="row-lbl-red" x="38" y="311">猜错指令 B</text>
+  <rect class="st-if" x="272" y="296" width="54" height="22" rx="4"/><text class="t-if" x="299" y="311" text-anchor="middle">IF</text>
+  <rect class="st-bub" x="330" y="296" width="54" height="22" rx="4"/><text class="t-bub" x="357" y="311" text-anchor="middle">作废</text>
+  <rect class="st-bub" x="388" y="296" width="54" height="22" rx="4"/><text class="t-bub" x="415" y="311" text-anchor="middle">气泡</text>
+
+  <!-- Row 4: Correct target instruction -->
+  <text class="row-lbl-green" x="38" y="337">正确目标指令</text>
+  <rect class="st-if" x="330" y="322" width="54" height="22" rx="4"/><text class="t-if" x="357" y="337" text-anchor="middle">IF</text>
+  <rect class="st-id" x="388" y="322" width="54" height="22" rx="4"/><text class="t-id" x="415" y="337" text-anchor="middle">ID</text>
+  <rect class="st-ex" x="446" y="322" width="54" height="22" rx="4"/><text class="t-ex" x="473" y="337" text-anchor="middle">EX</text>
+  <rect class="st-mem" x="504" y="322" width="54" height="22" rx="4"/><text class="t-mem" x="531" y="337" text-anchor="middle">MEM</text>
+  <rect class="st-wb" x="562" y="322" width="54" height="22" rx="4"/><text class="t-wb" x="589" y="337" text-anchor="middle">WB</text>
+
+  <!-- Bottom Right Callout -->
+  <rect class="card-miss" x="458" y="244" width="228" height="68" rx="6"/>
+  <text class="note-red" x="470" y="262">T3 结束发现预测失误</text>
+  <text class="note-s" x="470" y="280">• 冲刷已进流水线的 A、B 指令</text>
+  <text class="note-s" x="470" y="298">• T4 改取正确目标，白丢 2 周期</text>
+
+  <!-- Footer Note -->
+  <text class="foot" x="38" y="364">现代乱序 CPU 流水线常达 14–20 级，一次猜错会浪费十几个周期，编译器因此常用 cmov 消除难猜的分支</text>
+</svg>

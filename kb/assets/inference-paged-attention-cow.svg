@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .sec-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .sec-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .panel-old { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .panel-new { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .tok { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .tok-a { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .tok-b { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .tok-waste { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 3; }
+      .tbl { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .txt { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-m { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .txt-waste { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #94a3b8; }
+      .note-red { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .note-blue { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .arr-a { stroke: #16a34a; stroke-width: 1.6; fill: none; marker-end: url(#ag); }
+      .arr-b { stroke: #ea580c; stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+      .arr-s { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+    </style>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#ea580c"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="409" rx="10"/>
+  <text class="title" x="24" y="30">传统连续显存 vs PagedAttention 分块共享（束搜索分叉示例）</text>
+  <text class="sub" x="24" y="48">前缀「今天 天气 真的 很」相同，第 5 词分叉出候选 A「好」和候选 B「冷」</text>
+
+  <!-- TOP: Legacy Contiguous Allocation -->
+  <rect class="panel-old" x="24" y="64" width="672" height="122" rx="8"/>
+  <text class="sec-red" x="38" y="86">传统连续显存：前缀被迫存两份 + 按最大长度提前预留造成大量空闲浪费</text>
+
+  <!-- Row A -->
+  <text class="txt" x="38" y="114">候选 A：</text>
+  <rect class="tok" x="92" y="98" width="52" height="24" rx="4"/><text class="txt" x="118" y="114" text-anchor="middle">今天</text>
+  <rect class="tok" x="148" y="98" width="52" height="24" rx="4"/><text class="txt" x="174" y="114" text-anchor="middle">天气</text>
+  <rect class="tok" x="204" y="98" width="52" height="24" rx="4"/><text class="txt" x="230" y="114" text-anchor="middle">真的</text>
+  <rect class="tok" x="260" y="98" width="44" height="24" rx="4"/><text class="txt" x="282" y="114" text-anchor="middle">很</text>
+  <rect class="tok-a" x="308" y="98" width="44" height="24" rx="4"/><text class="txt" x="330" y="114" text-anchor="middle">好</text>
+  <rect class="tok-waste" x="356" y="98" width="322" height="24" rx="4"/><text class="txt-waste" x="517" y="114" text-anchor="middle">提前预留但未用到的显存（直到 max_seq_len = 2048）</text>
+
+  <!-- Row B -->
+  <text class="txt" x="38" y="150">候选 B：</text>
+  <rect class="tok" x="92" y="134" width="52" height="24" rx="4"/><text class="txt" x="118" y="150" text-anchor="middle">今天</text>
+  <rect class="tok" x="148" y="134" width="52" height="24" rx="4"/><text class="txt" x="174" y="150" text-anchor="middle">天气</text>
+  <rect class="tok" x="204" y="134" width="52" height="24" rx="4"/><text class="txt" x="230" y="150" text-anchor="middle">真的</text>
+  <rect class="tok" x="260" y="134" width="44" height="24" rx="4"/><text class="txt" x="282" y="150" text-anchor="middle">很</text>
+  <rect class="tok-b" x="308" y="134" width="44" height="24" rx="4"/><text class="txt" x="330" y="150" text-anchor="middle">冷</text>
+  <rect class="tok-waste" x="356" y="134" width="322" height="24" rx="4"/><text class="txt-waste" x="517" y="150" text-anchor="middle">同样提前预留 2048 格，前缀无法共享，浪费翻倍</text>
+  <text class="note-red" x="200" y="176" text-anchor="middle">↑ 连续数组里「很」的下一格只有 1 个地址，必须整份复制</text>
+
+  <!-- BOTTOM: PagedAttention -->
+  <rect class="panel-new" x="24" y="200" width="672" height="194" rx="8"/>
+  <text class="sec-blue" x="38" y="222">PagedAttention（每块 4 词）：Block Table 映射分散物理块，前缀块零拷贝共享，按需分配</text>
+
+  <!-- Left: Logical Block Tables -->
+  <rect class="tbl" x="38" y="238" width="186" height="62" rx="6"/>
+  <text class="sec" x="48" y="256">候选 A 的 Block Table</text>
+  <text class="txt-m" x="48" y="274">逻辑块 0 → 物理块 7</text>
+  <text class="txt-m" x="48" y="291">逻辑块 1 → 物理块 12</text>
+
+  <rect class="tbl" x="38" y="314" width="186" height="62" rx="6"/>
+  <text class="sec" x="48" y="332">候选 B 的 Block Table</text>
+  <text class="txt-m" x="48" y="350">逻辑块 0 → 物理块 7</text>
+  <text class="txt-m" x="48" y="367">逻辑块 1 → 物理块 19</text>
+
+  <!-- Right: Physical Block Pool -->
+  <text class="sec" x="336" y="246">显存物理块池（物理地址无需连续）</text>
+
+  <!-- Physical Block 7 (shared) -->
+  <rect class="tok" x="336" y="256" width="234" height="32" rx="6"/>
+  <text class="txt-m" x="346" y="276">物理块 7：[今天 | 天气 | 真的 | 很]</text>
+  <rect fill="#2563eb" x="578" y="261" width="104" height="22" rx="11"/>
+  <text font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5" font-weight="600" fill="#ffffff" x="630" y="276" text-anchor="middle">ref = 2 共享</text>
+
+  <!-- Physical Block 12 (A) -->
+  <rect class="tok-a" x="336" y="298" width="234" height="32" rx="6"/>
+  <text class="txt-m" x="346" y="318">物理块 12：[好 | 空 | 空 | 空]</text>
+  <text class="sub" x="580" y="318">仅 A 按需分配</text>
+
+  <!-- Physical Block 19 (B) -->
+  <rect class="tok-b" x="336" y="340" width="234" height="32" rx="6"/>
+  <text class="txt-m" x="346" y="360">物理块 19：[冷 | 空 | 空 | 空]</text>
+  <text class="sub" x="580" y="360">仅 B 按需分配</text>
+
+  <!-- Arrows -->
+  <path class="arr-s" d="M224 270 C272 270, 286 268, 332 268"/>
+  <path class="arr-s" d="M224 346 C272 346, 286 278, 332 278"/>
+  <path class="arr-a" d="M224 287 C272 287, 286 314, 332 314"/>
+  <path class="arr-b" d="M224 363 C272 363, 286 356, 332 356"/>
+</svg>

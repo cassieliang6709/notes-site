@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .state-bar { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .n-plan { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .n-guard { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.4; }
+      .n-tool { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }
+      .n-obs { fill: #faf5ff; stroke: #7c3aed; stroke-width: 1.4; }
+      .n-rule { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; }
+      .n-human { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; }
+      .n-fb { fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; }
+      .n-end { fill: #ecfdf5; stroke: #059669; stroke-width: 1.4; }
+      .h-blue { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-org { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-grn { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-pur { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #6d28d9; }
+      .h-red { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .h-dark { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .h-end { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #047857; }
+      .txt { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .txt-b { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .txt-red { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .txt-pur { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #6d28d9; }
+      .txt-grn { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #047857; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .arr-main { stroke: #475569; stroke-width: 1.7; fill: none; marker-end: url(#am); }
+      .arr-retry { stroke: #dc2626; stroke-width: 1.6; fill: none; stroke-dasharray: 4 3; marker-end: url(#ar); }
+      .arr-loop { stroke: #7c3aed; stroke-width: 1.6; fill: none; marker-end: url(#ap); }
+      .arr-red { stroke: #dc2626; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+      .arr-grn { stroke: #059669; stroke-width: 1.7; fill: none; marker-end: url(#ae); }
+    </style>
+    <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#475569"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#dc2626"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#7c3aed"/></marker>
+    <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#059669"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="387" rx="10"/>
+  <text class="title" x="24" y="30">生产级 Agent 状态机循环：规划 → 护栏校验 → 工具执行 → 观察与回退</text>
+  <text class="sub" x="24" y="48">模型只在节点内做局部决策，全局走向由有向图、重试上限、超时熔断与人工审批兜底</text>
+
+  <!-- Shared State Banner -->
+  <rect class="state-bar" x="24" y="62" width="672" height="34" rx="7"/>
+  <text class="txt-b" x="38" y="83">共享 State（Checkpointer 每步持久化）：</text>
+  <text class="mono" x="272" y="83">query · slots · attempt · error · tool_result · trace_id</text>
+
+  <!-- Top Loop Arrow: Node 4 -> Node 1 -->
+  <path class="arr-loop" d="M629 138 L629 116 L90 116 L90 136"/>
+  <rect fill="#ffffff" stroke="#ddd6fe" stroke-width="1" x="266" y="105" width="188" height="22" rx="11"/>
+  <text class="txt-pur" x="360" y="120" text-anchor="middle">仍缺信息：带观察结果进入下一轮</text>
+
+  <!-- Main Row (y=138..230, h=92) -->
+  <!-- Node 1: Plan & Parse -->
+  <rect class="n-plan" x="24" y="138" width="132" height="92" rx="8"/>
+  <text class="h-blue" x="90" y="160" text-anchor="middle">1. 规划与解析</text>
+  <text class="txt" x="90" y="180" text-anchor="middle">意图路由与任务规划</text>
+  <text class="txt" x="90" y="197" text-anchor="middle">约束解码生成参数</text>
+  <text class="mono" x="90" y="218" text-anchor="middle">attempt += 1</text>
+
+  <!-- Arrow 1 -> 2 (gap 46px: 156..202) -->
+  <line class="arr-main" x1="156" y1="184" x2="200" y2="184"/>
+  <text class="txt-b" x="178" y="176" text-anchor="middle">参数</text>
+
+  <!-- Node 2: Guard & Validate -->
+  <rect class="n-guard" x="202" y="138" width="134" height="92" rx="8"/>
+  <text class="h-org" x="269" y="160" text-anchor="middle">2. 护栏与校验</text>
+  <text class="txt" x="269" y="180" text-anchor="middle">Schema 校验与防注入</text>
+  <text class="txt" x="269" y="197" text-anchor="middle">最小权限与写操作拦截</text>
+  <text class="mono" x="269" y="218" text-anchor="middle">代码侧把关</text>
+
+  <!-- Arrow 2 -> 3 (gap 46px: 336..382) -->
+  <line class="arr-main" x1="336" y1="184" x2="380" y2="184"/>
+  <text class="txt-b" x="358" y="176" text-anchor="middle">通过</text>
+
+  <!-- Node 3: Tool Call -->
+  <rect class="n-tool" x="382" y="138" width="134" height="92" rx="8"/>
+  <text class="h-grn" x="449" y="160" text-anchor="middle">3. 工具执行</text>
+  <text class="txt" x="449" y="180" text-anchor="middle">超时控制与指数退避</text>
+  <text class="txt" x="449" y="197" text-anchor="middle">幂等键防重复写操作</text>
+  <text class="mono" x="449" y="218" text-anchor="middle">程序真正执行</text>
+
+  <!-- Arrow 3 -> 4 (gap 46px: 516..562) -->
+  <line class="arr-main" x1="516" y1="184" x2="560" y2="184"/>
+  <text class="txt-b" x="538" y="176" text-anchor="middle">结果</text>
+
+  <!-- Node 4: Observe -->
+  <rect class="n-obs" x="562" y="138" width="134" height="92" rx="8"/>
+  <text class="h-pur" x="629" y="160" text-anchor="middle">4. 观察与判断</text>
+  <text class="txt" x="629" y="180" text-anchor="middle">校验结果是否够答</text>
+  <text class="txt" x="629" y="197" text-anchor="middle">决定继续循环或结束</text>
+  <text class="mono" x="629" y="218" text-anchor="middle">记录 Span 日志</text>
+
+  <!-- Retry Loop: Node 2 -> Node 1 -->
+  <path class="arr-retry" d="M244 230 L244 262 L84 262 L84 232"/>
+  <rect fill="#ffffff" stroke="#fecaca" stroke-width="1" x="90" y="251" width="148" height="22" rx="11"/>
+  <text class="txt-red" x="164" y="266" text-anchor="middle">失败 &lt; 3 次：带错重试</text>
+
+  <!-- Down Arrows to Bottom Row (y=230..296) -->
+  <line class="arr-red" x1="292" y1="230" x2="292" y2="294"/>
+  <text class="txt-red" x="299" y="266" text-anchor="start">不可逆 / 超重试</text>
+
+  <line class="arr-main" x1="449" y1="230" x2="449" y2="294"/>
+  <text class="txt-b" x="456" y="266" text-anchor="start">持续超时 / 熔断</text>
+
+  <line class="arr-grn" x1="629" y1="230" x2="629" y2="294"/>
+  <text class="txt-grn" x="636" y="266" text-anchor="start">信息齐备</text>
+
+  <!-- Bottom Row (y=296..364, h=68) -->
+  <!-- B1: Hard Guardrails Summary -->
+  <rect class="n-rule" x="24" y="296" width="132" height="68" rx="8"/>
+  <text class="h-dark" x="90" y="317" text-anchor="middle">防失控底线</text>
+  <text class="txt" x="90" y="336" text-anchor="middle">最大步数与重试封顶</text>
+  <text class="txt" x="90" y="353" text-anchor="middle">全程挂 Trace 追踪</text>
+
+  <!-- B2: Human Approval / Escalation -->
+  <rect class="n-human" x="172" y="296" width="192" height="68" rx="8"/>
+  <text class="h-red" x="268" y="317" text-anchor="middle">人工确认（Interrupt）</text>
+  <text class="txt" x="268" y="336" text-anchor="middle">退款、删除等写操作暂停等审批</text>
+  <text class="txt" x="268" y="353" text-anchor="middle">校验失败满 3 次强制转人工</text>
+
+  <!-- B3: Timeout & Circuit Breaker -->
+  <rect class="n-fb" x="380" y="296" width="166" height="68" rx="8"/>
+  <text class="h-dark" x="463" y="317" text-anchor="middle">超时降级与熔断</text>
+  <text class="txt" x="463" y="336" text-anchor="middle">下游连续失败直接降级返回</text>
+  <text class="txt" x="463" y="353" text-anchor="middle">断点可从上次状态恢复重放</text>
+
+  <!-- B4: Final Output END -->
+  <rect class="n-end" x="562" y="296" width="134" height="68" rx="8"/>
+  <text class="h-end" x="629" y="317" text-anchor="middle">输出最终回答 END</text>
+  <text class="txt" x="629" y="336" text-anchor="middle">输出层检查隐私与来源</text>
+  <text class="txt" x="629" y="353" text-anchor="middle">差评自动回流评测集</text>
+</svg>

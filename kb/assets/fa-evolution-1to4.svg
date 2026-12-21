@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 394" width="720" height="394">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .hw-amp { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; }
+      .hw-hop { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.1; }
+      .hw-blk { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.1; }
+      .hw-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .hw-txt-b { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .hw-txt-o { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-b { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.3; }
+      .card-o { fill: #ffffff; stroke: #fdba74; stroke-width: 1.3; }
+      .hdr-txt { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .bneck-bg { fill: #fef2f2; stroke: #fecaca; stroke-width: 1; }
+      .bneck-lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .bneck-txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #7f1d1d; }
+      .sol-lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .sol-txt { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .foot-bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .foot-txt { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .sum-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .sum-txt { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .chev { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="393" rx="10"/>
+  <text class="title" x="24" y="29">FA1 到 FA4：每一代跟着新 GPU 硬件追击下一个瓶颈</text>
+  <text class="sub" x="24" y="47">数学上始终是精确注意力，演进的是执行顺序、并行切分与片上异步流水</text>
+
+  <!-- Hardware Generation Strip -->
+  <rect class="hw-amp" x="24" y="62" width="328" height="24" rx="5"/>
+  <text class="hw-txt" x="188" y="78" text-anchor="middle">Ampere 架构 · A100（BF16 312 TFLOP/s）</text>
+
+  <rect class="hw-hop" x="368" y="62" width="156" height="24" rx="5"/>
+  <text class="hw-txt-b" x="446" y="78" text-anchor="middle">Hopper · H100 (989)</text>
+
+  <rect class="hw-blk" x="540" y="62" width="156" height="24" rx="5"/>
+  <text class="hw-txt-o" x="618" y="78" text-anchor="middle">Blackwell · B200</text>
+
+  <!-- Column 1: FA1 -->
+  <rect class="card" x="24" y="96" width="156" height="246" rx="8"/>
+  <rect fill="#475569" x="24" y="96" width="156" height="30" rx="8"/>
+  <rect fill="#475569" x="24" y="114" width="156" height="12"/>
+  <text class="hdr-txt" x="102" y="116" text-anchor="middle">FA1 · 2022</text>
+
+  <rect class="bneck-bg" x="32" y="135" width="140" height="52" rx="5"/>
+  <text class="bneck-lbl" x="40" y="150">主要瓶颈</text>
+  <text class="bneck-txt" x="40" y="166">N×N 往返 HBM</text>
+  <text class="bneck-txt" x="40" y="181">显存带宽彻底打满</text>
+
+  <text class="sol-lbl" x="34" y="206">核心改动</text>
+  <text class="sol-txt" x="34" y="224">• SRAM 分块计算</text>
+  <text class="sol-txt" x="34" y="242">• Online Softmax</text>
+  <text class="sol-txt" x="34" y="260">• 算子融合单 Kernel</text>
+  <text class="sol-txt" x="34" y="278">• 反向存 L 现算 P</text>
+
+  <rect class="foot-bg" x="32" y="302" width="140" height="30" rx="5"/>
+  <text class="foot-txt" x="102" y="321" text-anchor="middle">A100 峰值 25–40%</text>
+
+  <text class="chev" x="188" y="116" text-anchor="middle">→</text>
+
+  <!-- Column 2: FA2 -->
+  <rect class="card" x="196" y="96" width="156" height="246" rx="8"/>
+  <rect fill="#334155" x="196" y="96" width="156" height="30" rx="8"/>
+  <rect fill="#334155" x="196" y="114" width="156" height="12"/>
+  <text class="hdr-txt" x="274" y="116" text-anchor="middle">FA2 · 2023</text>
+
+  <rect class="bneck-bg" x="204" y="135" width="140" height="52" rx="5"/>
+  <text class="bneck-lbl" x="212" y="150">新瓶颈</text>
+  <text class="bneck-txt" x="212" y="166">非矩阵乘贵 16 倍</text>
+  <text class="bneck-txt" x="212" y="181">小批长序列 SM 空转</text>
+
+  <text class="sol-lbl" x="206" y="206">核心改动</text>
+  <text class="sol-txt" x="206" y="224">• 除法延至收尾一次</text>
+  <text class="sol-txt" x="206" y="242">• 沿序列并行切分 Q</text>
+  <text class="sol-txt" x="206" y="260">• 外层 Q、内层 KV</text>
+  <text class="sol-txt" x="206" y="278">• Warp 按 Q 行分工</text>
+
+  <rect class="foot-bg" x="204" y="302" width="140" height="30" rx="5"/>
+  <text class="foot-txt" x="274" y="321" text-anchor="middle">A100 峰值 ~73%</text>
+
+  <text class="chev" x="360" y="116" text-anchor="middle">→</text>
+
+  <!-- Column 3: FA3 -->
+  <rect class="card-b" x="368" y="96" width="156" height="246" rx="8"/>
+  <rect fill="#2563eb" x="368" y="96" width="156" height="30" rx="8"/>
+  <rect fill="#2563eb" x="368" y="114" width="156" height="12"/>
+  <text class="hdr-txt" x="446" y="116" text-anchor="middle">FA3 · 2024</text>
+
+  <rect class="bneck-bg" x="376" y="135" width="140" height="52" rx="5"/>
+  <text class="bneck-lbl" x="384" y="150">新瓶颈</text>
+  <text class="bneck-txt" x="384" y="166">SFU 算 exp 太慢</text>
+  <text class="bneck-txt" x="384" y="181">串行拖住矩阵核心</text>
+
+  <text class="sol-lbl" x="378" y="206">核心改动</text>
+  <text class="sol-txt" x="378" y="224">• TMA 异步块搬运</text>
+  <text class="sol-txt" x="378" y="242">• WGMMA 异步乘加</text>
+  <text class="sol-txt" x="378" y="260">• 双组乒乓重叠执行</text>
+  <text class="sol-txt" x="378" y="278">• Hadamard + FP8</text>
+
+  <rect class="foot-bg" x="376" y="302" width="140" height="30" rx="5"/>
+  <text class="foot-txt" x="446" y="321" text-anchor="middle">~740 TFLOP/s (75%)</text>
+
+  <text class="chev" x="532" y="116" text-anchor="middle">→</text>
+
+  <!-- Column 4: FA4 -->
+  <rect class="card-o" x="540" y="96" width="156" height="246" rx="8"/>
+  <rect fill="#ea580c" x="540" y="96" width="156" height="30" rx="8"/>
+  <rect fill="#ea580c" x="540" y="114" width="156" height="12"/>
+  <text class="hdr-txt" x="618" y="116" text-anchor="middle">FA4 · B200</text>
+
+  <rect class="bneck-bg" x="548" y="135" width="140" height="52" rx="5"/>
+  <text class="bneck-lbl" x="556" y="150">新瓶颈</text>
+  <text class="bneck-txt" x="556" y="166">矩阵算力再次翻倍</text>
+  <text class="bneck-txt" x="556" y="181">exp 与 SRAM 成上限</text>
+
+  <text class="sol-lbl" x="550" y="206">核心改动</text>
+  <text class="sol-txt" x="550" y="224">• FMA 多项式算 exp2</text>
+  <text class="sol-txt" x="550" y="242">• 仅超阈值才修正 O</text>
+  <text class="sol-txt" x="550" y="260">• 累加器放进 TMEM</text>
+  <text class="sol-txt" x="550" y="278">• 压低片上带宽争用</text>
+
+  <rect class="foot-bg" x="548" y="302" width="140" height="30" rx="5"/>
+  <text class="foot-txt" x="618" y="321" text-anchor="middle">~1613 TFLOP/s (71%)</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect class="sum-bg" x="24" y="354" width="672" height="26" rx="6"/>
+  <text class="sum-txt" x="360" y="371" text-anchor="middle">演进主线：消灭大显存 IO → 填满同卡核心并行 → 异步掩盖搬运与指数 → 绕开专用硬件上限</text>
+</svg>

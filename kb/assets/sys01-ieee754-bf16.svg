@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .subcard { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .lbl { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .meta { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .mono-sm { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .sign-box { fill: #fee2e2; stroke: #b91c1c; stroke-width: 1.1; }
+      .exp-box { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .man-box { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.1; }
+      .cut-box { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4 3; }
+      .warn-box { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.1; }
+      .sign-txt { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #991b1b; }
+      .exp-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .man-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .warn-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .cut-txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .red-txt { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="29">补码溢出圆环与浮点格式位宽布局（FP32 / BF16 / FP16）</text>
+  <text class="sub" x="24" y="47">左图：4 位补码加法按模 16 回绕；右图：三种浮点在 32 位与 16 位内切分符号、指数与尾数</text>
+
+  <!-- LEFT PANEL: 4-bit Two's Complement Ring -->
+  <rect class="card" x="24" y="60" width="236" height="324" rx="8"/>
+  <text class="sec" x="38" y="82">4 位补码加法圆环（模 16）</text>
+
+  <!-- Ring arcs: positive right half (blue), negative left half (orange) -->
+  <circle cx="142" cy="196" r="60" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+  <!-- Positive arc: 0 deg (142,136) to 157.5 deg (165,251) -->
+  <path d="M 142 136 A 60 60 0 0 1 165 251" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Negative arc: 180 deg (142,256) to 337.5 deg (119,141) -->
+  <path d="M 142 256 A 60 60 0 0 1 119 141" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Overflow jump arrow from +7 (165,251) to -8 (142,256) -->
+  <path d="M 164 252 Q 155 262 146 257" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <!-- Clockwise +1 hint arc inside -->
+  <path d="M 162 152 A 48 48 0 0 1 186 184" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)"/>
+
+  <!-- Key nodes on ring -->
+  <circle cx="142" cy="136" r="4" fill="#2563eb"/>
+  <circle cx="202" cy="196" r="3.5" fill="#2563eb"/>
+  <circle cx="165" cy="251" r="4.5" fill="#b91c1c"/>
+  <circle cx="142" cy="256" r="4.5" fill="#b91c1c"/>
+  <circle cx="82" cy="196" r="3.5" fill="#ea580c"/>
+  <circle cx="119" cy="141" r="3.5" fill="#ea580c"/>
+
+  <!-- Node labels (well separated from ring & borders) -->
+  <text class="mono" x="142" y="114" text-anchor="middle">0</text>
+  <text class="mono-sm" x="142" y="126" text-anchor="middle">0000</text>
+
+  <text class="mono" x="211" y="194" text-anchor="start">+4</text>
+  <text class="mono-sm" x="211" y="207" text-anchor="start">0100</text>
+
+  <text class="red-txt" x="176" y="253" text-anchor="start">+7</text>
+  <text class="mono-sm" x="176" y="266" text-anchor="start">0111</text>
+
+  <text class="red-txt" x="138" y="278" text-anchor="end">-8</text>
+  <text class="mono-sm" x="138" y="291" text-anchor="end">1000</text>
+
+  <text class="mono" x="73" y="194" text-anchor="end">-4</text>
+  <text class="mono-sm" x="73" y="207" text-anchor="end">1100</text>
+
+  <text class="mono" x="106" y="138" text-anchor="end">-1</text>
+  <text class="mono-sm" x="106" y="151" text-anchor="end">1111</text>
+
+  <!-- Center callout -->
+  <text class="txt" x="142" y="184" text-anchor="middle">顺时针 +1</text>
+  <text class="red-txt" x="142" y="202" text-anchor="middle">7 + 1 → -8</text>
+  <text class="mono-sm" x="142" y="218" text-anchor="middle">0111 → 1000</text>
+
+  <!-- Bottom note card inside left panel -->
+  <rect class="subcard" x="36" y="306" width="212" height="66" rx="6"/>
+  <text class="lbl" x="46" y="325">无符号与补码共用一套加法器</text>
+  <text class="mono-sm" x="46" y="344">0111 + 0001 = 1000</text>
+  <text class="txt" x="46" y="362">无符号读作 8，补码读作 -8</text>
+
+  <!-- RIGHT PANEL: IEEE 754 FP32 / BF16 / FP16 -->
+  <rect class="card" x="276" y="60" width="420" height="324" rx="8"/>
+  <text class="sec" x="292" y="82">浮点格式位宽对比（符号 / 指数 / 尾数）</text>
+
+  <!-- Legend -->
+  <rect class="sign-box" x="292" y="93" width="12" height="12" rx="2"/>
+  <text class="txt" x="309" y="103">符号位 s</text>
+  <rect class="exp-box" x="372" y="93" width="12" height="12" rx="2"/>
+  <text class="txt" x="389" y="103">指数位 e（范围）</text>
+  <rect class="man-box" x="498" y="93" width="12" height="12" rx="2"/>
+  <text class="txt" x="515" y="103">尾数位 f（精度）</text>
+
+  <!-- Row 1: FP32 (32 bit, total bar width 388: 24 + 104 + 260) -->
+  <text class="lbl" x="292" y="128">FP32（32 位）</text>
+  <text class="meta" x="680" y="128" text-anchor="end">max ≈ 3.4e38 · 步长 1.2e-7</text>
+  <rect class="sign-box" x="292" y="135" width="24" height="30" rx="4"/>
+  <text class="sign-txt" x="304" y="154" text-anchor="middle">1</text>
+  <rect class="exp-box" x="318" y="135" width="104" height="30" rx="4"/>
+  <text class="exp-txt" x="370" y="154" text-anchor="middle">指数 8 位</text>
+  <rect class="man-box" x="424" y="135" width="256" height="30" rx="4"/>
+  <text class="man-txt" x="552" y="154" text-anchor="middle">尾数 23 位（隐含前导 1）</text>
+
+  <!-- Alignment dashed line connecting FP32 and BF16 8-bit exponent boundary (in open center gap) -->
+  <line x1="422" y1="166" x2="422" y2="204" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <rect x="383" y="176" width="78" height="18" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text class="exp-txt" x="422" y="189" text-anchor="middle">8 位指数同宽</text>
+
+  <!-- Row 2: BF16 (16 bit: high 16 bits of FP32) -->
+  <text class="lbl" x="292" y="198">BF16（16 位）</text>
+  <text class="meta" x="680" y="198" text-anchor="end">max ≈ 3.4e38 · 步长 7.8e-3</text>
+  <rect class="sign-box" x="292" y="205" width="24" height="30" rx="4"/>
+  <text class="sign-txt" x="304" y="224" text-anchor="middle">1</text>
+  <rect class="exp-box" x="318" y="205" width="104" height="30" rx="4"/>
+  <text class="exp-txt" x="370" y="224" text-anchor="middle">指数 8 位</text>
+  <rect class="man-box" x="424" y="205" width="80" height="30" rx="4"/>
+  <text class="man-txt" x="464" y="224" text-anchor="middle">尾数 7 位</text>
+  <rect class="cut-box" x="508" y="205" width="172" height="30" rx="4"/>
+  <text class="cut-txt" x="594" y="224" text-anchor="middle">截去 FP32 低 16 位尾数</text>
+
+  <!-- Row 3: FP16 (16 bit) -->
+  <text class="lbl" x="292" y="264">FP16（16 位）</text>
+  <text class="meta" x="680" y="264" text-anchor="end">max = 65504 · 步长 9.8e-4</text>
+  <rect class="sign-box" x="292" y="271" width="24" height="30" rx="4"/>
+  <text class="sign-txt" x="304" y="290" text-anchor="middle">1</text>
+  <rect class="exp-box" x="318" y="271" width="68" height="30" rx="4"/>
+  <text class="exp-txt" x="352" y="290" text-anchor="middle">指数 5 位</text>
+  <rect class="man-box" x="388" y="271" width="116" height="30" rx="4"/>
+  <text class="man-txt" x="446" y="290" text-anchor="middle">尾数 10 位</text>
+  <rect class="warn-box" x="512" y="271" width="168" height="30" rx="4"/>
+  <text class="warn-txt" x="596" y="290" text-anchor="middle">超 65504 溢出成 inf</text>
+
+  <!-- Formula & rule summary -->
+  <rect class="subcard" x="292" y="316" width="388" height="56" rx="6"/>
+  <text class="mono" x="304" y="337">值 = (-1)^s × 1.f × 2^(e - bias)  (bias: 127 / 15)</text>
+  <text class="txt" x="304" y="358">BF16 保范围免缩放；FP16 精度高但上限窄，易溢成 inf/NaN</text>
+</svg>

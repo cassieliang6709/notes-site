@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .track-p { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .track-c { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .box-p1 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .box-p2 { fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; }
+      .box-p3 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .box-c1 { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; }
+      .box-c2 { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.3; }
+      .box-c3 { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; }
+      .note-bar { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .h-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e3a8a; }
+      .h-dark { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .h-grn { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-org { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-red { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .txt { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .txt-muted { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .txt-grn { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .txt-org { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .txt-red { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-b { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .mono-g { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #166534; }
+      .mono-o { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9a3412; }
+      .mono-r { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+      .div-g { stroke: #86efac; stroke-width: 1; }
+      .div-o { stroke: #fdba74; stroke-width: 1; }
+      .div-r { stroke: #fca5a5; stroke-width: 1; }
+      .arr-b { stroke: #2563eb; stroke-width: 1.7; fill: none; marker-end: url(#ab); }
+      .arr-s { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#as2); }
+      .arr-r { stroke: #dc2626; stroke-width: 1.7; stroke-dasharray: 4 3; fill: none; marker-end: url(#ar2); }
+      .pill-b { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.2; }
+      .pill-r { fill: #ffffff; stroke: #fecaca; stroke-width: 1.2; }
+      .pill-txt-b { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .pill-txt-r { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .footer { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+    <marker id="as2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#475569"/></marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#dc2626"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="387" rx="10"/>
+  <text class="title" x="24" y="28">Unix 进程生命周期：fork 复制 → exec 替换映像 → wait 回收僵尸</text>
+  <text class="sub" x="24" y="46">拆成 fork 与 exec 两步留出窗口做重定向；子进程退出后暂留退出码，等父进程 wait 彻底释放</text>
+
+  <!-- Parent Track Label -->
+  <text class="track-p" x="24" y="74">父进程轨道</text>
+
+  <!-- P1: Parent calls fork -->
+  <rect class="box-p1" x="24" y="84" width="128" height="72" rx="7"/>
+  <text class="h-blue" x="88" y="105" text-anchor="middle">父进程（PID 100）</text>
+  <text class="mono-b" x="88" y="124" text-anchor="middle">调用 fork()</text>
+  <text class="txt" x="88" y="143" text-anchor="middle">返回子 PID = 101</text>
+
+  <!-- P2: Parent waits -->
+  <rect class="box-p2" x="202" y="84" width="318" height="72" rx="7"/>
+  <text class="mono" x="361" y="106" text-anchor="middle">父进程阻塞在 waitpid(101, &amp;status, 0)</text>
+  <text class="txt" x="361" y="125" text-anchor="middle">状态变为 SLEEPING，让出 CPU 给别的进程</text>
+  <text class="txt-muted" x="361" y="143" text-anchor="middle">直到子进程退出发出 SIGCHLD 后才被唤醒</text>
+
+  <!-- P3: Parent reaps -->
+  <rect class="box-p3" x="554" y="84" width="142" height="72" rx="7"/>
+  <text class="h-blue" x="625" y="105" text-anchor="middle">waitpid 回收完毕</text>
+  <text class="txt" x="625" y="124" text-anchor="middle">取回子进程退出码</text>
+  <text class="txt-grn" x="625" y="143" text-anchor="middle">彻底释放内核结构体</text>
+
+  <!-- Left Child Track Legend -->
+  <text class="track-c" x="24" y="230">子进程轨道</text>
+  <text class="txt-muted" x="24" y="250">由 fork() 复制而生</text>
+  <text class="txt-muted" x="24" y="268">调用一次，返回两次：</text>
+  <text class="mono" x="24" y="286">父拿子 PID，子拿 0</text>
+
+  <!-- C1: Child after fork -->
+  <rect class="box-c1" x="202" y="206" width="142" height="114" rx="7"/>
+  <text class="h-grn" x="273" y="226" text-anchor="middle">1. 子进程（PID 101）</text>
+  <text class="mono-g" x="273" y="244" text-anchor="middle">fork() 返回 0</text>
+  <line class="div-g" x1="214" y1="254" x2="332" y2="254"/>
+  <text class="txt" x="273" y="271" text-anchor="middle">页表指向同批物理页</text>
+  <text class="txt" x="273" y="288" text-anchor="middle">谁写谁复制（COW）</text>
+  <text class="txt-grn" x="273" y="307" text-anchor="middle">窗口：shell 改重定向</text>
+
+  <!-- C2: Child exec -->
+  <rect class="box-c2" x="378" y="206" width="142" height="114" rx="7"/>
+  <text class="h-org" x="449" y="226" text-anchor="middle">2. execve() 替换</text>
+  <text class="mono-o" x="449" y="244" text-anchor="middle">PID 仍是 101</text>
+  <line class="div-o" x1="390" y1="254" x2="508" y2="254"/>
+  <text class="txt" x="449" y="271" text-anchor="middle">丢弃原代码、数据、栈</text>
+  <text class="txt" x="449" y="288" text-anchor="middle">装入新程序进 main</text>
+  <text class="txt-org" x="449" y="307" text-anchor="middle">保留已打开文件表</text>
+
+  <!-- C3: Child exit -> Zombie -->
+  <rect class="box-c3" x="554" y="206" width="142" height="114" rx="7"/>
+  <text class="h-red" x="625" y="226" text-anchor="middle">3. _exit(code) 退出</text>
+  <text class="mono-r" x="625" y="244" text-anchor="middle">状态变为 ZOMBIE</text>
+  <line class="div-r" x1="566" y1="254" x2="684" y2="254"/>
+  <text class="txt" x="625" y="271" text-anchor="middle">用户态内存已释放</text>
+  <text class="txt" x="625" y="288" text-anchor="middle">内核保留进程结构体</text>
+  <text class="txt-red" x="625" y="307" text-anchor="middle">存退出码等父进程收</text>
+
+  <!-- Arrows -->
+  <line class="arr-b" x1="152" y1="120" x2="198" y2="120"/>
+  <path class="arr-b" d="M174 120 L174 263 L198 263"/>
+  <line class="arr-s" x1="520" y1="120" x2="550" y2="120"/>
+  <line class="arr-s" x1="344" y1="263" x2="374" y2="263"/>
+  <line class="arr-s" x1="520" y1="263" x2="550" y2="263"/>
+  <line class="arr-r" x1="625" y1="206" x2="625" y2="160"/>
+
+  <!-- Pills in Middle Open Channel -->
+  <rect class="pill-b" x="114" y="170" width="120" height="22" rx="4"/>
+  <text class="pill-txt-b" x="174" y="185" text-anchor="middle">写时复制（COW）</text>
+
+  <rect class="pill-r" x="554" y="170" width="142" height="22" rx="4"/>
+  <text class="pill-txt-r" x="625" y="185" text-anchor="middle">发 SIGCHLD 唤醒父进程</text>
+
+  <!-- Bottom Note Bar -->
+  <rect class="note-bar" x="24" y="338" width="672" height="34" rx="6"/>
+  <text class="footer" x="36" y="359">不调 wait：僵尸长期占坑耗尽 PID；父进程先退出：孤儿由 1 号进程（init / launchd）接管回收</text>
+</svg>

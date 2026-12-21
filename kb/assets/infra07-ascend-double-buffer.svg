@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 374" width="720" height="374">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-s { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-d { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .h-slate { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .lane { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .axis { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .blk-in { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .blk-cmp { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk-out { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .blk-idle { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 3; }
+      .txt-in { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .txt-cmp { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .txt-out { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .txt-idle { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #94a3b8; }
+      .summary-box { fill: #ffffff; stroke: #86efac; stroke-width: 1.3; }
+      .badge-g { fill: #16a34a; }
+      .badge-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .sum-body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .finish-line { stroke: #16a34a; stroke-width: 1.6; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="373" rx="10"/>
+  <text class="title" x="24" y="29">单缓冲串行等待 vs TPipe / TQue 双缓冲三级重叠时序</text>
+  <text class="sub" x="24" y="47">3 个数据块（每步 1 µs）：MTE2 搬入、Vector 计算、MTE3 写出三条通道独立并行</text>
+
+  <!-- Panel 1: Serial -->
+  <rect class="panel-s" x="24" y="62" width="672" height="136" rx="8"/>
+  <text class="h-slate" x="38" y="83">1. 单缓冲串行（总耗时 9 µs · 每条通道各忙 3 µs、空等 6 µs）</text>
+
+  <!-- Time ticks for Panel 1 (9 slots, x=132..672, width=60 each) -->
+  <text class="axis" x="162" y="100" text-anchor="middle">1 µs</text>
+  <text class="axis" x="222" y="100" text-anchor="middle">2 µs</text>
+  <text class="axis" x="282" y="100" text-anchor="middle">3 µs</text>
+  <text class="axis" x="342" y="100" text-anchor="middle">4 µs</text>
+  <text class="axis" x="402" y="100" text-anchor="middle">5 µs</text>
+  <text class="axis" x="462" y="100" text-anchor="middle">6 µs</text>
+  <text class="axis" x="522" y="100" text-anchor="middle">7 µs</text>
+  <text class="axis" x="582" y="100" text-anchor="middle">8 µs</text>
+  <text class="axis" x="642" y="100" text-anchor="middle">9 µs</text>
+
+  <!-- Lane 1: MTE2 -->
+  <text class="lane" x="38" y="121">MTE2 搬入</text>
+  <rect class="blk-in" x="134" y="106" width="56" height="22" rx="4"/><text class="txt-in" x="162" y="121" text-anchor="middle">搬块 0</text>
+  <rect class="blk-idle" x="194" y="106" width="56" height="22" rx="4"/><text class="txt-idle" x="222" y="121" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="254" y="106" width="56" height="22" rx="4"/><text class="txt-idle" x="282" y="121" text-anchor="middle">空等</text>
+  <rect class="blk-in" x="314" y="106" width="56" height="22" rx="4"/><text class="txt-in" x="342" y="121" text-anchor="middle">搬块 1</text>
+  <rect class="blk-idle" x="374" y="106" width="56" height="22" rx="4"/><text class="txt-idle" x="402" y="121" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="434" y="106" width="56" height="22" rx="4"/><text class="txt-idle" x="462" y="121" text-anchor="middle">空等</text>
+  <rect class="blk-in" x="494" y="106" width="56" height="22" rx="4"/><text class="txt-in" x="522" y="121" text-anchor="middle">搬块 2</text>
+  <rect class="blk-idle" x="554" y="106" width="56" height="22" rx="4"/><text class="txt-idle" x="582" y="121" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="614" y="106" width="56" height="22" rx="4"/><text class="txt-idle" x="642" y="121" text-anchor="middle">空等</text>
+
+  <!-- Lane 2: Vector -->
+  <text class="lane" x="38" y="151">Vector 计算</text>
+  <rect class="blk-idle" x="134" y="136" width="56" height="22" rx="4"/><text class="txt-idle" x="162" y="151" text-anchor="middle">空等</text>
+  <rect class="blk-cmp" x="194" y="136" width="56" height="22" rx="4"/><text class="txt-cmp" x="222" y="151" text-anchor="middle">算块 0</text>
+  <rect class="blk-idle" x="254" y="136" width="56" height="22" rx="4"/><text class="txt-idle" x="282" y="151" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="314" y="136" width="56" height="22" rx="4"/><text class="txt-idle" x="342" y="151" text-anchor="middle">空等</text>
+  <rect class="blk-cmp" x="374" y="136" width="56" height="22" rx="4"/><text class="txt-cmp" x="402" y="151" text-anchor="middle">算块 1</text>
+  <rect class="blk-idle" x="434" y="136" width="56" height="22" rx="4"/><text class="txt-idle" x="462" y="151" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="494" y="136" width="56" height="22" rx="4"/><text class="txt-idle" x="522" y="151" text-anchor="middle">空等</text>
+  <rect class="blk-cmp" x="554" y="136" width="56" height="22" rx="4"/><text class="txt-cmp" x="582" y="151" text-anchor="middle">算块 2</text>
+  <rect class="blk-idle" x="614" y="136" width="56" height="22" rx="4"/><text class="txt-idle" x="642" y="151" text-anchor="middle">空等</text>
+
+  <!-- Lane 3: MTE3 -->
+  <text class="lane" x="38" y="181">MTE3 写出</text>
+  <rect class="blk-idle" x="134" y="166" width="56" height="22" rx="4"/><text class="txt-idle" x="162" y="181" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="194" y="166" width="56" height="22" rx="4"/><text class="txt-idle" x="222" y="181" text-anchor="middle">空等</text>
+  <rect class="blk-out" x="254" y="166" width="56" height="22" rx="4"/><text class="txt-out" x="282" y="181" text-anchor="middle">写块 0</text>
+  <rect class="blk-idle" x="314" y="166" width="56" height="22" rx="4"/><text class="txt-idle" x="342" y="181" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="374" y="166" width="56" height="22" rx="4"/><text class="txt-idle" x="402" y="181" text-anchor="middle">空等</text>
+  <rect class="blk-out" x="434" y="166" width="56" height="22" rx="4"/><text class="txt-out" x="462" y="181" text-anchor="middle">写块 1</text>
+  <rect class="blk-idle" x="494" y="166" width="56" height="22" rx="4"/><text class="txt-idle" x="522" y="181" text-anchor="middle">空等</text>
+  <rect class="blk-idle" x="554" y="166" width="56" height="22" rx="4"/><text class="txt-idle" x="582" y="181" text-anchor="middle">空等</text>
+  <rect class="blk-out" x="614" y="166" width="56" height="22" rx="4"/><text class="txt-out" x="642" y="181" text-anchor="middle">写块 2</text>
+
+  <!-- Panel 2: Double Buffer -->
+  <rect class="panel-d" x="24" y="212" width="672" height="146" rx="8"/>
+  <text class="h-blue" x="38" y="233">2. TPipe / TQue 双缓冲（BUFFER_NUM = 2 · 总耗时 5 µs · 同步时间轴对比）</text>
+
+  <!-- Time ticks for Panel 2 (same 60px scale for slots 1..5) -->
+  <text class="axis" x="162" y="250" text-anchor="middle">1 µs</text>
+  <text class="axis" x="222" y="250" text-anchor="middle">2 µs</text>
+  <text class="axis" x="282" y="250" text-anchor="middle">3 µs</text>
+  <text class="axis" x="342" y="250" text-anchor="middle">4 µs</text>
+  <text class="axis" x="402" y="250" text-anchor="middle">5 µs</text>
+
+  <!-- Lane 1: MTE2 -->
+  <text class="lane" x="38" y="272">MTE2 搬入</text>
+  <rect class="blk-in" x="134" y="257" width="56" height="22" rx="4"/><text class="txt-in" x="162" y="272" text-anchor="middle">块 0 · A</text>
+  <rect class="blk-in" x="194" y="257" width="56" height="22" rx="4"/><text class="txt-in" x="222" y="272" text-anchor="middle">块 1 · B</text>
+  <rect class="blk-in" x="254" y="257" width="56" height="22" rx="4"/><text class="txt-in" x="282" y="272" text-anchor="middle">块 2 · A</text>
+  <rect class="blk-idle" x="314" y="257" width="56" height="22" rx="4"/><text class="txt-idle" x="342" y="272" text-anchor="middle">排空</text>
+  <rect class="blk-idle" x="374" y="257" width="56" height="22" rx="4"/><text class="txt-idle" x="402" y="272" text-anchor="middle">排空</text>
+
+  <!-- Lane 2: Vector -->
+  <text class="lane" x="38" y="302">Vector 计算</text>
+  <rect class="blk-idle" x="134" y="287" width="56" height="22" rx="4"/><text class="txt-idle" x="162" y="302" text-anchor="middle">灌满</text>
+  <rect class="blk-cmp" x="194" y="287" width="56" height="22" rx="4"/><text class="txt-cmp" x="222" y="302" text-anchor="middle">块 0 · A</text>
+  <rect class="blk-cmp" x="254" y="287" width="56" height="22" rx="4"/><text class="txt-cmp" x="282" y="302" text-anchor="middle">块 1 · B</text>
+  <rect class="blk-cmp" x="314" y="287" width="56" height="22" rx="4"/><text class="txt-cmp" x="342" y="302" text-anchor="middle">块 2 · A</text>
+  <rect class="blk-idle" x="374" y="287" width="56" height="22" rx="4"/><text class="txt-idle" x="402" y="302" text-anchor="middle">排空</text>
+
+  <!-- Lane 3: MTE3 -->
+  <text class="lane" x="38" y="332">MTE3 写出</text>
+  <rect class="blk-idle" x="134" y="317" width="56" height="22" rx="4"/><text class="txt-idle" x="162" y="332" text-anchor="middle">灌满</text>
+  <rect class="blk-idle" x="194" y="317" width="56" height="22" rx="4"/><text class="txt-idle" x="222" y="332" text-anchor="middle">灌满</text>
+  <rect class="blk-out" x="254" y="317" width="56" height="22" rx="4"/><text class="txt-out" x="282" y="332" text-anchor="middle">块 0 · A</text>
+  <rect class="blk-out" x="314" y="317" width="56" height="22" rx="4"/><text class="txt-out" x="342" y="332" text-anchor="middle">块 1 · B</text>
+  <rect class="blk-out" x="374" y="317" width="56" height="22" rx="4"/><text class="txt-out" x="402" y="332" text-anchor="middle">块 2 · A</text>
+
+  <!-- Finish marker line -->
+  <line class="finish-line" x1="435" y1="244" x2="435" y2="346"/>
+
+  <!-- Summary callout card in saved time area -->
+  <rect class="summary-box" x="448" y="246" width="234" height="100" rx="7"/>
+  <rect class="badge-g" x="462" y="256" width="144" height="20" rx="10"/>
+  <text class="badge-txt" x="534" y="270" text-anchor="middle">耗时 9 → 5 µs（快 1.8×）</text>
+  <text class="sum-body" x="462" y="294">• A / B 槽交替，第 3 µs 三通道满载</text>
+  <text class="sum-body" x="462" y="313">• 代价：单块 UB 上限 188 → 94 KB</text>
+  <text class="sum-body" x="462" y="332">• 块数增至 8 时压到 10 µs（快 2.4×）</text>
+</svg>

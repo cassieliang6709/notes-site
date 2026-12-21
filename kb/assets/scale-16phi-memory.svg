@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #64748b; }
+      .seg-t { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .seg-m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .br-txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .br-sub { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .card-t { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .card-m { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .card-n { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .foot { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.1; }
+      .foot-t { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e3a8a; }
+      .s1 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.4; }
+      .s2 { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.4; }
+      .s3 { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.4; }
+      .s4 { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.4; }
+      .s5 { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.4; }
+      .br-line { stroke: #64748b; stroke-width: 1.3; fill: none; }
+      .br-line-r { stroke: #dc2626; stroke-width: 1.3; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="359" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="28" y="30">混合精度 AdamW 训练静态显存拆解：每参数 16 字节（2 + 2 + 4 + 4 + 4）</text>
+  <text class="sub" x="28" y="48">以 LLaMA 2 7B（6.7B 参数）为例：权重仅占 12.5 GiB，总静态显存达 99.8 GiB（不含动态激活值）</text>
+
+  <!-- Proportional 16-Byte Stacked Bar: total width = 664 (41.5px per byte) -->
+  <!-- 2B = 83px | 2B = 83px | 4B = 166px | 4B = 166px | 4B = 166px -->
+  <rect class="s1" x="28"  y="72" width="83"  height="58" rx="4"/>
+  <rect class="s2" x="111" y="72" width="83"  height="58" rx="4"/>
+  <rect class="s3" x="194" y="72" width="166" height="58" rx="4"/>
+  <rect class="s4" x="360" y="72" width="166" height="58" rx="4"/>
+  <rect class="s5" x="526" y="72" width="166" height="58" rx="4"/>
+
+  <!-- Segment labels -->
+  <text class="seg-t" x="69.5"  y="96"  text-anchor="middle">BF16 权重</text>
+  <text class="seg-m" x="69.5"  y="115" text-anchor="middle">2 B · 12.5%</text>
+
+  <text class="seg-t" x="152.5" y="96"  text-anchor="middle">BF16 梯度</text>
+  <text class="seg-m" x="152.5" y="115" text-anchor="middle">2 B · 12.5%</text>
+
+  <text class="seg-t" x="277"   y="96"  text-anchor="middle">FP32 主权重副本</text>
+  <text class="seg-m" x="277"   y="115" text-anchor="middle">4 B · 25%（25.0 GiB）</text>
+
+  <text class="seg-t" x="443"   y="96"  text-anchor="middle">Adam 一阶矩 m（FP32）</text>
+  <text class="seg-m" x="443"   y="115" text-anchor="middle">4 B · 25%（25.0 GiB）</text>
+
+  <text class="seg-t" x="609"   y="96"  text-anchor="middle">Adam 二阶矩 v（FP32）</text>
+  <text class="seg-m" x="609"   y="115" text-anchor="middle">4 B · 25%（25.0 GiB）</text>
+
+  <!-- Grouping Brackets -->
+  <path class="br-line" d="M30 136 L30 144 L192 144 L192 136"/>
+  <text class="br-txt" x="111" y="162" text-anchor="middle">BF16 计算态：4 B/参数</text>
+
+  <path class="br-line-r" d="M196 136 L196 144 L690 144 L690 136"/>
+  <text class="br-txt" x="443" y="162" text-anchor="middle" fill="#b91c1c">FP32 优化器与主副本：12 B/参数（占静态显存 75%，74.8 GiB）</text>
+
+  <!-- Three Breakdown Cards -->
+  <!-- Card 1 -->
+  <rect class="card" x="28" y="182" width="212" height="116" rx="8"/>
+  <rect x="28" y="182" width="212" height="6" rx="3" fill="#2563eb"/>
+  <text class="card-t" x="40" y="208">1. BF16 前向与反向（4 B）</text>
+  <text class="card-m" x="40" y="230">权重：2 B → 12.5 GiB</text>
+  <text class="card-m" x="40" y="249">梯度：2 B → 12.5 GiB</text>
+  <text class="card-n" x="40" y="271">大矩阵乘用 BF16 加速，</text>
+  <text class="card-n" x="40" y="287">指数位同 FP32，不易溢出。</text>
+
+  <!-- Card 2 -->
+  <rect class="card" x="254" y="182" width="212" height="116" rx="8"/>
+  <rect x="254" y="182" width="212" height="6" rx="3" fill="#16a34a"/>
+  <text class="card-t" x="266" y="208">2. FP32 主权重副本（4 B）</text>
+  <text class="card-m" x="266" y="230">master：4 B → 25.0 GiB</text>
+  <text class="card-m" x="266" y="249">每步更新后拷回 BF16</text>
+  <text class="card-n" x="266" y="271">BF16 下 1.0 + 0.001 仍为 1.0，</text>
+  <text class="card-n" x="266" y="287">微小步长必须用 FP32 累加。</text>
+
+  <!-- Card 3 -->
+  <rect class="card" x="480" y="182" width="212" height="116" rx="8"/>
+  <rect x="480" y="182" width="212" height="6" rx="3" fill="#dc2626"/>
+  <text class="card-t" x="492" y="208">3. AdamW 动量状态（8 B）</text>
+  <text class="card-m" x="492" y="230">一阶矩 m：4 B → 25.0 GiB</text>
+  <text class="card-m" x="492" y="249">二阶矩 v：4 B → 25.0 GiB</text>
+  <text class="card-n" x="492" y="271">7B 静态显存已超单卡 80 GB，</text>
+  <text class="card-n" x="492" y="287">催生 ZeRO / FSDP 多卡切分。</text>
+
+  <!-- Bottom Footnote Bar -->
+  <rect class="foot" x="28" y="312" width="664" height="34" rx="6"/>
+  <text class="foot-t" x="360" y="333" text-anchor="middle">静态显存仅随参数量变化（16 B × N）；单条 4096 序列激活：无 FlashAttention 占 97.0 GiB，启用后降为 17.0 GiB</text>
+</svg>

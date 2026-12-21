@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="aro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="399" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="24" y="30" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="15" font-weight="600" fill="#0f172a" text-anchor="start">一个 .cpp 变成 Python 能 import 的 .so</text>
+<text x="24" y="48" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">前三步对每个源文件各做各的，只有链接把目标文件按名字拼到一起</text>
+<rect x="24" y="66" width="92" height="60" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="70" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">basics.cpp</text>
+<text x="70" y="110" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">源文件</text>
+<rect x="136" y="66" width="124" height="60" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="198" y="90" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="middle">预处理</text>
+<text x="198" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">-E</text>
+<text x="198" y="142" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">.ii 纯文本</text>
+<rect x="136" y="154" width="124" height="62" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144" y="172" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">头文件按文本粘进来</text>
+<text x="144" y="188" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">宏替换成数字</text>
+<line x1="260" y1="96" x2="280" y2="96" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="280" y="66" width="124" height="60" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="342" y="90" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="middle">编译</text>
+<text x="342" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">-S</text>
+<text x="342" y="142" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">.s 汇编</text>
+<rect x="280" y="154" width="124" height="62" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288" y="172" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">pybind11 模板在此</text>
+<text x="288" y="188" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">展开成入口函数</text>
+<text x="288" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">PyInit_basics</text>
+<line x1="404" y1="96" x2="424" y2="96" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="424" y="66" width="124" height="60" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="486" y="90" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="middle">汇编</text>
+<text x="486" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">-c</text>
+<text x="486" y="142" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">.o 机器码</text>
+<rect x="424" y="154" width="124" height="62" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="432" y="172" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">文本指令变机器码</text>
+<text x="432" y="188" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">跨文件地址待填</text>
+<line x1="548" y1="96" x2="568" y2="96" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="568" y="66" width="124" height="60" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="630" y="90" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="13" font-weight="600" fill="#c2410c" text-anchor="middle">链接</text>
+<text x="630" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">-shared</text>
+<text x="630" y="142" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">.so 动态库</text>
+<rect x="568" y="154" width="124" height="62" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="576" y="172" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">_Py 开头的符号</text>
+<text x="576" y="188" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">留到 import 时</text>
+<text x="576" y="204" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">由解释器提供</text>
+<line x1="116" y1="96" x2="136" y2="96" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="630" y1="216" x2="630" y2="238" stroke="#ea580c" stroke-width="1.8" marker-end="url(#aro)"/>
+<rect x="24" y="240" width="672" height="138" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="262" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start">Python 里 import basics 时发生的事</text>
+<rect x="38" y="274" width="148" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="294" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">1  找文件</text>
+<text x="48" y="312" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">后缀要和当前解释器</text>
+<text x="48" y="328" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">版本匹配</text>
+<line x1="186" y1="306" x2="198" y2="306" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="200" y="274" width="148" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="210" y="294" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">2  dlopen</text>
+<text x="210" y="312" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">把 .so 当动态库</text>
+<text x="210" y="328" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">加载进进程</text>
+<line x1="348" y1="306" x2="360" y2="306" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="362" y="274" width="148" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="372" y="294" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">3  按名字找入口</text>
+<text x="372" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="400" fill="#475569" text-anchor="start">PyInit_basics</text>
+<line x1="510" y1="306" x2="522" y2="306" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="524" y="274" width="148" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="534" y="294" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">4  调用入口</text>
+<text x="534" y="312" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">注册 add 和</text>
+<text x="534" y="328" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Counter</text>
+<text x="38" y="362" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, sans-serif" font-size="11" font-weight="400" fill="#b91c1c" text-anchor="start">入口名对不上：ImportError: dynamic module does not define module export function</text>
+</svg>

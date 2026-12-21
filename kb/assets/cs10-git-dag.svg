@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .monos { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .tag { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #2563eb; }
+      .note { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; }
+      .commit { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .shared { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.5; }
+      .fresh { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.5; }
+      .old { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 4 3; }
+      .e { stroke: #64748b; stroke-width: 1.5; fill: none; }
+      .e-o { stroke: #ea580c; stroke-width: 1.5; fill: none; }
+      .e-g { stroke: #94a3b8; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+    </style>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="30">Git 对象模型，以及 merge 与 rebase 对历史图的不同改法</text>
+  <text class="sub" x="24" y="48">所有节点都是不可变对象，命令只新增对象和挪动名字</text>
+
+  <!-- Left: object model -->
+  <rect class="panel" x="24" y="62" width="330" height="326" rx="8"/>
+  <text class="h" x="38" y="86">对象模型：commit → tree → blob</text>
+
+  <rect class="commit" x="40" y="100" width="150" height="40" rx="6"/>
+  <text class="mono" x="52" y="117">commit 5c27dea</text>
+  <text class="sub" x="52" y="132">快照 + 作者 + 说明</text>
+  <line class="e" x1="115" y1="141" x2="115" y2="166" marker-end="url(#a1)"/>
+
+  <rect class="box" x="40" y="168" width="176" height="86" rx="6"/>
+  <text class="mono" x="52" y="186">tree 8ee6ca3</text>
+  <text class="monos" x="52" y="206">README.md</text><text class="monos" x="144" y="206">aa95f16</text>
+  <text class="monos" x="52" y="226">copy.txt</text><text class="monos" x="144" y="226">ce01362</text>
+  <text class="monos" x="52" y="246">src</text><text class="monos" x="144" y="246">56ef077</text>
+
+  <rect class="box" x="254" y="178" width="92" height="26" rx="5"/>
+  <text class="monos" x="300" y="195" text-anchor="middle">blob aa95f16</text>
+  <rect class="shared" x="254" y="214" width="92" height="26" rx="5"/>
+  <text class="monos" x="300" y="231" text-anchor="middle">blob ce01362</text>
+  <line class="e" x1="217" y1="203" x2="252" y2="193" marker-end="url(#a1)"/>
+  <line class="e-o" x1="217" y1="223" x2="252" y2="226" marker-end="url(#a2)"/>
+
+  <rect class="box" x="124" y="300" width="106" height="26" rx="5"/>
+  <text class="monos" x="177" y="317" text-anchor="middle">tree 56ef077</text>
+  <line class="e" x1="177" y1="255" x2="177" y2="298" marker-end="url(#a1)"/>
+  <path class="e-o" d="M231,313 H300 V242" marker-end="url(#a2)"/>
+  <text class="monos" x="292" y="299" text-anchor="end">greet.txt</text>
+
+  <text class="note" x="40" y="352">copy.txt 与 src/greet.txt 内容相同，</text>
+  <text class="note" x="40" y="371">共用同一个 blob ce01362，只存一份</text>
+
+  <!-- Right top: merge -->
+  <rect class="panel" x="370" y="62" width="326" height="158" rx="8"/>
+  <text class="h" x="384" y="86">merge：保留分叉，汇聚点有两个 parent</text>
+
+  <rect class="box" x="384" y="148" width="68" height="24" rx="5"/>
+  <text class="monos" x="418" y="164" text-anchor="middle">cf29191</text>
+  <text class="sub" x="418" y="188" text-anchor="middle">共同祖先</text>
+
+  <rect class="box" x="490" y="112" width="68" height="24" rx="5"/>
+  <text class="monos" x="524" y="128" text-anchor="middle">db3e3dc</text>
+  <text class="tag" x="524" y="106" text-anchor="middle">salty</text>
+
+  <rect class="box" x="490" y="170" width="68" height="24" rx="5"/>
+  <text class="monos" x="524" y="186" text-anchor="middle">b25d1e9</text>
+  <text class="tag" x="524" y="210" text-anchor="middle">sweet</text>
+
+  <rect class="fresh" x="610" y="140" width="68" height="24" rx="5"/>
+  <text class="monos" x="644" y="156" text-anchor="middle">094c2a2</text>
+  <text class="sub" x="644" y="132" text-anchor="middle">merge commit</text>
+
+  <line class="e" x1="489" y1="127" x2="453" y2="153" marker-end="url(#a1)"/>
+  <line class="e" x1="489" y1="179" x2="453" y2="167" marker-end="url(#a1)"/>
+  <line class="e" x1="609" y1="147" x2="559" y2="127" marker-end="url(#a1)"/>
+  <line class="e" x1="609" y1="157" x2="559" y2="177" marker-end="url(#a1)"/>
+  <text class="sub" x="384" y="108">箭头指向 parent</text>
+
+  <!-- Right bottom: rebase -->
+  <rect class="panel" x="370" y="230" width="326" height="158" rx="8"/>
+  <text class="h" x="384" y="254">rebase：在新位置重放，得到新编号的副本</text>
+
+  <rect class="box" x="384" y="284" width="68" height="24" rx="5"/>
+  <text class="monos" x="418" y="300" text-anchor="middle">094c2a2</text>
+
+  <rect class="box" x="490" y="284" width="68" height="24" rx="5"/>
+  <text class="monos" x="524" y="300" text-anchor="middle">250f76c</text>
+  <text class="tag" x="524" y="326" text-anchor="middle">main</text>
+
+  <rect class="fresh" x="610" y="284" width="68" height="24" rx="5"/>
+  <text class="monos" x="644" y="300" text-anchor="middle">5abdde2</text>
+  <text class="tag" x="644" y="278" text-anchor="middle">notes（新）</text>
+
+  <rect class="old" x="490" y="344" width="68" height="24" rx="5"/>
+  <text class="monos" x="524" y="360" text-anchor="middle">0daf45f</text>
+  <text class="sub" x="566" y="354">旧副本，仍在库里</text>
+  <text class="sub" x="566" y="372">parent 变了，hash 就变</text>
+
+  <line class="e" x1="489" y1="296" x2="453" y2="296" marker-end="url(#a1)"/>
+  <line class="e" x1="609" y1="296" x2="559" y2="296" marker-end="url(#a1)"/>
+  <line class="e-g" x1="489" y1="352" x2="440" y2="310" marker-end="url(#a3)"/>
+</svg>
