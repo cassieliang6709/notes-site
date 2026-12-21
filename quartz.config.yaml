@@ -204,7 +204,6 @@ plugins:
     options:
       links:
         NudgeCode: https://nudgecode.liangyue.site
-        Built with Quartz: https://quartz.jzhao.xyz
     layout:
       position: footer
       priority: 50
