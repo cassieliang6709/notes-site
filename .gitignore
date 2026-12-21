@@ -1,0 +1,27 @@
+.DS_Store
+node_modules
+public
+prof
+tsconfig.tsbuildinfo
+.obsidian
+.quartz-cache
+private/
+.replit
+replit.nix
+.quartz/
+quartz/cli/tui/dist/
+.turbo/
+
+# notes-site
+examples/.venv/
+examples/**/build/
+__pycache__/
+examples/**/build-*/
+examples/**/*.so
+examples/**/*.dylib
+examples/**/*.a
+examples/**/*.o
+*.dSYM/
+
+# 本机 Claude Code 设置
+.claude/
