@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-green { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-sub { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .note { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .good { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .bad { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .muted { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .mono-sm { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .mono-blue { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e40af; }
+      .mono-orange { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .note-orange { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .cell { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; }
+      .cell-hl { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.4; }
+      .cell-g { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .cell-o { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .cell-e { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 2; }
+      .pill-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; }
+      .div { stroke: #e2e8f0; stroke-width: 1; }
+      .arr-o { stroke: #ea580c; stroke-width: 1.5; fill: none; marker-end: url(#ao); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.4; fill: none; marker-end: url(#ag); }
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">连续数组、指针链表与哈希表内存布局对比</text>
+  <text class="sub" x="24" y="48">数据内容相同，物理摆放方式决定了随机访问、插删和冲突处理的代价</text>
+
+  <!-- Column 1: Array -->
+  <rect class="card" x="24" y="66" width="206" height="304" rx="8"/>
+  <text class="h-blue" x="38" y="88">1. 连续数组（Array）</text>
+  <text class="note" x="38" y="105">元素紧挨存放，按首地址算偏移</text>
+
+  <text class="mono-sm" x="36" y="143">[0]</text>
+  <rect class="cell" x="62" y="124" width="96" height="30"/>
+  <text class="mono" x="110" y="143" text-anchor="middle">val = 12</text>
+  <text class="mono-sm" x="166" y="143">0x100</text>
+
+  <text class="mono-sm" x="36" y="173">[1]</text>
+  <rect class="cell" x="62" y="154" width="96" height="30"/>
+  <text class="mono" x="110" y="173" text-anchor="middle">val = 45</text>
+  <text class="mono-sm" x="166" y="173">0x108</text>
+
+  <text class="mono-blue" x="36" y="203">[2]</text>
+  <rect class="cell-hl" x="62" y="184" width="96" height="30"/>
+  <text class="mono-blue" x="110" y="203" text-anchor="middle">val = 78</text>
+  <text class="mono-blue" x="166" y="203">0x110</text>
+
+  <text class="mono-sm" x="36" y="233">[3]</text>
+  <rect class="cell" x="62" y="214" width="96" height="30"/>
+  <text class="mono" x="110" y="233" text-anchor="middle">val = 91</text>
+  <text class="mono-sm" x="166" y="233">0x118</text>
+
+  <rect class="pill-blue" x="36" y="260" width="182" height="26" rx="5"/>
+  <text class="mono-blue" x="127" y="277" text-anchor="middle">addr[i] = base + i × 8</text>
+
+  <line class="div" x1="36" y1="300" x2="218" y2="300"/>
+  <text class="good" x="38" y="319">随机访问 O(1) · 缓存命中高</text>
+  <text class="bad" x="38" y="338">中间插删 O(n) · 需整体挪位</text>
+  <text class="muted" x="38" y="357">按比例扩容 → 尾部追加均摊 O(1)</text>
+
+  <!-- Column 2: Linked List -->
+  <rect class="card" x="244" y="66" width="210" height="304" rx="8"/>
+  <text class="h-orange" x="258" y="88">2. 指针链表（Linked List）</text>
+  <text class="note" x="258" y="105">节点散落堆内存，靠指针逐跳串联</text>
+
+  <!-- Node A -->
+  <text class="mono-sm" x="258" y="128">0x4A0（头）</text>
+  <rect class="cell-o" x="258" y="134" width="52" height="28" rx="4"/>
+  <rect class="cell" x="310" y="134" width="36" height="28" rx="4"/>
+  <text class="mono" x="284" y="152" text-anchor="middle">12</text>
+  <circle cx="328" cy="148" r="3" fill="#ea580c"/>
+
+  <!-- Node B -->
+  <text class="mono-sm" x="442" y="186" text-anchor="end">0x9F8</text>
+  <rect class="cell-o" x="354" y="192" width="52" height="28" rx="4"/>
+  <rect class="cell" x="406" y="192" width="36" height="28" rx="4"/>
+  <text class="mono" x="380" y="210" text-anchor="middle">45</text>
+  <circle cx="424" cy="206" r="3" fill="#ea580c"/>
+
+  <!-- Node C -->
+  <rect class="cell-o" x="258" y="254" width="52" height="28" rx="4"/>
+  <rect class="cell-e" x="310" y="254" width="44" height="28" rx="4"/>
+  <text class="mono" x="284" y="272" text-anchor="middle">78</text>
+  <text class="mono-sm" x="332" y="272" text-anchor="middle">null</text>
+  <text class="mono-sm" x="362" y="272">0x2C0（尾）</text>
+
+  <!-- Pointer arrows -->
+  <path class="arr-o" d="M 331 148 L 380 148 L 380 190"/>
+  <path class="arr-o" d="M 424 209 L 424 233 L 284 233 L 284 252"/>
+
+  <line class="div" x1="256" y1="300" x2="442" y2="300"/>
+  <text class="good" x="258" y="319">已知位置插删 O(1) · 仅改指针</text>
+  <text class="bad" x="258" y="338">按位查找 O(n) · 易 Cache Miss</text>
+  <text class="muted" x="258" y="357">加哨兵节点可统一空表与头尾逻辑</text>
+
+  <!-- Column 3: Hash Table -->
+  <rect class="card" x="468" y="66" width="228" height="304" rx="8"/>
+  <text class="h-green" x="482" y="88">3. 哈希表（Hash Table）</text>
+  <text class="note" x="482" y="105">按 h(key) % m 算桶号，冲突分两路</text>
+
+  <!-- Separate Chaining -->
+  <text class="h-sub" x="482" y="126">拉链法（Java HashMap）</text>
+
+  <rect class="cell-g" x="482" y="134" width="32" height="21"/>
+  <text class="mono" x="498" y="149" text-anchor="middle">0</text>
+  <path class="arr-g" d="M 514 144 L 534 144"/>
+  <rect class="cell-g" x="536" y="134" width="46" height="21" rx="4"/>
+  <text class="mono" x="559" y="149" text-anchor="middle">k1</text>
+  <path class="arr-o" d="M 582 144 L 602 144"/>
+  <rect class="cell-o" x="604" y="134" width="46" height="21" rx="4"/>
+  <text class="mono-orange" x="627" y="149" text-anchor="middle">k9</text>
+  <text class="note-orange" x="656" y="149">撞桶</text>
+
+  <rect class="cell-e" x="482" y="155" width="32" height="21"/>
+  <text class="mono-sm" x="498" y="170" text-anchor="middle">1</text>
+  <text class="note" x="524" y="170">空桶</text>
+
+  <rect class="cell-g" x="482" y="176" width="32" height="21"/>
+  <text class="mono" x="498" y="191" text-anchor="middle">2</text>
+  <path class="arr-g" d="M 514 186 L 534 186"/>
+  <rect class="cell-g" x="536" y="176" width="46" height="21" rx="4"/>
+  <text class="mono" x="559" y="191" text-anchor="middle">k4</text>
+
+  <!-- Open Addressing -->
+  <text class="h-sub" x="482" y="220">开放寻址（Python dict）</text>
+
+  <text class="mono-sm" x="502" y="236" text-anchor="middle">0</text>
+  <text class="mono-sm" x="542" y="236" text-anchor="middle">1</text>
+  <text class="mono-sm" x="582" y="236" text-anchor="middle">2</text>
+  <text class="mono-sm" x="622" y="236" text-anchor="middle">3</text>
+  <text class="mono-sm" x="662" y="236" text-anchor="middle">4</text>
+
+  <rect class="cell-g" x="482" y="241" width="40" height="25"/>
+  <text class="mono" x="502" y="258" text-anchor="middle">k1</text>
+  <rect class="cell-o" x="522" y="241" width="40" height="25"/>
+  <text class="mono-orange" x="542" y="258" text-anchor="middle">k9</text>
+  <rect class="cell-e" x="562" y="241" width="40" height="25"/>
+  <text class="note" x="582" y="258" text-anchor="middle">空</text>
+  <rect class="cell-g" x="602" y="241" width="40" height="25"/>
+  <text class="mono" x="622" y="258" text-anchor="middle">k4</text>
+  <rect class="cell-e" x="642" y="241" width="40" height="25"/>
+  <text class="note" x="662" y="258" text-anchor="middle">空</text>
+
+  <path class="arr-o" d="M 502 267 Q 522 287 541 268"/>
+  <text class="note-orange" x="552" y="286">k9 撞 0 槽 → 顺移落 1 槽</text>
+
+  <line class="div" x1="480" y1="300" x2="684" y2="300"/>
+  <text class="good" x="482" y="319">期望查找 O(1) · 控制负载因子 α</text>
+  <text class="bad" x="482" y="338">元素无序 · 不支持范围与前驱查</text>
+  <text class="muted" x="482" y="357">超阈值（如 0.75）翻倍扩容 Rehash</text>
+</svg>

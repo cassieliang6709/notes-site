@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #64748b; }
+      .panel-slow { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-good { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .panel-fast { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+      .ph-slow { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .ph-good { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .ph-fast { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .psub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .axis { stroke: #94a3b8; stroke-width: 1.1; }
+      .guide { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 3; }
+      .curve { fill: none; stroke: #334155; stroke-width: 2.2; stroke-linecap: round; }
+      .step-slow { fill: none; stroke: #2563eb; stroke-width: 1.8; marker-end: url(#arr-b); }
+      .step-good { fill: none; stroke: #16a34a; stroke-width: 1.9; marker-end: url(#arr-g); }
+      .step-fast { fill: none; stroke: #dc2626; stroke-width: 1.9; marker-end: url(#arr-r); }
+      .step-fast-out { fill: none; stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 4 3; marker-end: url(#arr-r); }
+      .axis-t { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .pill-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .pill-bg-g { fill: #ffffff; stroke: #86efac; stroke-width: 1; }
+      .pill-bg-r { fill: #ffffff; stroke: #fca5a5; stroke-width: 1; }
+      .pill-t { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .pill-tg { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .pill-tr { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .cap { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .foot-bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .foot-t { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .foot-m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+    </style>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5L8 5L0 8.5Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5L8 5L0 8.5Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5L8 5L0 8.5Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="355" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="30">损失曲面梯度下降：学习率过小、适中与过大对比</text>
+  <text class="sub" x="24" y="48">同一二次损失曲线 L(w)，从左侧出发沿负梯度方向迭代更新参数 w</text>
+
+  <!-- ==================== PANEL 1: SLOW (x=24..238, cx=131) ==================== -->
+  <rect class="panel-slow" x="24" y="64" width="214" height="234" rx="8"/>
+  <text class="ph-slow" x="131" y="86" text-anchor="middle">学习率过小</text>
+  <text class="psub" x="131" y="102" text-anchor="middle">η 远小于 2 / λ_max</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="46" y1="252" x2="218" y2="252"/>
+  <line class="axis" x1="46" y1="120" x2="46" y2="252"/>
+  <line class="guide" x1="131" y1="238" x2="131" y2="252"/>
+  <text class="axis-t" x="48" y="116">L(w)</text>
+  <text class="axis-t" x="220" y="256">w</text>
+  <text class="axis-t" x="131" y="266" text-anchor="middle">w*</text>
+
+  <!-- Parabola -->
+  <path class="curve" d="M 57 134 Q 131 342 205 134"/>
+
+  <!-- Small steps along left wall -->
+  <path class="step-slow" d="M 65 153 L 69 164"/>
+  <path class="step-slow" d="M 73 172 L 77 182"/>
+  <path class="step-slow" d="M 81 189 L 85 196"/>
+  <path class="step-slow" d="M 88 202 L 91 207"/>
+
+  <circle cx="63" cy="150.1" r="4" fill="#2563eb"/>
+  <circle cx="71" cy="169.6" r="3.2" fill="#2563eb"/>
+  <circle cx="79" cy="186.6" r="3.2" fill="#2563eb"/>
+  <circle cx="86" cy="199.5" r="3.2" fill="#2563eb"/>
+  <circle cx="93" cy="210.6" r="3.8" fill="#1d4ed8"/>
+
+  <!-- Labels cleanly inside bowl -->
+  <rect class="pill-bg" x="80" y="137" width="38" height="20" rx="4"/>
+  <text class="pill-t" x="99" y="151" text-anchor="middle">起点</text>
+
+  <rect class="pill-bg" x="102" y="175" width="64" height="22" rx="4"/>
+  <text class="pill-t" x="134" y="190" text-anchor="middle">挪动极慢</text>
+
+  <text class="cap" x="131" y="286" text-anchor="middle">步子太小，迭代千次难到谷底</text>
+
+  <!-- ==================== PANEL 2: GOOD (x=253..467, cx=360) ==================== -->
+  <rect class="panel-good" x="253" y="64" width="214" height="234" rx="8"/>
+  <text class="ph-good" x="360" y="86" text-anchor="middle">学习率适中</text>
+  <text class="psub" x="360" y="102" text-anchor="middle">示例 lr = 0.01</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="275" y1="252" x2="447" y2="252"/>
+  <line class="axis" x1="275" y1="120" x2="275" y2="252"/>
+  <line class="guide" x1="360" y1="238" x2="360" y2="252"/>
+  <text class="axis-t" x="277" y="116">L(w)</text>
+  <text class="axis-t" x="449" y="256">w</text>
+  <text class="axis-t" x="360" y="266" text-anchor="middle">w*</text>
+
+  <!-- Parabola -->
+  <path class="curve" d="M 286 134 Q 360 342 434 134"/>
+
+  <!-- Smooth steps -->
+  <path class="step-good" d="M 295 154 Q 312 176 318 202"/>
+  <path class="step-good" d="M 323 210 Q 334 218 339 227"/>
+  <path class="step-good" d="M 345 233 Q 352 235 356 237"/>
+
+  <circle cx="292" cy="150.1" r="4" fill="#16a34a"/>
+  <circle cx="320" cy="207.6" r="3.5" fill="#16a34a"/>
+  <circle cx="342" cy="231.8" r="3.5" fill="#16a34a"/>
+  <circle cx="360" cy="238" r="4.5" fill="#15803d"/>
+
+  <!-- Labels cleanly inside bowl -->
+  <rect class="pill-bg-g" x="309" y="137" width="38" height="20" rx="4"/>
+  <text class="pill-tg" x="328" y="151" text-anchor="middle">起点</text>
+
+  <rect class="pill-bg-g" x="331" y="175" width="64" height="22" rx="4"/>
+  <text class="pill-tg" x="363" y="190" text-anchor="middle">稳步收敛</text>
+  <line x1="363" y1="197" x2="361" y2="231" stroke="#16a34a" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <text class="cap" x="360" y="286" text-anchor="middle">沿负梯度平顺落入极小值</text>
+
+  <!-- ==================== PANEL 3: TOO LARGE (x=482..696, cx=589) ==================== -->
+  <rect class="panel-fast" x="482" y="64" width="214" height="234" rx="8"/>
+  <text class="ph-fast" x="589" y="86" text-anchor="middle">学习率过大</text>
+  <text class="psub" x="589" y="102" text-anchor="middle">示例 lr = 0.05 &gt; 0.03</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="504" y1="252" x2="676" y2="252"/>
+  <line class="axis" x1="504" y1="120" x2="504" y2="252"/>
+  <line class="guide" x1="589" y1="238" x2="589" y2="252"/>
+  <text class="axis-t" x="506" y="116">L(w)</text>
+  <text class="axis-t" x="678" y="256">w</text>
+  <text class="axis-t" x="589" y="266" text-anchor="middle">w*</text>
+
+  <!-- Parabola -->
+  <path class="curve" d="M 515 134 Q 589 342 663 134"/>
+
+  <!-- Diverging bounces -->
+  <path class="step-fast" d="M 571 227 L 620 214.5"/>
+  <path class="step-fast" d="M 621 211.5 L 542 188"/>
+  <path class="step-fast" d="M 541 184.5 L 650 156.5"/>
+  <path class="step-fast-out" d="M 651 153 L 535 129"/>
+
+  <circle cx="567" cy="228.8" r="4" fill="#dc2626"/>
+  <circle cx="625" cy="213.4" r="3.5" fill="#dc2626"/>
+  <circle cx="537" cy="186.6" r="3.5" fill="#dc2626"/>
+  <circle cx="655" cy="155.2" r="4" fill="#b91c1c"/>
+
+  <!-- Label cleanly above outgoing arrow -->
+  <rect class="pill-bg-r" x="558" y="110" width="62" height="20" rx="4"/>
+  <text class="pill-tr" x="589" y="124" text-anchor="middle">越弹越高</text>
+
+  <text class="cap" x="589" y="286" text-anchor="middle">跨过谷底震荡放大，损失发散</text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <rect class="foot-bg" x="24" y="310" width="672" height="32" rx="6"/>
+  <text class="foot-t" x="360" y="330" text-anchor="middle">
+    更新规则：<tspan class="foot-m">w ← w - η · (∂L/∂w)</tspan>   ｜   二次曲面收敛上界：<tspan class="foot-m">η &lt; 2 / λ_max</tspan>（本文约 <tspan class="foot-m">0.03</tspan>，取 <tspan class="foot-m">0.05</tspan> 每步放大约 7 倍）
+  </text>
+</svg>

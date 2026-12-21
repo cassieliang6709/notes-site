@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .head { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .lab { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .fh { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .row { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; white-space: pre; }
+      .par { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2563eb; }
+      .green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .red { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .gframe { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; }
+      .lframe { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="719" height="383" rx="10"/>
+  <text class="title" x="24" y="30">环境图：新帧的父帧取自函数被定义时所在的帧</text>
+  <line x1="360" y1="46" x2="360" y2="366" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="head" x="24" y="64">词法作用域：f 读到 x = 1</text>
+  <text class="sub" x="24" y="82">全局 x = 1；g() 里局部 x = 2，再调用 f()</text>
+  <rect class="gframe" x="32" y="94" width="312" height="90" rx="6"/>
+  <text class="fh" x="44" y="112">Global frame</text>
+  <text class="row" x="44" y="132">x   1</text>
+  <text class="row" x="44" y="150">f   → func f() [parent=Global]</text>
+  <text class="row" x="44" y="168">g   → func g() [parent=Global]</text>
+  <rect class="lframe" x="32" y="238" width="150" height="62" rx="6"/>
+  <text class="fh" x="42" y="256">g1: g</text>
+  <text class="par" x="42" y="272">[parent=Global]</text>
+  <text class="row" x="42" y="290">x   2</text>
+  <rect class="lframe" x="194" y="238" width="150" height="62" rx="6"/>
+  <text class="fh" x="204" y="256">f1: f</text>
+  <text class="par" x="204" y="272">[parent=Global]</text>
+  <text class="row" x="204" y="290">Return value  1</text>
+  <line x1="107" y1="238" x2="107" y2="187" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+  <line x1="269" y1="238" x2="269" y2="187" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text class="par" x="114" y="218">父帧</text>
+  <text class="par" x="276" y="218">父帧</text>
+  <path d="M269 302 V316 H107 V304" fill="none" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <text class="red" x="188" y="334" text-anchor="middle">f 由 g 调用，f1 却不查 g1</text>
+  <text class="green" x="188" y="354" text-anchor="middle">f1 没有 x → Global 有 x，值为 1</text>
+  <text class="head" x="384" y="64">调用 sum_squares(3, 4)</text>
+  <text class="sub" x="384" y="82">执行到第一次 square 返回的那一刻</text>
+  <rect class="gframe" x="376" y="94" width="312" height="72" rx="6"/>
+  <text class="fh" x="388" y="112">Global frame</text>
+  <text class="row" x="388" y="132">square      → func square(x)</text>
+  <text class="row" x="388" y="150">sum_squares → func sum_squares(x, y)</text>
+  <rect class="lframe" x="376" y="224" width="150" height="76" rx="6"/>
+  <text class="fh" x="386" y="242">f1: sum_squares</text>
+  <text class="par" x="386" y="258">[parent=Global]</text>
+  <text class="row" x="386" y="276">x   3</text>
+  <text class="row" x="386" y="292">y   4</text>
+  <rect class="lframe" x="538" y="224" width="150" height="76" rx="6"/>
+  <text class="fh" x="548" y="242">f2: square</text>
+  <text class="par" x="548" y="258">[parent=Global]</text>
+  <text class="row" x="548" y="276">x   3</text>
+  <text class="row" x="548" y="292">Return value  9</text>
+  <line x1="451" y1="224" x2="451" y2="169" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+  <line x1="613" y1="224" x2="613" y2="169" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text class="par" x="458" y="200">父帧</text>
+  <text class="par" x="620" y="200">父帧</text>
+  <text class="red" x="384" y="326">f2 的父帧是 Global，不是调用它的 f1</text>
+  <text class="green" x="384" y="346">square(y) 另开 f3：x 为 4，返回 16</text>
+</svg>

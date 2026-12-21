@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-bn { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .panel-ln { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .h-bn { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-ln { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .axis-lbl { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .cell { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .cell-bn { fill: #bfdbfe; stroke: #2563eb; stroke-width: 1.2; }
+      .cell-ln { fill: #fed7aa; stroke: #ea580c; stroke-width: 1.2; }
+      .grp-bn { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 4 2; }
+      .grp-ln { fill: none; stroke: #ea580c; stroke-width: 2; stroke-dasharray: 4 2; }
+      .cell-txt { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .cell-txt-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e3a8a; }
+      .cell-txt-o { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9a3412; }
+      .stat-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .stat-o { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .stat-m { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .note { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="369" rx="10"/>
+  <text class="title" x="24" y="28">BatchNorm 沿批次归一化 vs LayerNorm 沿单样本特征归一化</text>
+  <text class="sub" x="24" y="46">4 条样本 × 4 个特征的激活矩阵（B = 4, C = 4）：两者求均值和方差的方向正好垂直</text>
+
+  <!-- LEFT PANEL: BatchNorm -->
+  <rect class="panel-bn" x="24" y="62" width="328" height="288" rx="8"/>
+  <text class="h-bn" x="40" y="86">BatchNorm：按特征列跨样本统计</text>
+
+  <!-- Col headers -->
+  <text class="axis-lbl" x="114" y="110" text-anchor="middle">特征 1</text>
+  <text class="axis-lbl" x="164" y="110" text-anchor="middle">特征 2</text>
+  <text class="axis-lbl" x="214" y="110" text-anchor="middle">特征 3</text>
+  <text class="axis-lbl" x="264" y="110" text-anchor="middle">特征 4</text>
+
+  <!-- Row labels -->
+  <text class="axis-lbl" x="82" y="138" text-anchor="end">样本 1</text>
+  <text class="axis-lbl" x="82" y="172" text-anchor="end">样本 2</text>
+  <text class="axis-lbl" x="82" y="206" text-anchor="end">样本 3</text>
+  <text class="axis-lbl" x="82" y="240" text-anchor="end">样本 4</text>
+
+  <!-- Highlight Column 1 -->
+  <rect class="grp-bn" x="88" y="116" width="52" height="138" rx="6"/>
+
+  <!-- Row 1 -->
+  <rect class="cell-bn" x="92" y="120" width="44" height="28" rx="4"/><text class="cell-txt-b" x="114" y="138" text-anchor="middle">x1,1</text>
+  <rect class="cell" x="142" y="120" width="44" height="28" rx="4"/><text class="cell-txt" x="164" y="138" text-anchor="middle">x1,2</text>
+  <rect class="cell" x="192" y="120" width="44" height="28" rx="4"/><text class="cell-txt" x="214" y="138" text-anchor="middle">x1,3</text>
+  <rect class="cell" x="242" y="120" width="44" height="28" rx="4"/><text class="cell-txt" x="264" y="138" text-anchor="middle">x1,4</text>
+
+  <!-- Row 2 -->
+  <rect class="cell-bn" x="92" y="154" width="44" height="28" rx="4"/><text class="cell-txt-b" x="114" y="172" text-anchor="middle">x2,1</text>
+  <rect class="cell" x="142" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="164" y="172" text-anchor="middle">x2,2</text>
+  <rect class="cell" x="192" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="214" y="172" text-anchor="middle">x2,3</text>
+  <rect class="cell" x="242" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="264" y="172" text-anchor="middle">x2,4</text>
+
+  <!-- Row 3 -->
+  <rect class="cell-bn" x="92" y="188" width="44" height="28" rx="4"/><text class="cell-txt-b" x="114" y="206" text-anchor="middle">x3,1</text>
+  <rect class="cell" x="142" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="164" y="206" text-anchor="middle">x3,2</text>
+  <rect class="cell" x="192" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="214" y="206" text-anchor="middle">x3,3</text>
+  <rect class="cell" x="242" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="264" y="206" text-anchor="middle">x3,4</text>
+
+  <!-- Row 4 -->
+  <rect class="cell-bn" x="92" y="222" width="44" height="28" rx="4"/><text class="cell-txt-b" x="114" y="240" text-anchor="middle">x4,1</text>
+  <rect class="cell" x="142" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="164" y="240" text-anchor="middle">x4,2</text>
+  <rect class="cell" x="192" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="214" y="240" text-anchor="middle">x4,3</text>
+  <rect class="cell" x="242" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="264" y="240" text-anchor="middle">x4,4</text>
+
+  <!-- Per-column stats -->
+  <text class="stat-b" x="114" y="272" text-anchor="middle">μ1, σ1</text>
+  <text class="stat-m" x="164" y="272" text-anchor="middle">μ2, σ2</text>
+  <text class="stat-m" x="214" y="272" text-anchor="middle">μ3, σ3</text>
+  <text class="stat-m" x="264" y="272" text-anchor="middle">μ4, σ4</text>
+
+  <text class="note" x="40" y="298">• 依赖同批其他样本，batch 太小时统计噪声大</text>
+  <text class="note" x="40" y="318">• 推理时切换用训练期累积的滑动平均统计量</text>
+  <text class="note" x="40" y="338">• 图像 CNN 主流选择（按通道跨批与像素算）</text>
+
+  <!-- RIGHT PANEL: LayerNorm -->
+  <rect class="panel-ln" x="368" y="62" width="328" height="288" rx="8"/>
+  <text class="h-ln" x="384" y="86">LayerNorm：单样本内跨特征统计</text>
+
+  <!-- Col headers -->
+  <text class="axis-lbl" x="454" y="110" text-anchor="middle">特征 1</text>
+  <text class="axis-lbl" x="504" y="110" text-anchor="middle">特征 2</text>
+  <text class="axis-lbl" x="554" y="110" text-anchor="middle">特征 3</text>
+  <text class="axis-lbl" x="604" y="110" text-anchor="middle">特征 4</text>
+
+  <!-- Row labels -->
+  <text class="axis-lbl" x="422" y="138" text-anchor="end">样本 1</text>
+  <text class="axis-lbl" x="422" y="172" text-anchor="end">样本 2</text>
+  <text class="axis-lbl" x="422" y="206" text-anchor="end">样本 3</text>
+  <text class="axis-lbl" x="422" y="240" text-anchor="end">样本 4</text>
+
+  <!-- Highlight Row 1 -->
+  <rect class="grp-ln" x="428" y="116" width="202" height="36" rx="6"/>
+
+  <!-- Row 1 -->
+  <rect class="cell-ln" x="432" y="120" width="44" height="28" rx="4"/><text class="cell-txt-o" x="454" y="138" text-anchor="middle">x1,1</text>
+  <rect class="cell-ln" x="482" y="120" width="44" height="28" rx="4"/><text class="cell-txt-o" x="504" y="138" text-anchor="middle">x1,2</text>
+  <rect class="cell-ln" x="532" y="120" width="44" height="28" rx="4"/><text class="cell-txt-o" x="554" y="138" text-anchor="middle">x1,3</text>
+  <rect class="cell-ln" x="582" y="120" width="44" height="28" rx="4"/><text class="cell-txt-o" x="604" y="138" text-anchor="middle">x1,4</text>
+  <text class="stat-o" x="639" y="138">μ1, σ1</text>
+
+  <!-- Row 2 -->
+  <rect class="cell" x="432" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="454" y="172" text-anchor="middle">x2,1</text>
+  <rect class="cell" x="482" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="504" y="172" text-anchor="middle">x2,2</text>
+  <rect class="cell" x="532" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="554" y="172" text-anchor="middle">x2,3</text>
+  <rect class="cell" x="582" y="154" width="44" height="28" rx="4"/><text class="cell-txt" x="604" y="172" text-anchor="middle">x2,4</text>
+  <text class="stat-m" x="639" y="172">μ2, σ2</text>
+
+  <!-- Row 3 -->
+  <rect class="cell" x="432" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="454" y="206" text-anchor="middle">x3,1</text>
+  <rect class="cell" x="482" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="504" y="206" text-anchor="middle">x3,2</text>
+  <rect class="cell" x="532" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="554" y="206" text-anchor="middle">x3,3</text>
+  <rect class="cell" x="582" y="188" width="44" height="28" rx="4"/><text class="cell-txt" x="604" y="206" text-anchor="middle">x3,4</text>
+  <text class="stat-m" x="639" y="206">μ3, σ3</text>
+
+  <!-- Row 4 -->
+  <rect class="cell" x="432" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="454" y="240" text-anchor="middle">x4,1</text>
+  <rect class="cell" x="482" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="504" y="240" text-anchor="middle">x4,2</text>
+  <rect class="cell" x="532" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="554" y="240" text-anchor="middle">x4,3</text>
+  <rect class="cell" x="582" y="222" width="44" height="28" rx="4"/><text class="cell-txt" x="604" y="240" text-anchor="middle">x4,4</text>
+  <text class="stat-m" x="639" y="240">μ4, σ4</text>
+
+  <text class="stat-o" x="529" y="272" text-anchor="middle">每条样本各算各的均值与方差</text>
+
+  <text class="note" x="384" y="298">• 不看同批其他样本，batch = 1 也能照常计算</text>
+  <text class="note" x="384" y="318">• 训练和推理逻辑完全一致，无需维护滑动平均</text>
+  <text class="note" x="384" y="338">• 天然适配变长序列，RNN 与 Transformer 标配</text>
+</svg>

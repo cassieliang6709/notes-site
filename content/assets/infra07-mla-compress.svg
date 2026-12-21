@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .h-slate { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-sm { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .mono-w { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .bar-bg { fill: #e2e8f0; }
+      .bar-red { fill: #ef4444; }
+      .bar-orange { fill: #f97316; }
+      .bar-blue { fill: #2563eb; }
+      .bar-green { fill: #16a34a; }
+      .box-white { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .box-cache { fill: #ffffff; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .box-latent { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .box-rope { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .box-up { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .pill-blue { fill: #2563eb; }
+      .pill-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .arr { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#a1); }
+      .arr-dash { stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; marker-end: url(#a2); }
+    </style>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">MHA / GQA / MLA 单 token KV 缓存对比与低秩联合压缩路径</text>
+  <text class="sub" x="24" y="48">以 DeepSeek-V3 规格（61 层 · 128 头 · head_dim=128 · BF16）计算单层宽度与 128K 显存占用</text>
+
+  <!-- LEFT PANEL: Bar Chart Comparison -->
+  <rect class="panel" x="24" y="64" width="318" height="302" rx="8"/>
+  <text class="h-slate" x="40" y="88">单层单 token KV 缓存维度对比</text>
+
+  <!-- Row 1: MHA -->
+  <text class="lbl" x="40" y="116">MHA（128 个 KV 头）</text>
+  <text class="mono" x="326" y="116" text-anchor="end">32,768 维/层</text>
+  <rect class="bar-bg" x="40" y="124" width="286" height="22" rx="4"/>
+  <rect class="bar-red" x="40" y="124" width="286" height="22" rx="4"/>
+  <text class="mono-w" x="183" y="139" text-anchor="middle">64 KiB/层 · 128K 上下文需 488.0 GiB</text>
+
+  <!-- Row 2: GQA -->
+  <text class="lbl" x="40" y="172">GQA（8 个 KV 头，16:1 分组）</text>
+  <text class="mono" x="326" y="172" text-anchor="end">2,048 维/层</text>
+  <rect class="bar-bg" x="40" y="180" width="286" height="22" rx="4"/>
+  <rect class="bar-orange" x="40" y="180" width="22" height="22" rx="4"/>
+  <rect class="pill" x="70" y="182" width="248" height="18" rx="4"/>
+  <text class="mono-sm" x="194" y="195" text-anchor="middle">4 KiB/层 · 128K 需 30.5 GiB（省 93.8%）</text>
+
+  <!-- Row 3: MLA -->
+  <text class="lbl" x="40" y="228">MLA（512 维潜向量 + 64 维 RoPE）</text>
+  <text class="mono" x="326" y="228" text-anchor="end">576 维/层</text>
+  <rect class="bar-bg" x="40" y="236" width="286" height="22" rx="4"/>
+  <rect class="bar-blue" x="40" y="236" width="7" height="22" rx="2"/>
+  <rect class="bar-green" x="47" y="236" width="3" height="22" rx="1"/>
+  <rect class="pill" x="58" y="238" width="260" height="18" rx="4"/>
+  <text class="mono-sm" x="188" y="251" text-anchor="middle">1.13 KiB/层 · 128K 仅 8.58 GiB</text>
+
+  <!-- Summary Card inside Left Panel -->
+  <rect class="box-white" x="40" y="276" width="286" height="76" rx="6"/>
+  <rect class="pill-blue" x="52" y="286" width="128" height="20" rx="10"/>
+  <text class="pill-txt" x="116" y="300" text-anchor="middle">相对 MHA 压缩 56.9×</text>
+  <text class="mono-sm" x="188" y="300">比 8 头 GQA 再省 71.9%</text>
+  <text class="body" x="52" y="325">• 缓存体积等价于仅 2.25 个 KV 头</text>
+  <text class="body" x="52" y="342">• 每个头仍保留独立升维权重，共 128 头</text>
+
+  <!-- RIGHT PANEL: MLA Compression Dataflow -->
+  <rect class="panel-blue" x="356" y="64" width="340" height="302" rx="8"/>
+  <text class="h-blue" x="372" y="88">MLA 低秩联合压缩与缓存写入路径</text>
+
+  <!-- Input hidden state -->
+  <rect class="box-white" x="372" y="100" width="308" height="36" rx="6"/>
+  <text class="lbl" x="526" y="116" text-anchor="middle">当前词隐藏状态 h_t</text>
+  <text class="mono-sm" x="526" y="131" text-anchor="middle">[1 × 7168]</text>
+
+  <!-- Branch arrows from h_t -->
+  <path class="arr" d="M 455 136 L 455 198"/>
+  <path class="arr" d="M 605 136 L 605 198"/>
+
+  <!-- Pills on branch arrows -->
+  <rect class="pill" x="380" y="144" width="150" height="20" rx="10"/>
+  <text class="mono-sm" x="455" y="158" text-anchor="middle">W_DKV + RMSNorm</text>
+
+  <rect class="pill" x="545" y="144" width="120" height="20" rx="10"/>
+  <text class="mono-sm" x="605" y="158" text-anchor="middle">W_KR + RoPE</text>
+
+  <!-- Cache Dashed Region -->
+  <rect class="box-cache" x="372" y="182" width="308" height="84" rx="7"/>
+  <rect class="pill" x="434" y="172" width="184" height="19" rx="9"/>
+  <text class="mono-sm" x="526" y="185" text-anchor="middle">实际写入 KV 缓存：576 维/层</text>
+
+  <!-- Latent box -->
+  <rect class="box-latent" x="384" y="200" width="144" height="56" rx="6"/>
+  <text class="lbl" x="456" y="219" text-anchor="middle">联合潜向量 c_t^KV</text>
+  <text class="mono-sm" x="456" y="236" text-anchor="middle">[1 × 512]</text>
+  <text class="body" x="456" y="250" text-anchor="middle">无 RoPE · 全头共享</text>
+
+  <!-- RoPE key box -->
+  <rect class="box-rope" x="542" y="200" width="126" height="56" rx="6"/>
+  <text class="lbl" x="605" y="219" text-anchor="middle">解耦键向量 k_t^R</text>
+  <text class="mono-sm" x="605" y="236" text-anchor="middle">[1 × 64]</text>
+  <text class="body" x="605" y="250" text-anchor="middle">带位置 · 全头共享</text>
+
+  <!-- Downward dashed arrow to Up-projection -->
+  <path class="arr-dash" d="M 456 266 L 456 302"/>
+  <rect class="pill" x="382" y="274" width="148" height="18" rx="9"/>
+  <text class="body" x="456" y="287" text-anchor="middle">仅 Prefill 显式升维</text>
+
+  <!-- Up-projection box -->
+  <rect class="box-up" x="372" y="306" width="308" height="48" rx="6"/>
+  <text class="lbl" x="526" y="324" text-anchor="middle">每头独立升维矩阵 W_UK^(h) / W_UV^(h)</text>
+  <text class="body" x="526" y="343" text-anchor="middle">128 头各自还原 128 维 K/V；Decode 期经矩阵吸收跳过</text>
+</svg>

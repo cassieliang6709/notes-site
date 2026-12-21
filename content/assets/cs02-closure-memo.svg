@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .head { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .fh { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; white-space: pre; }
+      .row { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; white-space: pre; }
+      .par { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2563eb; }
+      .nd { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .orange { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .gframe { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; }
+      .lframe { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#2563eb"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="719" height="395" rx="10"/>
+  <text class="title" x="24" y="30">闭包带着定义时的帧；记忆化把重复子问题剪掉</text>
+  <text class="head" x="24" y="52">闭包：add3 = make_adder(3)，再调用 add3(4)</text>
+  <rect class="gframe" x="24" y="62" width="200" height="80" rx="6"/>
+  <text class="fh" x="34" y="80">Global frame</text>
+  <text class="row" x="34" y="100">add3 → func adder(k)</text>
+  <text class="par" x="34" y="118">[parent=f1]</text>
+  <rect class="lframe" x="262" y="62" width="190" height="80" rx="6"/>
+  <text class="fh" x="272" y="80">f1: make_adder</text>
+  <text class="par" x="272" y="96">[parent=Global]</text>
+  <text class="row" x="272" y="114">n   3</text>
+  <text class="row" x="272" y="130">adder → func adder(k)</text>
+  <rect class="lframe" x="494" y="62" width="202" height="80" rx="6"/>
+  <text class="fh" x="504" y="80">f2: add3(4)</text>
+  <text class="par" x="504" y="96">[parent=f1]</text>
+  <text class="row" x="504" y="114">k   4</text>
+  <text class="row" x="504" y="130">Return value  7</text>
+  <line x1="494" y1="102" x2="455" y2="102" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text class="par" x="475" y="92" text-anchor="middle">父帧</text>
+  <line x1="224" y1="102" x2="259" y2="102" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ab)"/>
+  <text class="green" x="24" y="164">f2 找 n：f2 没有 → 父帧 f1 有，值为 3</text>
+  <text class="sub" x="24" y="182">make_adder 早已返回，f1 因被 adder 函数对象引用而保留</text>
+  <line x1="24" y1="192" x2="696" y2="192" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="head" x="24" y="212">fib(5) 的调用树：左边每个子问题都重算，右边算过的直接查表</text>
+
+  <line x1="66.0" y1="325" x2="46.0" y2="334" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="66.0" y1="325" x2="86.0" y2="334" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="96.0" y1="298" x2="66.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="96.0" y1="298" x2="126.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="186.0" y1="298" x2="166.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="186.0" y1="298" x2="206.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="141.0" y1="271" x2="96.0" y2="280" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="141.0" y1="271" x2="186.0" y2="280" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="266.0" y1="298" x2="246.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="266.0" y1="298" x2="286.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="296.0" y1="271" x2="266.0" y2="280" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="296.0" y1="271" x2="326.0" y2="280" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="218.5" y1="244" x2="141.0" y2="253" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="218.5" y1="244" x2="296.0" y2="253" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="30.0" y="334" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="46.0" y="347" text-anchor="middle">f1</text>
+  <rect x="70.0" y="334" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="86.0" y="347" text-anchor="middle">f0</text>
+  <rect x="50.0" y="307" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="66.0" y="320" text-anchor="middle">f2</text>
+  <rect x="110.0" y="307" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="126.0" y="320" text-anchor="middle">f1</text>
+  <rect x="80.0" y="280" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="96.0" y="293" text-anchor="middle">f3</text>
+  <rect x="150.0" y="307" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="166.0" y="320" text-anchor="middle">f1</text>
+  <rect x="190.0" y="307" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="206.0" y="320" text-anchor="middle">f0</text>
+  <rect x="170.0" y="280" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="186.0" y="293" text-anchor="middle">f2</text>
+  <rect x="125.0" y="253" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="141.0" y="266" text-anchor="middle">f4</text>
+  <rect x="230.0" y="307" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="246.0" y="320" text-anchor="middle">f1</text>
+  <rect x="270.0" y="307" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="286.0" y="320" text-anchor="middle">f0</text>
+  <rect x="250.0" y="280" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="266.0" y="293" text-anchor="middle">f2</text>
+  <rect x="310.0" y="280" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="326.0" y="293" text-anchor="middle">f1</text>
+  <rect x="280.0" y="253" width="32" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="nd" x="296.0" y="266" text-anchor="middle">f3</text>
+  <rect x="202.5" y="226" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="218.5" y="239" text-anchor="middle">f5</text>
+  <line x1="474.0" y1="325" x2="454.0" y2="334" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="474.0" y1="325" x2="494.0" y2="334" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="504.0" y1="298" x2="474.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="504.0" y1="298" x2="534.0" y2="307" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="539.0" y1="271" x2="504.0" y2="280" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="539.0" y1="271" x2="574.0" y2="280" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="576.5" y1="244" x2="539.0" y2="253" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="576.5" y1="244" x2="614.0" y2="253" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="438.0" y="334" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="454.0" y="347" text-anchor="middle">f1</text>
+  <rect x="478.0" y="334" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="494.0" y="347" text-anchor="middle">f0</text>
+  <rect x="458.0" y="307" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="474.0" y="320" text-anchor="middle">f2</text>
+  <rect x="518.0" y="307" width="32" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text class="nd" x="534.0" y="320" text-anchor="middle">f1</text>
+  <rect x="488.0" y="280" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="504.0" y="293" text-anchor="middle">f3</text>
+  <rect x="558.0" y="280" width="32" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text class="nd" x="574.0" y="293" text-anchor="middle">f2</text>
+  <rect x="523.0" y="253" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="539.0" y="266" text-anchor="middle">f4</text>
+  <rect x="598.0" y="253" width="32" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text class="nd" x="614.0" y="266" text-anchor="middle">f3</text>
+  <rect x="560.5" y="226" width="32" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text class="nd" x="576.5" y="239" text-anchor="middle">f5</text>
+  <line x1="360" y1="198" x2="360" y2="380" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="orange" x="186" y="368" text-anchor="middle">15 次调用，只有 6 个不同的子问题</text>
+  <text class="sub" x="186" y="386" text-anchor="middle">橙色是重复计算；fib(25) 要调用 242785 次</text>
+  <text class="green" x="534" y="368" text-anchor="middle">6 次计算 + 3 次直接查表</text>
+  <text class="sub" x="534" y="386" text-anchor="middle">绿色是缓存命中，不再展开；fib(25) 只调用 26 次</text>
+</svg>

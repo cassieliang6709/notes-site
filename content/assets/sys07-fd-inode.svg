@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 394" width="720" height="394">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .row-muted { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+      .row-blue { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .row-orange { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .box-blue { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.2; }
+      .box-orange { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.2; }
+      .box-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.2; }
+      .box-disk { fill: #ffffff; stroke: #64748b; stroke-width: 1.2; }
+      .txt { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-sm { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .txt-m { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .txt-blue { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .txt-orange { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .txt-green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .arr-b { stroke: #2563eb; stroke-width: 1.6; fill: none; marker-end: url(#ab); }
+      .arr-o { stroke: #ea580c; stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+      .arr-g { stroke: #16a34a; stroke-width: 1.6; fill: none; marker-end: url(#ag); }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="393" rx="10"/>
+  <text class="title" x="24" y="29">进程 fd 表 → 系统打开文件表 → 磁盘 inode 与数据块三级映射</text>
+  <text class="sub" x="24" y="47">dup / fork 复制第 1 层指针并共享偏移量；再次 open 新建第 2 层表项，各自独立维护偏移</text>
+
+  <!-- Column 1: Per-process fd tables -->
+  <rect class="panel" x="24" y="64" width="182" height="146" rx="8"/>
+  <text class="sec" x="34" y="83">第 1 层：父进程 fd 表</text>
+  <rect class="row-muted" x="34" y="92" width="162" height="22" rx="4"/>
+  <text class="txt-sm" x="42" y="107">0 / 1 / 2：标准输入输出错误</text>
+
+  <rect class="row-orange" x="34" y="119" width="162" height="24" rx="4"/>
+  <text class="txt-m" x="42" y="135">fd 4 (b, 第 2 次 open)</text>
+
+  <rect class="row-blue" x="34" y="149" width="162" height="24" rx="4"/>
+  <text class="txt-m" x="42" y="165">fd 3 (a, 第 1 次 open)</text>
+
+  <rect class="row-blue" x="34" y="179" width="162" height="24" rx="4"/>
+  <text class="txt-m" x="42" y="195">fd 5 (c = dup(a))</text>
+
+  <!-- Child process fd table -->
+  <rect class="panel" x="24" y="222" width="182" height="94" rx="8"/>
+  <text class="sec" x="34" y="241">子进程 fd 表（fork 继承）</text>
+  <rect class="row-muted" x="34" y="250" width="162" height="22" rx="4"/>
+  <text class="txt-sm" x="42" y="265">0 / 1 / 2：继承标准流</text>
+  <rect class="row-blue" x="34" y="278" width="162" height="26" rx="4"/>
+  <text class="txt-m" x="42" y="295">fd 3 (a, 与父共享)</text>
+
+  <!-- Column 2: System-wide open file table -->
+  <rect class="panel" x="256" y="64" width="200" height="252" rx="8"/>
+  <text class="sec" x="266" y="83">第 2 层：系统打开文件表</text>
+
+  <rect class="box-orange" x="266" y="96" width="180" height="74" rx="6"/>
+  <text class="txt-orange" x="276" y="114">表项 B（独立偏移）</text>
+  <text class="txt-m" x="276" y="133">offset = 2   ref = 1</text>
+  <text class="txt-sm" x="276" y="152">mode: O_WRONLY</text>
+
+  <rect class="box-blue" x="266" y="186" width="180" height="94" rx="6"/>
+  <text class="txt-blue" x="276" y="204">表项 A（共享偏移）</text>
+  <text class="txt-m" x="276" y="223">offset = 8   ref = 3</text>
+  <text class="txt-sm" x="276" y="242">mode: O_WRONLY</text>
+  <text class="txt-sm" x="276" y="262">由父 fd3 / fd5 与子 fd3 共用</text>
+
+  <text class="txt-sm" x="356" y="302" text-anchor="middle">读写偏移量与引用计数存在这一层</text>
+
+  <!-- Column 3: Disk inode & data blocks -->
+  <rect class="panel" x="500" y="64" width="196" height="252" rx="8"/>
+  <text class="sec" x="510" y="83">第 3 层：inode 与数据块</text>
+
+  <rect class="box-green" x="510" y="96" width="176" height="114" rx="6"/>
+  <text class="txt-green" x="520" y="114">inode #42（f.txt）</text>
+  <text class="txt-m" x="520" y="133">type: 文件  nlink: 1</text>
+  <text class="txt-m" x="520" y="151">size: 8 B</text>
+  <text class="txt-m" x="520" y="170">addrs[0..11]: 12 直接块</text>
+  <text class="txt-m" x="520" y="188">addrs[12]: 1 间接块</text>
+
+  <line class="arr-g" x1="598" y1="210" x2="598" y2="232"/>
+
+  <rect class="box-disk" x="510" y="236" width="176" height="68" rx="6"/>
+  <text class="sec" x="520" y="254">磁盘数据块</text>
+  <text class="txt-m" x="520" y="273">[块 91] B B A A C C D D</text>
+  <text class="txt-sm" x="520" y="292">间接块可再指 256 个块号</text>
+
+  <!-- Arrows: Column 1 -> Column 2 (monotonic, zero crossing) -->
+  <path class="arr-o" d="M196 131 C224 131, 236 131, 262 131"/>
+  <path class="arr-b" d="M196 161 C228 161, 232 204, 262 204"/>
+  <path class="arr-b" d="M196 191 C226 191, 234 224, 262 224"/>
+  <path class="arr-b" d="M196 291 C228 291, 232 254, 262 254"/>
+
+  <!-- Arrows: Column 2 -> Column 3 -->
+  <path class="arr-o" d="M446 133 C472 133, 478 138, 506 138"/>
+  <path class="arr-b" d="M446 233 C474 233, 478 166, 506 166"/>
+
+  <!-- Bottom summary bar -->
+  <rect class="panel" x="24" y="330" width="672" height="40" rx="6"/>
+  <text class="txt" x="360" y="354" text-anchor="middle">结果对照：b 从偏移 0 覆盖前 2 字节（BBAA）；c 与子进程共用表项 A 偏移，顺序追加 CCDD</text>
+</svg>

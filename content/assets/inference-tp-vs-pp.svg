@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" width="720" height="355">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-pp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .panel-tp { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .h-pp { font: 600 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .h-tp { font: 600 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .gpu { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; }
+      .gpu-tp { fill: #ffffff; stroke: #2563eb; stroke-width: 1.4; }
+      .mat-l { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .mat-r { fill: #ffedd5; stroke: #ea580c; stroke-width: 1; }
+      .layer-box { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+      .txt { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .comm-pp { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #16a34a; }
+      .comm-tp { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ea580c; }
+      .arr-g { stroke: #16a34a; stroke-width: 2; fill: none; marker-end: url(#ag2); }
+      .arr-o { stroke: #ea580c; stroke-width: 2; fill: none; marker-end: url(#ao2); marker-start: url(#ao2s); }
+    </style>
+    <marker id="ag2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#16a34a"/></marker>
+    <marker id="ao2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#ea580c"/></marker>
+    <marker id="ao2s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 1L2 5L10 9Z" fill="#ea580c"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="354" rx="10"/>
+  <text class="title" x="24" y="30">32 层模型放到 2 张 GPU：流水线并行（PP）vs 张量并行（TP）</text>
+  <text class="sub" x="24" y="48">核心差异在于按「层号」切还是在「每一层内部」切单个权重矩阵</text>
+
+  <!-- LEFT: PP -->
+  <rect class="panel-pp" x="24" y="66" width="322" height="266" rx="8"/>
+  <text class="h-pp" x="40" y="90">流水线并行 PP（按层号切）</text>
+
+  <rect class="gpu" x="40" y="106" width="120" height="128" rx="7"/>
+  <text class="txt" x="100" y="126" text-anchor="middle">GPU 0</text>
+  <rect class="layer-box" x="52" y="138" width="96" height="24" rx="4"/><text class="mono" x="100" y="154" text-anchor="middle">Layer 1</text>
+  <text class="txt-s" x="100" y="177" text-anchor="middle">⋮</text>
+  <rect class="layer-box" x="52" y="186" width="96" height="24" rx="4"/><text class="mono" x="100" y="202" text-anchor="middle">Layer 16</text>
+  <text class="txt-s" x="100" y="226" text-anchor="middle">1~16 层完整权重</text>
+
+  <line class="arr-g" x1="162" y1="170" x2="206" y2="170"/>
+  <text class="comm-pp" x="184" y="156" text-anchor="middle">仅传 1 次</text>
+  <text class="txt-s" x="184" y="186" text-anchor="middle">激活值</text>
+
+  <rect class="gpu" x="210" y="106" width="120" height="128" rx="7"/>
+  <text class="txt" x="270" y="126" text-anchor="middle">GPU 1</text>
+  <rect class="layer-box" x="222" y="138" width="96" height="24" rx="4"/><text class="mono" x="270" y="154" text-anchor="middle">Layer 17</text>
+  <text class="txt-s" x="270" y="177" text-anchor="middle">⋮</text>
+  <rect class="layer-box" x="222" y="186" width="96" height="24" rx="4"/><text class="mono" x="270" y="202" text-anchor="middle">Layer 32</text>
+  <text class="txt-s" x="270" y="226" text-anchor="middle">17~32 层完整权重</text>
+
+  <text class="txt-s" x="40" y="260">• 通信极少：32 层全程只传 1 次数据</text>
+  <text class="txt-s" x="40" y="280">• 单请求延迟不降：仍需串行走完 32 层</text>
+  <text class="txt-s" x="40" y="300">• 适合跨机器部署（机间网络带宽低）</text>
+
+  <!-- RIGHT: TP -->
+  <rect class="panel-tp" x="358" y="66" width="338" height="266" rx="8"/>
+  <text class="h-tp" x="374" y="90">张量并行 TP（每层内部切权重矩阵）</text>
+
+  <rect class="gpu-tp" x="372" y="106" width="114" height="128" rx="7"/>
+  <text class="txt" x="429" y="126" text-anchor="middle">GPU 0（1~32层）</text>
+  <rect class="mat-l" x="382" y="138" width="42" height="54" rx="4"/><text class="mono" x="403" y="169" text-anchor="middle">列 0</text>
+  <rect class="mat-l" x="432" y="138" width="42" height="54" rx="4"/><text class="mono" x="453" y="169" text-anchor="middle">列 1</text>
+  <text class="txt-s" x="429" y="210" text-anchor="middle">算左半 [y0, y1]</text>
+  <text class="txt-s" x="429" y="226" text-anchor="middle">每层存一半权重</text>
+
+  <line class="arr-o" x1="494" y1="168" x2="560" y2="168"/>
+  <text class="comm-tp" x="527" y="150" text-anchor="middle">All-Reduce</text>
+  <text class="comm-tp" x="527" y="186" text-anchor="middle">共 64 次</text>
+  <text class="txt-s" x="527" y="202" text-anchor="middle">需 NVLink</text>
+
+  <rect class="gpu-tp" x="568" y="106" width="114" height="128" rx="7"/>
+  <text class="txt" x="625" y="126" text-anchor="middle">GPU 1（1~32层）</text>
+  <rect class="mat-r" x="578" y="138" width="42" height="54" rx="4"/><text class="mono" x="599" y="169" text-anchor="middle">列 2</text>
+  <rect class="mat-r" x="628" y="138" width="42" height="54" rx="4"/><text class="mono" x="649" y="169" text-anchor="middle">列 3</text>
+  <text class="txt-s" x="625" y="210" text-anchor="middle">算右半 [y2, y3]</text>
+  <text class="txt-s" x="625" y="226" text-anchor="middle">每层存一半权重</text>
+
+  <text class="txt-s" x="378" y="260">• 带宽和算力翻倍：直接降低单请求 Decode 延迟</text>
+  <text class="txt-s" x="378" y="280">• 通信极频：每层 Attention + MLP 各汇总 1 次</text>
+  <text class="txt-s" x="378" y="300">• 单机多卡首选（强依赖 NVLink 高速互联）</text>
+</svg>
