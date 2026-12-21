@@ -124,7 +124,7 @@
       footer.hidden = !lessonMode
       const isDone = s.done[lesson.id] === lesson.fp
       bDone.setAttribute("aria-pressed", String(isDone))
-      bDone.textContent = isDone ? "✓ 已读完（可撤销）" : "标记本节读完"
+      bDone.textContent = isDone ? "✓ 已读完" : "标记本节读完"
       bPrev.disabled = s.index === 0
       bNext.disabled = s.index === s.lessons.length - 1
       document.dispatchEvent(new CustomEvent("lesson-change"))

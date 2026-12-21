@@ -187,6 +187,8 @@ plugins:
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
+    options:
+      rootName: 首页
     layout:
       position: beforeBody
       priority: 5
