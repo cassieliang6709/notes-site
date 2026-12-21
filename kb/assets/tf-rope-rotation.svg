@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" width="720" height="355">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .panel-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .panel-slate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h-blue { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-slate { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .axis { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 3 3; }
+      .circle-ref { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .vec-q { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#aq); }
+      .vec-k { stroke: #ea580c; stroke-width: 2.2; fill: none; marker-end: url(#ak); }
+      .wedge-b { fill: #2563eb; opacity: 0.14; }
+      .wedge-o { fill: #ea580c; opacity: 0.14; }
+      .arc-b { stroke: #2563eb; stroke-width: 1.3; fill: none; }
+      .arc-o { stroke: #ea580c; stroke-width: 1.3; fill: none; }
+      .card-inner { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-b { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .mono-o { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .txt-s { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .chip-fast { fill: #dbeafe; stroke: #2563eb; stroke-width: 1; }
+      .chip-mid { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .chip-slow { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+      .pill-w { fill: #ffffff; opacity: 0.92; }
+    </style>
+    <marker id="aq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="354" rx="10"/>
+  <text class="title" x="24" y="30">RoPE 旋转位置编码：把相对位置写进 Q 与 K 的夹角</text>
+  <text class="sub" x="24" y="48">同一对向量在绝对位置整体平移后一起旋转，两者夹角只取决于相对距离 m − n</text>
+
+  <!-- Left Panel: m=3, n=1 -->
+  <rect class="panel-blue" x="24" y="64" width="324" height="202" rx="8"/>
+  <text class="h-blue" x="40" y="86">情况 1：位置 m = 3, n = 1（差值 m − n = 2）</text>
+
+  <!-- Coordinate plane 1: cx=116, cy=182, r=54 -->
+  <circle class="circle-ref" cx="116" cy="182" r="54"/>
+  <line class="axis" x1="52" y1="182" x2="180" y2="182"/>
+  <line class="axis" x1="116" y1="118" x2="116" y2="246"/>
+
+  <!-- Wedge from 20 deg to 82 deg (r=28) -->
+  <path class="wedge-b" d="M 116 182 L 142.3 172.4 A 28 28 0 0 0 119.9 154.3 Z"/>
+  <path class="arc-b" d="M 142.3 172.4 A 28 28 0 0 0 119.9 154.3"/>
+
+  <!-- Vectors: k at 20 deg (r=52), q at 82 deg (r=52) -->
+  <line class="vec-k" x1="116" y1="182" x2="164.9" y2="164.2"/>
+  <line class="vec-q" x1="116" y1="182" x2="123.2" y2="130.5"/>
+
+  <!-- Vector & angle labels -->
+  <rect class="pill-w" x="128" y="144" width="44" height="16" rx="4"/>
+  <text class="mono-b" x="150" y="156" text-anchor="middle">Δ0+2θ</text>
+  <text class="mono-o" x="172" y="168">R(1θ)k</text>
+  <text class="mono-b" x="130" y="122">R(3θ)q</text>
+
+  <!-- Readout box 1 -->
+  <rect class="card-inner" x="220" y="104" width="118" height="146" rx="6"/>
+  <text class="h-slate" x="279" y="126" text-anchor="middle">旋转账本</text>
+  <text class="mono-b" x="232" y="150">q 转 +3θ</text>
+  <text class="mono-o" x="232" y="172">k 转 +1θ</text>
+  <line x1="232" y1="186" x2="326" y2="186" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="txt-s" x="232" y="206">夹角 = Δ0 + 2θ</text>
+  <text class="mono" x="279" y="232" text-anchor="middle">q·k = -10.1427</text>
+
+  <!-- Right Panel: m=10, n=8 -->
+  <rect class="panel-orange" x="372" y="64" width="324" height="202" rx="8"/>
+  <text class="h-orange" x="388" y="86">情况 2：位置 m = 10, n = 8（差值仍为 2）</text>
+
+  <!-- Coordinate plane 2: cx=464, cy=182, r=54 -->
+  <circle class="circle-ref" cx="464" cy="182" r="54"/>
+  <line class="axis" x1="400" y1="182" x2="528" y2="182"/>
+  <line class="axis" x1="464" y1="118" x2="464" y2="246"/>
+
+  <!-- Rigid rotation by +120 deg: 140 deg to 202 deg (r=28) -->
+  <path class="wedge-o" d="M 464 182 L 442.6 164.0 A 28 28 0 0 0 438.0 192.5 Z"/>
+  <path class="arc-o" d="M 442.6 164.0 A 28 28 0 0 0 438.0 192.5"/>
+
+  <!-- Vectors: k at 140 deg (r=52), q at 202 deg (r=52) -->
+  <line class="vec-k" x1="464" y1="182" x2="424.2" y2="148.6"/>
+  <line class="vec-q" x1="464" y1="182" x2="415.8" y2="201.5"/>
+
+  <!-- Vector & angle labels -->
+  <rect class="pill-w" x="400" y="173" width="44" height="16" rx="4"/>
+  <text class="mono-o" x="422" y="185" text-anchor="middle">Δ0+2θ</text>
+  <text class="mono-o" x="422" y="132" text-anchor="middle">R(8θ)k</text>
+  <text class="mono-b" x="418" y="226" text-anchor="middle">R(10θ)q</text>
+
+  <!-- Readout box 2 -->
+  <rect class="card-inner" x="568" y="104" width="118" height="146" rx="6"/>
+  <text class="h-slate" x="627" y="126" text-anchor="middle">整体同转 +7θ</text>
+  <text class="mono-b" x="580" y="150">q 转 +10θ</text>
+  <text class="mono-o" x="580" y="172">k 转 +8θ</text>
+  <line x1="580" y1="186" x2="674" y2="186" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="txt-s" x="580" y="206">夹角仍为 Δ0+2θ</text>
+  <text class="mono" x="627" y="232" text-anchor="middle">q·k = -10.1427</text>
+
+  <!-- Bottom Multi-frequency Strip -->
+  <rect class="panel-slate" x="24" y="278" width="672" height="62" rx="8"/>
+  <text class="h-slate" x="40" y="298">高维做法（以 d_head = 64 为例）：把 64 维两两配成 32 对平面，按不同转速 θ_i = 10000^(-2i/64) 分别旋转</text>
+
+  <rect class="chip-fast" x="40" y="308" width="184" height="22" rx="5"/>
+  <text class="mono-b" x="132" y="323" text-anchor="middle">(x0, x1) 高频 · 盯紧近处</text>
+
+  <rect class="chip-mid" x="238" y="308" width="144" height="22" rx="5"/>
+  <text class="mono" x="310" y="323" text-anchor="middle">(x2, x3) 次高频</text>
+
+  <text class="txt-s" x="420" y="323" text-anchor="middle">… 逐对变慢 …</text>
+
+  <rect class="chip-slow" x="462" y="308" width="218" height="22" rx="5"/>
+  <text class="mono" x="571" y="323" text-anchor="middle">(x62, x63) 低频 · 跨越长距离</text>
+</svg>

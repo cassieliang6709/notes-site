@@ -1,50 +1,71 @@
 ---
-title: GPU 与 Kernel
+title: GPU 为什么快，又为什么常常跑不满？
 aliases: [GPU 与 Kernel]
-description: GPU 为什么快、为什么经常跑不满，怎样写出快的 kernel
+description: 从 SM 架构与带宽墙，到 Roofline、算子融合与 Triton 编写
 tags: [GPU, CUDA, Triton, roofline, kernel fusion, AI-Infra]
 source: Stanford CS336 Lecture 5–6 (2026), NVIDIA H100 / A100 白皮书, CUDA C++ Programming Guide, Triton 官方教程
-updated: 2026-10-22
+updated: 2026-12-21
 ---
 
-# GPU 与 Kernel
+# GPU 为什么快，又为什么常常跑不满？
 
-同一个 GeLU，用 PyTorch 按公式一项一项写，和调用 `F.gelu(x, approximate="tanh")`，算出来的数完全一样（误差 5e-7），在一台 Apple 芯片的 MPS 后端上前者 206 ms、后者 11 ms，差了将近 20 倍。两者做的浮点运算一样多，差别在于前者把数据在显存和计算单元之间来回搬了七八趟，后者只搬一趟。这件事是理解 GPU 的钥匙：**GPU 的算力多到用不完，真正稀缺的是把数据送到算力面前的带宽。**这一篇从硬件结构讲起，讲到怎么判断一个算子卡在哪里，最后用 Triton 写出几个真正的 kernel。
+TL;DR：GPU 快是因为把芯片切成了上万个简单计算单元同时干活，跑不满则是因为显存搬运数据的速度远远跟不上计算速度，芯片大部分时间在空等。
 
-> 前置：[[内存层次与缓存]]（CPU 上的 cache 与局部性）、[[资源核算与 Scaling Laws]]（FLOPs 与算术强度怎么算）
+1. 显卡把上百个独立小处理器拼在同一块硅片上，按每组 32 个线程同步执行同一条指令，靠来回切换就绪线程组藏住等待显存的延迟；这组线程叫 Warp，对应的小处理器叫流式多处理器（SM）。
+2. 数据从主显存搬进芯片要等几百个时钟周期，算一次乘加却只要 1 个周期。判断一段代码慢在算力还是慢在搬运，要看每搬 1 字节数据能做几次运算（叫算术强度），把算力上限和带宽上限画成边界线就是 Roofline 模型。
+3. 提速的核心是少碰主显存：把几个连续步骤合成一次读写叫算子融合，把大矩阵切成小块放进片上高速缓存反复复用叫分块（Tiling），再让相邻线程同时读写相邻地址避免浪费单次传输。
+4. 写底层显卡程序不用逐个线程手动排班，用 Triton 可以直接按一整块数据写逻辑，把线程分工、片上缓存和同步交给编译器，再靠自动调优挑出最快的块大小。
 
-## 为吞吐而生：SM、warp 与 Tensor Core
+> 前置：[[内存层次与缓存]]、[[资源核算与 Scaling Laws]]
 
-CPU 的设计目标是让**一个**线程尽快跑完：大块芯片面积给了分支预测、乱序执行和大缓存。GPU 反过来，目标是单位时间里处理的总数据量，所以它把面积换成成千上万个简单的计算单元，对分支的支持弱得多。
+## GPU 硬件与 SM 调度
 
-一块 GPU 由许多个 **SM**（streaming multiprocessor）组成，每个 SM 可以看成一个独立的小处理器。H100 SXM5 有 132 个 SM，A100 有 108 个（GA100 完整芯片是 128 个，出货时开了 108 个）。写 GPU 程序时，线程分三层组织：
+2006 年前后，芯片工程师面对一个取舍。CPU 团队花了几十年把单个核心做快，把芯片面积用来造大缓存、分支预测和乱序执行，好让一条任务尽量少等内存。
 
-- **thread**：最小的执行单位。所有线程跑同一份代码，只是处理的数据不同，这叫 SIMT（single instruction, multiple threads）。
-- **thread block**（也叫 CTA）：一组线程，保证被调度到**同一个** SM 上，共享这个 SM 上的一块 shared memory。block 之间不能直接通信。
-- **grid**：一次 kernel 启动的全部 block。
+渲染 3D 画面和后来训练神经网络的需求完全相反：屏幕上同时有几百万个像素，矩阵里同时有几百万个数，每个点做的都是同样简单的乘加。与其把面积堆给几个复杂核心，工程师直接把同一块硅片切成了成千上万个简单计算单元同时开工，把单位时间能吞吐的总数据量拉满，代价是处理复杂条件分支的能力弱得多。
 
-硬件真正调度的单位是 **warp**：编号连续的 32 个线程，每个周期执行同一条指令。这带来一个直接后果：如果一个 warp 里有的线程走 `if`、有的走 `else`，两段代码只能先后执行，另一半线程被 mask 掉空等，这叫 control divergence。哪怕只有一个线程走了另一个分支，两段代码也都得走一遍。所以 GPU 代码里写 ReLU 这类操作常用乘法或 `where`，不写分支。
+计算单元越堆越多，新的物理矛盾跟着出现：芯片算一次乘法只要 1 个周期，从显存把数据搬进来却要等几百个周期。一整套 GPU 执行模型都是为了藏住这段等待时间长出来的。
 
-warp 还是 GPU 隐藏延迟的手段。一次读显存要几百个时钟周期，SM 不会傻等：它上面同时驻留着很多 warp（H100 每个 SM 最多 64 个），一个 warp 在等数据，调度器下个周期就发射另一个 warp 的指令。驻留的 warp 越多，延迟越容易被藏住。
+一块 GPU 由许多个独立小处理器拼成，叫流式多处理器（SM）。H100 SXM5 有 132 个 SM，A100 有 108 个（GA100 完整芯片设计为 128 个，出货时开启 108 个）。写 GPU 程序时，执行单位分三层：
 
-最后是算力的来源。从 V100 开始，每个 SM 里有专门做小矩阵乘的 **Tensor Core**。H100 SXM5 的 BF16 稠密 Tensor Core 峰值是 989 TFLOP/s，而不走 Tensor Core 的 FP32 运算只有约 67 TFLOP/s，算 `exp` 这类超越函数的 SFU 更少。**矩阵乘比其他运算快一个数量级以上**，这条硬件事实决定了 Transformer 为什么是一堆矩阵乘：想要从硬件扩展里拿到好处的架构，必须让大部分 FLOPs 落在矩阵乘上。
+1. 线程（thread）：最小执行单位。所有线程跑同一份代码、处理各自的数据，这种模式叫 SIMT（单指令多线程）。
+2. 线程块（thread block / CTA）：一组保证调度到同一个 SM 上的线程，可以共用该 SM 的片上共享内存；不同线程块之间无法直接通信。
+3. 网格（grid）：一次核函数（kernel）启动所包含的全部线程块。
 
-TPU 走的是同一条路。它的 TensorCore（注意，名字和 GPU 的 Tensor Core 撞了，指的是类似 SM 的处理器）由标量单元、向量单元 VPU 和大型矩阵乘单元 MXU 组成，外面同样挂一块 HBM。区别在粒度：H100 有 132 个 SM、528 个小 Tensor Core，TPU v5p 每芯片只有 2 个 TensorCore、8 个大 MXU，所以 TPU 只擅长大矩阵，维度太小时用不满；而且 TPU 没有 warp 这一层。两家独立设计出几乎一样的结构，说明"轻控制 + 大矩阵乘单元 + 快的片上内存 + 慢的 HBM"差不多是做 matmul 的唯一答案，下面讲的方法在两者上都适用。
+硬件真正在 SM 里排班的最小单位叫 **Warp**：编号连续的 32 个线程，每个周期执行同一条指令。每个 SM 内部拆成 4 个独立分区，每个分区自带 Warp 调度器、寄存器和计算单元，带来两个直接后果：
 
-## 内存层级：离 SM 越近，越快也越小
+1. 分支发散（control divergence）：同一个 Warp 里只要有线程走 `if`、另一些走 `else`，两段代码就只能串行各跑一遍，另一侧线程空等。哪怕只有 1 个线程进了另一个分支，全组也要多跑一趟，所以 GPU 代码写 ReLU 这类操作常用乘法或 `where`，避开条件分支。
+2. 延迟隐藏：H100 每个 SM 最多同时驻留 64 个 Warp。某个 Warp 发出读显存请求卡住后，调度器下个周期立刻切换到另一个已就绪的 Warp 发射指令，驻留的 Warp 越多，几百个周期的显存等待越容易藏住。
 
-数据从远到近有四层。H100 SXM5 的规格（NVIDIA 白皮书；L1/shared 和 L2 带宽是常被引用的估算值，不同来源略有出入）：
+从 V100 开始，每个 SM 内部加入了专门算小矩阵乘的 **Tensor Core**。H100 SXM5 的 BF16 稠密 Tensor Core 峰值是 989 TFLOP/s，普通 FP32 CUDA 核心只有约 67 TFLOP/s，负责 `exp` 这类超越函数的特殊功能单元（SFU）吞吐更低。
 
-| 层级 | 位置 | 容量 | 带宽（全卡） | 谁来管 |
-|---|---|---|---|---|
-| 寄存器 | 每个 SM | 256 KB（64K 个 32 位寄存器） | 远高于下面各层 | 编译器 |
-| L1 / shared memory | 每个 SM | 合计 256 KB，shared 最多 228 KB | 约 31–33 TB/s | L1 硬件管，shared 程序管 |
-| L2 cache | 全芯片共享 | 50 MB | 约 12 TB/s | 硬件 |
-| HBM3（显存） | 芯片旁 | 80 GB | 3.35 TB/s | 程序（`cudaMalloc`） |
+→ 矩阵乘比其他运算快出一个数量级以上，这决定了 Transformer 必须把绝大部分计算放进矩阵乘里，才能吃满硬件红利。
 
-两个细节值得记住。第一，**L1 和 shared memory 是同一块物理 SRAM**，只是管理方式不同：L1 由硬件自动缓存，什么时候被淘汰你控制不了；shared memory 由程序显式写入，在 block 结束前一直在。高性能 kernel 几乎都靠 shared memory，因为一块要被反复用的数据不能冒被 L1 中途换出的风险。第二，132 个 SM 的片上 SRAM 加起来只有 30 多 MB，而一个 4096×4096 的 bf16 矩阵就有 32 MB，所以大张量永远住在 HBM，每次只能搬一小块进 SM。
+Google 的 TPU 走的是同一条路。TPU 的处理器核（名字也叫 TensorCore，定位对应 GPU 的 SM）由标量单元、向量单元 VPU 和大型矩阵乘单元 MXU 组成，片外同样挂 HBM。区别在颗粒度：H100 有 132 个 SM、528 个小 Tensor Core，TPU v5p 每颗芯片只有 2 个 TensorCore、8 个大 MXU，没有 Warp 这一层，矩阵维度太小时用不满硬件，但「轻控制 + 大矩阵单元 + 快片上内存 + 慢 HBM」的底层结构完全一致。
 
-HBM 本身已经是工程奇迹：DRAM 颗粒竖着堆 8–12 层，用硅通孔打通，和 GPU 一起坐在硅中介层上，每个堆栈 1024 位宽，H100 的 5 个堆栈合起来 3.35 TB/s，是 PCB 上平铺的 GDDR 做不到的。但它相对算力仍然太慢。CS336 引用的 20 年数据：硬件 FLOP/s 涨了约 60000 倍，DRAM 带宽涨了约 100 倍，互连带宽约 30 倍。A100 到 H100 这一代也是一样，BF16 算力从 312 涨到 989 TFLOP/s（约 3.2 倍），HBM 带宽从 2.04 涨到 3.35 TB/s（约 1.6 倍）。**每一代新卡都比上一代更"饿"**，同一个 kernel 换到新卡上更容易被带宽卡住。
+## 四级存储与带宽墙
+
+要喂饱上百个 SM、减少几百周期的片外等待，GPU 在计算单元和显存之间搭出了四级存储：离计算单元越近，速度越快，容量也越小。
+
+![GPU SM 内部 4 分区、Warp 调度与四级存储层级图](../assets/gpu-sm-hierarchy.svg)
+
+按 H100 SXM5 的规格（来自 NVIDIA 白皮书，L1 与 L2 带宽为业内常用估算值），四层存储的分工如下：
+
+1. 寄存器：每个 SM 独享 256 KB（64K 个 32 位寄存器），带宽远高于下面各层，由编译器自动分配。
+2. L1 缓存与共享内存（Shared Memory）：每个 SM 共用 256 KB 物理 SRAM，全卡带宽约 31–33 TB/s。L1 由硬件自动缓存，共享内存由程序显式读写，单 SM 最多可划出 228 KB 给共享内存。
+3. L2 缓存：全芯片 132 个 SM 共享 50 MB，带宽约 12 TB/s，由硬件自动管理。
+4. HBM3 显存：位于芯片旁，容量 80 GB，带宽 3.35 TB/s，由程序通过 `cudaMalloc` 显式管理。
+
+写高性能核函数时，有两个硬件事实绕不开：
+
+1. L1 和共享内存用的是同一块物理 SRAM，访问速度相同。L1 的淘汰由硬件决定，反复复用的数据块随时可能中途换出；放进共享内存的数据在当前线程块结束前一直驻留，排布格式也由程序说了算。
+2. 132 个 SM 的片上 SRAM 加起来只有 30 多 MB，而单个 4096 × 4096 的 BF16 矩阵就占 32 MB。大张量只能留在 HBM，每次只能切一小块搬进 SM 处理。
+
+为了把片外带宽拉高，芯片封装用上了 HBM：把 8 到 12 层 DRAM 颗粒竖着堆叠，靠硅通孔打通，和 GPU 一起铺在硅中介层上。每个堆栈做到 1024 位宽，H100 的 5 个堆栈合起来提供 3.35 TB/s，这是主板平铺 GDDR 做不到的物理极限。
+
+即便如此，带宽增长依然远远落后于算力。Stanford CS336 引用的 20 年演进数据显示，芯片峰值算力涨了约 60000 倍，DRAM 带宽只涨了约 100 倍，芯片互联带宽只有约 30 倍。从 A100 到 H100 同样如此：BF16 算力从 312 涨到 989 TFLOP/s（约 3.2 倍），HBM 带宽只从 2.04 涨到 3.35 TB/s（约 1.6 倍）。
+
+→ 每一代新显卡都比上一代更缺数据喂养，同一个算子换到新卡上，往往更容易撞上带宽墙。
 
 ```quiz
 单选：H100 每个 SM 的 L1 和 shared memory 合计 256 KB。高性能 kernel 为什么要把反复使用的数据块显式放进 shared memory，而不是靠 L1 自动缓存？
@@ -56,16 +77,13 @@ HBM 本身已经是工程奇迹：DRAM 颗粒竖着堆 8–12 层，用硅通孔
 > shared memory 的作用域是一个 block（一个 SM），不能跨 SM 共享；L1 正常缓存读操作，不是只缓存写。
 ```
 
-## Roofline：先判断算子卡在哪
+## Roofline 瓶颈诊断
 
-既然算力和带宽都有上限，一个算子能跑多快就取决于它每读一个字节做多少次运算，也就是算术强度（FLOPs / 字节，怎么数见 [[资源核算与 Scaling Laws]]）。**Roofline 模型**把这件事画成一张图：横轴是算术强度，纵轴是可达到的 FLOP/s，
+算力和带宽各自有硬上限，一个算子在某张卡上能跑多快，取决于它每从显存搬 1 字节数据能做多少次浮点运算，即**算术强度**（计算方法见 [[资源核算与 Scaling Laws]]）。**Roofline 模型**把这两个上限合成一条折线：
 
-```text
-可达到的 FLOP/s = min( 峰值 FLOP/s ,  算术强度 × 内存带宽 )
-拐点 = 峰值 FLOP/s / 内存带宽
-```
+$$\text{可达算力} = \min\big(\text{峰值算力},\; \text{算术强度} \times \text{显存带宽}\big),\qquad \text{拐点} = \frac{\text{峰值算力}}{\text{显存带宽}}$$
 
-拐点左边是斜线，吞吐被带宽限制（memory-bound）；右边是平顶，计算单元已经满了（compute-bound）。用 H100 SXM5 的数字算几个典型算子：
+拐点左侧是斜线，吞吐卡在数据搬运（memory-bound）；拐点右侧是平顶，计算单元满载（compute-bound）。用 H100 SXM5 的参数算四个典型算子：
 
 ```python
 peak, bw = 989e12, 3.35e12            # H100 SXM5: BF16 dense, HBM3
@@ -85,9 +103,13 @@ matmul 512   AI=  170.67  attainable=  571.7 TFLOP/s  ( 57.8% of peak)
 matmul 4096  AI= 1365.33  attainable=  989.0 TFLOP/s  (100.0% of peak)
 ```
 
-每从 HBM 读一个字节要做约 295 次运算，Tensor Core 才不闲着。逐元素操作只能用到峰值的千分之一，这不是写得不好，是它本质上就被带宽锁死了。A100 的拐点是 312 / 2.04 ≈ 153，所以一个强度 200 的 kernel 在 A100 上是 compute-bound，到了 H100 上反而变成 memory-bound。
+在 H100 上，每从 HBM 读 1 字节要做 295 次 BF16 运算，Tensor Core 才不会闲着。ReLU 和向量加法只能吃到峰值的千分之一，卡死在带宽上。A100 的拐点是 `312 / 2.04 ≈ 153`，所以一个算术强度 200 的核函数在 A100 上属于算力受限，换到 H100 上反而退回带宽受限。
 
-这张图直接告诉你该往哪个方向优化。memory-bound 的算子想变快，只有两条路：减少要搬的字节（低精度、融合、重算），或者让每个字节被多用几次（tiling）。compute-bound 的算子再省内存也没用，只能换更快的计算路径（Tensor Core、更低精度的矩阵乘）。看一张卡的参数表也是同样的道理：H20 的算力只有 H100 的约六分之一，但保留了 96 GB HBM3 和完整带宽，而推理 decode 阶段的强度只有个位数（见 [[推理系统]]），所以它跑推理远比算力数字看上去好。
+Roofline 直接指明了优化方向：
+
+1. 带宽受限（拐点以左）：减少搬运字节数（算子融合、低精度、重算），或者提高每个字节的片上复用次数（分块）。
+2. 算力受限（拐点以右）：省显存读写不会提速，要换更快的计算通路，例如切到 Tensor Core 或启用 FP8 矩阵乘。
+3. 硬件选型同理：H20 的算力只有 H100 的约六分之一，但保留了 96 GB HBM3 和完整带宽。大模型推理逐词生成阶段的算术强度只有个位数（见 [[推理系统]]），H20 跑推理的实际表现远比纸面算力高。
 
 ```quiz
 单选：H100 上一个 bf16 算子的算术强度是 30 FLOP/字节。把它的数据改成 fp8（字节数减半、FLOPs 不变），按 roofline 大约能快多少？
@@ -99,9 +121,15 @@ matmul 4096  AI= 1365.33  attainable=  989.0 TFLOP/s  (100.0% of peak)
 > 峰值算力翻倍只对已经顶到平顶的算子有用，这里离平顶很远；离拐点的距离说明还有多少提升空间，不是一次改动能拿到的倍数。
 ```
 
-## 少搬几趟：kernel fusion
+## 算子融合与减少搬运
 
-回到开头的 GeLU。PyTorch 的 eager 模式里，每一个基本运算都是一个独立的 kernel：读输入出 HBM，算完写回 HBM，下一个 kernel 再读回来。按 tanh 近似公式写的 GeLU 有乘方、乘、加、tanh、再乘再加，每一步都往返一次显存：
+同样算一个 GeLU，用 PyTorch 按近似公式一项项拆开写，和直接调用 `F.gelu(x, approximate="tanh")`，结果误差只有 `5e-7`，在 Apple 芯片的 MPS 后端上耗时分别是 206.28 ms 和 10.63 ms，差了将近 20 倍。两段代码做的浮点计算一模一样。
+
+差距出在显存往返次数。PyTorch 默认的 eager 模式下，每个基础运算都会单独启动一个核函数：从显存读输入、算完写回显存，下一步再把刚写好的中间结果读出来。GeLU 近似公式里的三次方、乘法、加法、`tanh` 每一步都在显存和计算单元之间来回搬运一整块张量。
+
+![未融合算子多次 HBM 往返 vs 融合 Kernel 单次读写的搬运对比图](../assets/gpu-kernel-fusion.svg)
+
+把相邻操作塞进同一个核函数，只读一次输入 `x`，所有中间结果留在寄存器里，算完只写回一次最终输出，这就是**算子融合（kernel fusion）**。用 64M 浮点数（256 MB）在 Apple MPS 上实测：
 
 ```python
 import torch, time, math
@@ -123,16 +151,23 @@ naive  206.28 ms
 fused   10.63 ms
 ```
 
-（Apple M 系列 MPS 后端的真实结果，数字随机器变化，比例是重点。）融合版本只读一次 `x`、写一次结果，所有中间量留在寄存器里。这就是 **kernel fusion**。它不需要什么数学技巧，`F.gelu` 就是有人手写了一个融合好的 CUDA kernel；`torch.compile` 则会分析计算图，把相邻的逐元素操作自动生成一个融合的 Triton kernel。
+`F.gelu` 底层是手写好的融合核函数；日常代码里开启 `torch.compile`，编译器会自动分析计算图，把相邻的逐元素操作合成一个融合 Triton 核函数。以 M 行 N 列的 Softmax 为例，拆成「求最大值、减最大值、求指数、求和、相除」五个核函数，共读约 `5MN`、写约 `3MN`、合计约 `8MN` 次元素搬运；融合成一个核函数只需 1 读 1 写共 `2MN`，理论上限直接快 4 倍。
 
-数一下 softmax 能看清收益的上限。对 M 行 N 列的矩阵，按"求 max、减 max、exp、求和、相除"五个 kernel 写，读约 5MN、写约 3MN，合计约 8MN 次元素读写；融合成一个 kernel 只读 MN、写 MN。理论上快 4 倍。
+测 GPU 耗时必须守住五条基准规范，否则很容易量出假数字：
 
-benchmark 本身有几个必须遵守的规矩，上面的代码都做了：先 warmup（第一次调用可能包含编译和分配）；计时前后都同步（GPU 异步执行，CPU 发出 kernel 就往下走）；多跑几次取平均或中位数；先用 `torch.allclose` 确认结果正确再谈速度；在 CUDA 上用 `torch.cuda.Event` 计时以避开 CPU 开销。找瓶颈时先用 PyTorch profiler 或 Nsight 看时间花在哪些 kernel 上，再决定要不要自己写。
+1. 先做 warmup：前几次调用常夹杂编译和显存分配开销。
+2. 计时前后同步：GPU 异步执行，CPU 发完指令就往下走，不调用 `synchronize` 只量到了发射耗时。
+3. 多次取平均或中位数，抹平单次抖动。
+4. 先用 `torch.allclose` 核对数值正确再谈速度。
+5. CUDA 环境用 `torch.cuda.Event` 计时以扣掉 CPU 调度开销；动手手写核函数前，先用 PyTorch profiler 或 Nsight 找到真正占大头的算子。
 
-降低精度是另一种"少搬"。同样的 ReLU，fp32 每个元素读写 8 字节，bf16 只要 4 字节，算术强度翻倍。对 compute-bound 的矩阵乘，低精度的收益来自 Tensor Core 的专用路径：H100 上 FP8 峰值是 BF16 的 2 倍。哪些运算能降精度、怎么保持训练稳定，是 [[并行训练]] 里混合精度训练的话题。第三种"少搬"是重算：与其把中间结果写进显存给反向用，不如反向时从输入重新算一遍，这个思路在 [[FlashAttention]] 里发挥到了极致。
+除了融合，还有两条减少显存搬运的常用路：
+
+1. 降低数值精度：同样跑 ReLU，FP32 每元素读写 8 字节，BF16 只要 4 字节，算术强度直接翻倍。对算力受限的矩阵乘，H100 的 FP8 Tensor Core 峰值是 BF16 的 2 倍；训练期如何保持数值稳定见 [[并行训练]]。
+2. 激活重算：前向不把中间激活写回 HBM，反向用到时直接从输入重新算一遍，把显存读写换成了富余的片上算力，这一招在 [[FlashAttention]] 里用到了极致。
 
 ```quiz
-单选：`sin(x)**2 + cos(x)**2` 不融合时是 5 个 kernel（sin、cos、两次平方、相加）。按"每个 kernel 读输入、写输出都走 HBM"数，不融合和融合后各读写多少个长度为 n 的张量？
+单选：`sin(x)**2 + cos(x)**2` 不融合时是 5 个 kernel（sin、cos、两次平方、相加）。按「每个 kernel 读输入、写输出都走 HBM」数，不融合和融合后各读写多少个长度为 n 的张量？
 - [ ] 不融合 5 个，融合 1 个
 - [ ] 不融合 10 个，融合 2 个
 - [x] 不融合 11 个，融合 2 个
@@ -141,9 +176,9 @@ benchmark 本身有几个必须遵守的规矩，上面的代码都做了：先 
 > 5 和 1 数的是 kernel 个数；10 漏了相加要读两个输入；融合的主要收益正是少走 HBM，启动开销只是次要的。
 ```
 
-## 访问模式：合并访存、bank conflict 与 tiling
+## 合并访存与矩阵分块
 
-字节数相同，读的顺序不同，速度也能差很多。下面在 CPU 上做个对照：拷贝一个 4096×4096 的 fp32 矩阵，和把它转置成连续存储。两者读写的字节数完全一样，计算量都是零：
+搬运的总字节数相同，读写顺序不同，速度也能差出十几倍。在 CPU 上对比拷贝一个 4096 × 4096 的 FP32 矩阵和把它转置成连续布局，两者计算量都是 0，搬运字节数一模一样：
 
 ```python
 import torch, time
@@ -161,15 +196,26 @@ clone              2.35 ms
 t().contiguous()  31.92 ms
 ```
 
-CPU 上的原因是 cache line（见 [[内存层次与缓存]]），GPU 上的机制类似但更严格。DRAM 按一整段（burst）读取，一个 warp 的 32 个线程同时发出访存请求时，硬件会看这 32 个地址落在几个段里。如果相邻线程读相邻地址（线程 0 读 `M[0][0]`，线程 1 读 `M[0][1]`……），32 × 4 字节正好是一条 128 字节的事务，一次取完，这叫**合并访存**（coalescing）。转置时读端连续，写端的 32 个线程却写到 32 个不同的行，每个地址相隔 4096 个元素，各占一次至少 32 字节的事务，却只用了 4 字节，有效带宽只剩 12.5%。
+CPU 上是缓存行命中率在起作用（见 [[内存层次与缓存]]），GPU 上规则更严格。DRAM 每次按一整段突发读取，一个 Warp 的 32 个线程同时发出访存请求时，硬件会把地址合并到最少的内存事务里。如果相邻线程读相邻元素（线程 0 读 `M[0][0]`、线程 1 读 `M[0][1]`……），32 × 4 字节刚好凑成 1 条 128 字节事务，这叫**合并访存（coalescing）**。
 
-关键在于**同一时刻、相邻线程**的地址是否相邻，而不是单个线程自己往哪走。在行主序矩阵上，让"每个线程负责一行、沿行往右走"反而不合并：第一步四个线程读的是四行的开头，落在四个段里。
+转置写回时，32 个线程写到 32 个不同行、相邻地址跨度 4096 个元素，被迫拆成 32 次至少 32 字节的事务，每次只用到 4 字节，有效带宽掉到 12.5%。判断能否合并，看的是**同一时刻相邻线程**访问的地址是否相邻；在行主序矩阵里让「每个线程负责一行、各自往右扫」，第一步相邻线程拿的是不同行的开头，反而无法合并。
 
-转置的解法是用 shared memory 转一手：一个 block 先按行连续地读一块进 shared memory，在片上完成转置（片上随机访问几乎免费），再按行连续地写回 HBM，两端都恢复合并。片上也有自己的规矩：shared memory 分成 32 个 bank，每个 4 字节宽，多个线程同时访问同一个 bank 的不同地址就要排队，这叫 **bank conflict**。按列读 `float tile[32][32]` 时，一列的 32 个元素恰好都在同一个 bank 上；声明成 `tile[32][33]`，每行错开一个 bank，冲突消失。CUTLASS 和 FlashAttention-3 用的是更一般的 swizzle（用异或打乱列地址）。
+工程上做矩阵转置，会借共享内存中转：一个线程块先按行连续读一块进共享内存，在片上完成转置，再按行连续写回 HBM，读写两端都恢复合并。共享内存自身也有并发规矩：它分成 32 个宽度 4 字节的存储体（bank），多个线程同时访问同一个 bank 的不同地址就会排队，叫 **bank conflict**。
 
-把"先搬进片上、再反复用"推到极致，就是 **tiling**，这是写 kernel 最重要的一招。朴素的 N×N 矩阵乘里，每个输入元素要被 N 个输出元素用到，就从 HBM 读 N 次。把输出切成 T×T 的块，每个 block 负责一块，沿 k 方向一对一对地把 A、B 的 tile 读进 shared memory、在片上算完部分和再读下一对，每个输入元素只从 HBM 读 N/T 次，剩下的 T 次复用都发生在 shared memory 里。N = 4096、T = 128 时，读取次数从 4096 降到 32。算术强度从 O(1) 提到 O(T)，T 受 shared memory 和寄存器容量限制。
+按列读 `float tile[32][32]` 时，一整列 32 个元素刚好全落在同一个 bank 里。把数组声明成 `tile[32][33]`，每行多补 1 列错开 1 个 bank，冲突立刻消失；CUTLASS 和 FlashAttention-3 则用异或运算（swizzle）打乱列地址，不浪费额外空间也能避开冲突。
 
-tiling 也带来两种量化损失。一是维度整除不了 tile：256×257 的矩阵用 128×128 的 tile 要开 2×3 = 6 个 block，多出的两个几乎是空的。二是 **wave quantization**：block 按"波"分配到 SM 上。A100 上用 256×128 的 tile 算 1792 方阵，tile 数是 7 × 14 = 98，不超过 108 个 SM，一波算完；边长加 1 变成 1793，tile 数变成 8 × 15 = 120，第一波 108 个，第二波只有 12 个 SM 在干活，96 个空等，时间接近翻倍。实践建议很朴素：自己定的维度取 64 或 128 的倍数。Karpathy 把 nanoGPT 的词表从 50257 补到 50304（64 × 786），据他报告提速约 25%。
+把「搬进片上反复用」做到矩阵乘法里，就是**分块（Tiling）**：
+
+1. 朴素 `N × N` 矩阵乘：每个输入元素要参与 `N` 个输出元素的计算，被迫从 HBM 重复读 `N` 次。
+2. 分块矩阵乘：把输出切成 `T × T` 的小块，每个线程块负责一块，沿内积维度 `k` 每次把一对 `A`、`B` 小块搬进共享内存，算完局部累加和再搬下一对。
+3. 复用收益：每个输入元素从 HBM 只读 `N / T` 次，其余 `T` 次复用全留在共享内存。以 `N = 4096`、`T = 128` 为例，每个元素从 HBM 读取的次数从 4096 降到 32，算术强度从 `O(1)` 拉升到 `O(T)`，上限由共享内存和寄存器容量决定。
+
+分块也带来两类尺寸不整除的损耗：
+
+1. 块尾空转：256 × 257 的矩阵套用 128 × 128 分块，需要开 `2 × 3 = 6` 个线程块，多出来的 2 个块几乎空跑。
+2. 波次量化（wave quantization）：线程块按波次铺满全部 SM。A100 有 108 个 SM，用 256 × 128 分块算 1792 方阵，一共 `7 × 14 = 98` 个块，一波算完；边长加 1 变成 1793 后变成 `8 × 15 = 120` 个块，第一波跑满 108 个 SM，第二波只有 12 个 SM 干活、96 个空等，耗时逼近翻倍。
+
+→ 自己定模型隐藏层或词表维度时，尽量取 64 或 128 的倍数。Karpathy 把 nanoGPT 的词表大小从 50257 补齐到 50304（`64 × 786`），据他报告训练直接提速约 25%。
 
 ```quiz
 单选：8192×8192 的矩阵乘法，用 64×64 的 tile。每个输入元素从 HBM 读取的次数大约从多少降到多少？
@@ -178,14 +224,18 @@ tiling 也带来两种量化损失。一是维度整除不了 tile：256×257 �
 - [ ] 从 64 降到 1
 - [ ] 不变，tiling 只改变读取顺序
 > 不分块时每个元素读 N = 8192 次；分块后读 N / T = 128 次，另外 64 次复用发生在 shared memory 里。减少的倍数等于 tile 边长。
-> 64 是在 shared memory 里的复用次数，不是 HBM 读取次数；tiling 改变的恰恰是"从哪里重复读"。
+> 64 是在 shared memory 里的复用次数，不是 HBM 读取次数；tiling 改变的恰恰是「从哪里重复读」。
 ```
 
-## 写一个 kernel：Triton
+## 用 Triton 写核函数
 
-CUDA 要你写**一个线程**做什么：自己用 `threadIdx`、`blockIdx` 算下标，自己声明 `__shared__` 数组，自己插 `__syncthreads()`。Triton（OpenAI）把编程单位提升到**一个 block**：你写的是对一整块数据的向量运算，线程怎么分工、数据放寄存器还是 shared memory、何时同步，都交给编译器。代价是够不着最新硬件的全部特性。
+写原生 CUDA 核函数需要按**单个线程**思考：手算 `threadIdx` 和 `blockIdx` 下标，手动声明 `__shared__` 数组，再自己插 `__syncthreads()` 同步。OpenAI 开发的 **Triton** 把编程粒度抬高到**一个线程块**：代码里直接写整块张量的向量运算，线程分工、寄存器与共享内存分配以及同步全部交给编译器，代价是最新一代显卡的底层特性支持会慢半拍。
 
-每个 Triton kernel 都是同一个结构：我是第几个 block → 我负责哪些下标 → `load` → 计算 → `store`。下面是 GeLU（示意：需要 NVIDIA GPU 和 `triton` 包，本机无法运行）：
+所有 Triton 核函数都遵循同一条五步骨架：
+
+`定位 block → 计算下标与掩码 → load → 片上计算 → store`
+
+融合版 GeLU 的 Triton 写法如下（示意代码，需要 NVIDIA GPU 与 `triton` 包运行）：
 
 ```python
 import torch, triton
@@ -195,7 +245,7 @@ import triton.language as tl
 def gelu_kernel(x_ptr, y_ptr, n, BLOCK: tl.constexpr):   # 块形状参与代码生成，必须编译期已知
     pid = tl.program_id(axis=0)                           # 相当于 CUDA 的 blockIdx.x
     offs = pid * BLOCK + tl.arange(0, BLOCK)
-    mask = offs < n                                       # 最后一个 block 可能越界
+    mask = offs < n                                       # 末尾的 block 可能越界
     x = tl.load(x_ptr + offs, mask=mask)                  # HBM -> 片上
     a = 0.79788456 * (x + 0.044715 * x * x * x)
     e = tl.exp(2 * a)
@@ -209,11 +259,14 @@ def gelu(x):
     return y
 ```
 
-`mask` 的作用用一个具体数字看：`n = 5000`、`BLOCK = 1024` 时启动 `cdiv(5000, 1024) = 5` 个 block，最后一个 `pid = 4` 负责下标 4096..5119，其中只有 904 个小于 5000，其余位置不读不写。
+`mask` 用来拦住越界访问：当 `n = 5000`、`BLOCK = 1024` 时，会启动 `cdiv(5000, 1024) = 5` 个块，其中编号 `pid = 4` 的块覆盖下标 4096 到 5119，只有前 904 个位置小于 5000，其余位置跳过读写。
 
-softmax 是下一个台阶：它要对整行求 max 和 sum，不再是逐元素。一行放得进一个 block 时，让每个 block 负责一行，`BLOCK = next_power_of_2(N)`，越界的列用 `other=-float("inf")` 填充，`exp` 之后正好是 0，不影响求和。如果误填成 0，`[5, 5, 5]` 这一行的分母会多出一项 `e^(0−5)`，每个结果变成约 0.3326 而不是 1/3。一行放不进一个 block 时（比如 4096 列、BLOCK 1024），block 仍负责一整行，在内部循环 4 次，每次读一个 tile 加进同一个累加器，最后 `tl.sum` 归约。不能把 4 个 tile 分给 4 个 block，否则一行的部分和散在不同 block 里，只能经 HBM 再合并。
+写 Softmax 会遇到跨元素归约（求整行最大值和总和），按行宽分两种情况处理：
 
-matmul 是两者的组合。每个 block 负责 C 的一个 `BLOCK_M × BLOCK_N` tile，沿 k 方向循环：
+1. 整行放得进一个块：每个块负责一行，取 `BLOCK = next_power_of_2(N)`，越界列用 `other=-float("inf")` 填充，求指数后正好变成 0，不干扰分母求和。如果误填成 0，`[5, 5, 5]` 这行分母会多出一项 `e^(0-5)`，算出的每个概率会偏成约 0.3326，偏离真实的 1/3。
+2. 行太宽放不进一个块（如 4096 列、块宽 1024）：依然让同一个块包揽整行，在内部循环 4 次，每次读一个小块累加进同一个寄存器累加器，循环结束后再做 `tl.sum` 归约。不能把 4 个小块拆给 4 个不同线程块，否则局部和散在不同 SM 里，还得写回 HBM 才能合并。
+
+矩阵乘把分块循环和融合结合到一起。每个块负责输出矩阵 `C` 的一个 `BLOCK_M × BLOCK_N` 小块，沿 `k` 维度循环加载与乘加（示意代码）：
 
 ```python
 acc = tl.zeros([BLOCK_M, BLOCK_N], dtype=tl.float32)     # 累加器用 fp32，输入可以是 bf16
@@ -227,9 +280,11 @@ acc = tl.maximum(acc, 0.0)                               # ReLU 在写回前做�
 tl.store(c_ptrs, acc, mask=...)
 ```
 
-（示意。）每个 tile 读 `(BLOCK_M + BLOCK_N) × K` 个元素，总读取量是 `MNK × (1/BLOCK_M + 1/BLOCK_N)`，64×64 的 tile 时为 MNK/32，比朴素写法的 2MNK 少 64 倍。最后一行的 ReLU 展示了 tiling 附带的好处：激活函数直接融合进矩阵乘的尾巴（epilogue）。
+每个输出块读 `(BLOCK_M + BLOCK_N) × K` 个元素，全矩阵总读取量是 `MNK × (1 / BLOCK_M + 1 / BLOCK_N)`。用 `64 × 64` 分块时总读取量为 `MNK / 32`，比朴素写法的 `2MNK` 少搬 64 倍。倒数第二行的 `tl.maximum` 顺手把 ReLU 融进了矩阵乘写回前的尾巴（epilogue），省掉一次完整 HBM 往返。
 
-块大小怎么选没有通用答案。块太大，每个线程占的寄存器多，SM 上能驻留的 warp 少（occupancy 低），延迟藏不住；块太小，复用不够。例如每个 block 128 线程、每线程用 160 个寄存器，一个 SM 的 65536 个寄存器只够放 3 个 block，即 12 个 warp，occupancy 为 12/64 = 18.75%。occupancy 低不一定慢，让每个线程多干点活（thread coarsening）有时更快。实际做法是 `@triton.autotune` 列出若干组 `BLOCK_*`、`num_warps`、`num_stages`，第一次调用时都跑一遍，按 shape 缓存最快的那组。
+块大小没有万能默认值。块太大，单线程占用的寄存器激增，SM 上能同时驻留的 Warp 变少（即占用率 occupancy 下降），显存延迟藏不住；块太小，数据复用率又不够。例如每块 128 线程、单线程占 160 个寄存器，单 SM 的 65536 个寄存器只够放 3 个块（12 个 Warp），占用率只有 `12 / 64 = 18.75%`。
+
+→ 占用率低未必更慢，让单线程多扛一点工作（thread coarsening）有时吞吐更高。工程上不靠手猜，直接给核函数挂 `@triton.autotune`，列出几组 `BLOCK_*`、`num_warps`、`num_stages` 候选配置，首次调用实跑一遍，按输入形状缓存最快组合。
 
 ```quiz
 多选：关于 Triton 的 block 编程模型，哪些说法正确？
@@ -242,22 +297,34 @@ tl.store(c_ptrs, acc, mask=...)
 > Triton 不暴露线程级同步；block 的个数由 launch 时的 grid 决定，`num_warps` 决定每个 block 内有多少个 warp。
 ```
 
-## 从 PyTorch 到机器码：CUDA 软件栈
+## CUDA 软件栈与编译
 
-写完 kernel，还要知道它怎么跑到卡上。从下往上四层：
+从 PyTorch 代码到显卡真正跑起来，中间自底向上隔着四层软件栈：
 
-| 层 | 是什么 | 怎么看 |
-|---|---|---|
-| driver | 内核模块 + 用户态库 `libcuda`，直接驱动硬件 | `nvidia-smi` 的 Driver Version |
-| CUDA runtime / toolkit | `libcudart`（`cudaMalloc` 等）、编译器 `nvcc` | `nvcc --version` |
-| 加速库 | cuBLAS（矩阵乘）、cuDNN（神经网络算子）、NCCL（多卡通信） | 各自的 `.so` |
-| PyTorch | 把 `a @ b` 分派给上面的库或自己的 kernel | `torch.version.cuda` |
+1. 显卡驱动（Driver）：内核模块加用户态库 `libcuda`，直接操纵硬件，用 `nvidia-smi` 看 Driver Version。
+2. CUDA 运行时与工具链（Runtime / Toolkit）：包含 `libcudart`（提供 `cudaMalloc` 等接口）和编译器 `nvcc`，用 `nvcc --version` 查看。
+3. 加速库：cuBLAS（矩阵乘）、cuDNN（神经网络算子）、NCCL（多卡通信），以 `.so` 动态库形式提供。
+4. 深度学习框架（PyTorch）：负责把 `a @ b` 分派给加速库或内置核函数，用 `torch.version.cuda` 查看绑定的运行时版本。
 
-`nvidia-smi` 右上角的 CUDA Version 是 driver **最高支持**的 CUDA 版本，不代表装了 toolkit。Linux 上 pip 装的 CUDA 版 PyTorch 把 runtime、cuBLAS、cuDNN、NCCL 都作为依赖装进了 venv，运行时只依赖宿主机的 driver；只有编译自己的 CUDA 扩展才需要 `nvcc`（编译和链接的机制见 [[编译链接与 Python 扩展]]）。由此得到第一条兼容规则：**程序自带的 runtime 不能比 driver 新**，driver 则向后兼容旧程序。容器隔离整个用户态，但不隔离 driver，容器里看到的是宿主机的 driver。
+排查环境报错时，两条兼容规则能解释九成问题。
 
-第二条规则关于架构。`nvcc` 先把 `.cu` 编译成 **PTX**（一种面向虚拟架构 `compute_XY` 的中间汇编，Triton 也编译到这一层），再由 `ptxas` 编译成某个具体架构 `sm_XY` 的机器码 **SASS**。XY 是 compute capability：A100 是 8.0，H100 是 9.0，B200 是 10.0。SASS 只在同一主版本内向上兼容（`sm_80` 能跑在 8.6 上，不能跑在 9.0 上）；PTX 可以被 driver 当场 JIT 成任何更新架构的 SASS。两者都缺，就是熟悉的 `no kernel image is available for execution on the device`。所以编译扩展时用 `TORCH_CUDA_ARCH_LIST="8.0;9.0+PTX"` 这样的写法，既给已知的卡放 SASS，也给未来的卡留一份 PTX。
+第一条是驱动与运行时兼容。`nvidia-smi` 右上角显示的 CUDA Version 是当前驱动**最高支持**的 CUDA 版本，不代表机器装了工具链。Linux 下通过 pip 安装的 CUDA 版 PyTorch 会把 runtime、cuBLAS、cuDNN、NCCL 打包进虚拟环境，运行时只依赖宿主机驱动；只有自己编译 CUDA C++ 扩展时才需要 `nvcc`（编译链接机制见 [[编译链接与 Python 扩展]]）。
 
-kernel 名字也透露了这些信息。profiler 里看到 `cutlass3x_sm100_..._64x64x16_...` 这样的名字：CUTLASS 是 NVIDIA 的模板库，`sm100` 是 Blackwell，`64x64x16` 是 tile 形状。PyTorch 会按张量形状挑不同的 kernel，同一个 `a @ b` 在 dim = 128 和 dim = 2048 时调用的就不是同一个。
+由此得出硬约束：程序自带的 runtime 不能比宿主机驱动新，驱动则向后兼容旧程序。Docker 容器隔离用户态但不隔离内核驱动，容器里复用的就是宿主机驱动。
+
+第二条是跨代架构兼容。无论写 CUDA C++ 还是 Triton，代码都要经过两级编译才能落到具体硬件上：
+
+```mermaid
+flowchart LR
+    Src[".cu 或 Triton 源码"] --> PTX["PTX 虚拟汇编 (compute_XY)"]
+    PTX -->|"ptxas 离线编译 / 驱动 JIT"| SASS["SASS 机器码 (sm_XY)"]
+```
+
+其中的 `XY` 是计算能力版本号（compute capability）：A100 是 8.0，H100 是 9.0，B200 是 10.0。SASS 机器码只在同一主版本内向上兼容（`sm_80` 能跑在 8.6 的 RTX 3090 上，跑不到 9.0 的 H100 上）；驱动则可以在运行时把 PTX 中间汇编即时编译（JIT）成任意更新架构的 SASS。
+
+如果可执行文件里既缺目标卡对应主版本的 SASS、又没附带 PTX，就会抛出经典的 `no kernel image is available for execution on the device`。编译自定义扩展时设置 `TORCH_CUDA_ARCH_LIST="8.0;9.0+PTX"`，既给常见显卡预编 SASS 省去启动延迟，又给未来的新卡留一份 PTX 兜底。
+
+在 profiler 里看到的核函数名也直接暴露了底层调度，例如 `cutlass3x_sm100_..._64x64x16_...` 表示来自 NVIDIA 的 CUTLASS 模板库、面向 Blackwell（`sm100`）、分块尺寸 `64 × 64 × 16`。同一句 `a @ b`，PyTorch 在维度 128 和维度 2048 时会按张量形状分派给完全不同的核函数。
 
 ```quiz
 单选：一个 CUDA 扩展只用 `-gencode arch=compute_80,code=sm_80` 编译（只有 SASS，没有 PTX）。它能在哪些卡上直接运行？
@@ -269,16 +336,28 @@ kernel 名字也透露了这些信息。profiler 里看到 `cutlass3x_sm100_..._
 > 能跨主版本的是 PTX，靠 driver JIT；这里没有嵌入 PTX，driver 也不会反编译 SASS，所以 H100 上会报 no kernel image。
 ```
 
-## 记住这三件事
-
-1. GPU 的算力远多于带宽能喂饱的量（H100 SXM5 每读 1 字节 HBM 要做约 295 次 BF16 运算），所以先用 roofline 判断算子是 memory-bound 还是 compute-bound，再决定优化方向。
-2. 几乎所有 kernel 优化都是在少碰 HBM：融合减少往返，低精度减少字节，tiling 把重复读挪到 shared memory，合并访存让每次事务不浪费。
-3. Triton 让你按 block 写 kernel，结构永远是"定位 block → 算下标和 mask → load → 片上计算 → store"，块大小靠 autotune 而不是猜。
-
 ## 延伸阅读
 
-- Stanford CS336 Lecture 5（GPU 与 TPU）、Lecture 6（Kernel 与 Triton）课件与代码：https://github.com/stanford-cs336/lectures
-- NVIDIA H100 Tensor Core GPU Architecture 白皮书；CUDA C++ Programming Guide（执行模型、内存层级、compute capability）
-- Triton 官方教程（vector add、fused softmax、matmul）：https://triton-lang.org/main/getting-started/tutorials/
-- Horace He, Making Deep Learning Go Brrrr From First Principles：https://horace.io/brrr_intro.html
-- How to Scale Your Model（JAX 团队），GPU 与 TPU 两章：https://jax-ml.github.io/scaling-book/
+- [Stanford CS336 Lecture 5–6（GPU、TPU 与 Triton Kernel 课件与代码）](https://github.com/stanford-cs336/lectures)
+- [NVIDIA H100 Tensor Core GPU Architecture 白皮书与 CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
+- [Triton 官方教程（vector add、fused softmax、matmul）](https://triton-lang.org/main/getting-started/tutorials/)
+- [Horace He, Making Deep Learning Go Brrrr From First Principles](https://horace.io/brrr_intro.html)
+- [How to Scale Your Model（JAX 团队）：GPU 与 TPU 章节](https://jax-ml.github.io/scaling-book/)
+
+<details class="course-glossary">
+<summary>术语速查</summary>
+
+- `SM`：流式多处理器（Streaming Multiprocessor），GPU 芯片里可独立调度和计算的处理器模块。
+- `Warp`：硬件调度的最小线程组，由 32 个编号连续的线程组成，每周期同步执行同一条指令。
+- `Tensor Core`：SM 内专门做小矩阵乘加的硬件单元，吞吐远高于普通标量 CUDA 核心。
+- `Shared Memory`：位于每个 SM 片上的高速 SRAM，与 L1 共用物理空间，但由程序显式管理驻留与排布。
+- `算术强度`：总浮点运算次数除以总显存读写字节数，决定算子受限于显存带宽还是芯片算力。
+- `Roofline 模型`：以算术强度为横轴、可达算力为纵轴的性能上限图，拐点等于峰值算力除以显存带宽。
+- `算子融合`：把多个连续算子合并进单个核函数，中间结果留在寄存器，避免反复读写片外显存。
+- `合并访存`：同一时刻一个 Warp 内相邻线程访问相邻显存地址，使硬件合并成最少的内存事务。
+- `Bank Conflict`：共享内存按 32 个存储体分列，多个线程同时访问同一存储体的不同地址导致串行排队。
+- `Tiling`：把大矩阵切成能放进片上共享内存的小块循环计算，把重复读取转移到片上完成。
+- `Wave Quantization`：线程块总数略超 SM 整数倍时，多出的波次只有少量 SM 工作、其余空等造成的耗时跃升。
+- `PTX / SASS`：PTX 是面向虚拟架构的 CUDA 中间汇编，可由驱动即时编译；SASS 是绑定具体显卡主版本的原生机器码。
+
+</details>

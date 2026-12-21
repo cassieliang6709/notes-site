@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 395" width="720" height="395">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel-red { fill: #fff1f2; stroke: #fda4af; stroke-width: 1.3; }
+      .panel-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .h-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #be123c; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .box { fill: #ffffff; stroke-width: 1.2; }
+      .box-title-dark { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .box-title-orange { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #9a3412; }
+      .body { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .body-strong { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .body-red { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #be123c; }
+      .body-orange { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .mono-red { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #be123c; }
+      .mono-slate { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .badge-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .arrow-red { stroke: #e11d48; stroke-width: 1.5; fill: none; marker-end: url(#arr-red); }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="394" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="29">榜单虚高的两条主通道：数据污染与评委偏置</text>
+  <text class="sub" x="24" y="47">模型真实能力未变时，训练端泄题与评审端偏心如何各自抬高评测分数</text>
+
+  <!-- Left Panel: Data Contamination -->
+  <rect class="panel-red" x="20" y="66" width="332" height="308" rx="8"/>
+  <text class="h-red" x="186" y="90" text-anchor="middle">通道一：训练端数据污染（背过题）</text>
+
+  <!-- Step 1 -->
+  <rect class="box" x="36" y="102" width="300" height="46" rx="6" stroke="#fda4af"/>
+  <text class="box-title-dark" x="186" y="121" text-anchor="middle">公开题库、答案与解析博客流入网页</text>
+  <text class="body" x="186" y="138" text-anchor="middle">随全网爬虫混入预训练或微调语料</text>
+
+  <line class="arrow-red" x1="186" y1="148" x2="186" y2="173"/>
+
+  <!-- Step 2: Order sensitivity comparison -->
+  <rect class="box" x="36" y="176" width="300" height="104" rx="6" stroke="#fda4af"/>
+  <text class="body-strong" x="186" y="195" text-anchor="middle">黑盒检出信号：同一批题改变拼接顺序</text>
+
+  <rect x="48" y="205" width="124" height="48" rx="5" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.2"/>
+  <text class="body-red" x="110" y="224" text-anchor="middle">原题原序拼接</text>
+  <text class="mono-red" x="110" y="242" text-anchor="middle">log 概率偏高</text>
+
+  <text class="h-red" x="186" y="234" text-anchor="middle">&gt;</text>
+
+  <rect x="200" y="205" width="124" height="48" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text class="body-strong" x="262" y="224" text-anchor="middle">随机打乱题序</text>
+  <text class="mono-slate" x="262" y="242" text-anchor="middle">log 概率下降</text>
+
+  <text class="body" x="186" y="271" text-anchor="middle">题目之间本可交换，偏爱原序暴露背题痕迹</text>
+
+  <line class="arrow-red" x1="186" y1="280" x2="186" y2="304"/>
+
+  <!-- Step 3: Outcome -->
+  <rect x="36" y="307" width="300" height="54" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.3"/>
+  <rect x="86" y="314" width="200" height="20" rx="10" fill="#be123c"/>
+  <text class="badge-txt" x="186" y="328" text-anchor="middle">结果：榜上高分、新题泛化失效</text>
+  <text class="body-strong" x="186" y="352" text-anchor="middle">对策：n-gram 去重 · 动态新题 · 私有测试集</text>
+
+  <!-- Right Panel: Judge Bias -->
+  <rect class="panel-orange" x="368" y="66" width="332" height="308" rx="8"/>
+  <text class="h-orange" x="534" y="90" text-anchor="middle">通道二：评审端评委偏置（裁判偏心）</text>
+
+  <!-- Bias 1: Position Bias -->
+  <rect class="box" x="384" y="102" width="300" height="88" rx="6" stroke="#fdba74"/>
+  <text class="box-title-orange" x="396" y="121">1. 位置偏置：同内容排在前面更易获胜</text>
+
+  <rect x="396" y="131" width="118" height="30" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text class="body-orange" x="455" y="150" text-anchor="middle">位置 1（胜率偏高）</text>
+
+  <text class="body-strong" x="534" y="150" text-anchor="middle">vs</text>
+
+  <rect x="554" y="131" width="118" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text class="body" x="613" y="150" text-anchor="middle">位置 2（胜率吃亏）</text>
+
+  <text class="body" x="396" y="180">对策：交换 A / B 顺序各评一次，矛盾判平局</text>
+
+  <!-- Bias 2: Length Bias -->
+  <rect class="box" x="384" y="200" width="300" height="98" rx="6" stroke="#fdba74"/>
+  <text class="box-title-orange" x="396" y="219">2. 长度偏置：信息相同，写得更长更讨喜</text>
+
+  <text class="body-strong" x="396" y="241">精简回答</text>
+  <rect x="454" y="230" width="84" height="14" rx="3" fill="#94a3b8"/>
+  <text class="body" x="546" y="241">原始胜率吃亏</text>
+
+  <text class="body-orange" x="396" y="265">拉长铺垫</text>
+  <rect x="454" y="254" width="154" height="14" rx="3" fill="#ea580c"/>
+  <text class="body-orange" x="616" y="265">胜率虚高</text>
+
+  <text class="body" x="396" y="288">对策：回归扣除长度（LC 胜率）+ 评分细则</text>
+
+  <!-- Outcome -->
+  <rect x="384" y="307" width="300" height="54" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.3"/>
+  <rect x="434" y="314" width="200" height="20" rx="10" fill="#c2410c"/>
+  <text class="badge-txt" x="534" y="328" text-anchor="middle">结果：靠排版与凑字数拉高排名</text>
+  <text class="body-strong" x="534" y="352" text-anchor="middle">另防自我偏好：换异族裁判或多模型集成</text>
+</svg>

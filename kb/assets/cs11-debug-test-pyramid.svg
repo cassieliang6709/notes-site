@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .lbl { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .lblb { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .step { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; }
+      .step-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .l1 { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.3; }
+      .l2 { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .l3 { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .bad { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .okt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .badt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .e { stroke: #64748b; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="30">先定位根因，再用测试金字塔和 CI 门禁把它锁住</text>
+  <text class="sub" x="24" y="48">修好一个 bug 的完整动作：读线索、二分、写失败测试、让每次提交都过检查</text>
+
+  <!-- Panel A: debugging -->
+  <rect class="panel" x="24" y="62" width="328" height="188" rx="8"/>
+  <text class="h" x="38" y="86">定位：从错误信息到根因</text>
+  <rect class="step-b" x="40" y="98" width="296" height="34" rx="6"/>
+  <text class="lbl" x="52" y="120">1  读 traceback：错误类型 → 出错位置 → 调用者</text>
+  <line class="e" x1="188" y1="133" x2="188" y2="146" marker-end="url(#ar)"/>
+  <rect class="step" x="40" y="148" width="296" height="34" rx="6"/>
+  <text class="lbl" x="52" y="170">2  二分：日志、pdb、git bisect 逐段排除</text>
+  <line class="e" x1="188" y1="183" x2="188" y2="196" marker-end="url(#ar)"/>
+  <rect class="step" x="40" y="198" width="296" height="34" rx="6"/>
+  <text class="lbl" x="52" y="220">3  修复前先写失败的测试，再让它变绿</text>
+
+  <!-- Panel B: pyramid -->
+  <rect class="panel" x="368" y="62" width="328" height="188" rx="8"/>
+  <text class="h" x="382" y="86">测试金字塔：下层多而快，上层少而慢</text>
+  <polygon class="l1" points="514,96 550,96 572,126 492,126"/>
+  <text class="lblb" x="532" y="116" text-anchor="middle">端到端</text>
+  <polygon class="l2" points="490,130 574,130 604,170 460,170"/>
+  <text class="lblb" x="532" y="154" text-anchor="middle">集成测试</text>
+  <polygon class="l3" points="458,174 606,174 642,222 422,222"/>
+  <text class="lblb" x="532" y="195" text-anchor="middle">单元测试</text>
+  <text class="mono" x="532" y="211" text-anchor="middle">pytest</text>
+  <text class="sub" x="584" y="116">少，慢，贵</text>
+  <text class="sub" x="612" y="154">适量</text>
+  <text class="sub" x="644" y="203">多，快</text>
+  <text class="sub" x="382" y="242">回归测试放在能复现它的最低一层</text>
+
+  <!-- Panel C: CI gate -->
+  <rect class="panel" x="24" y="262" width="672" height="126" rx="8"/>
+  <text class="h" x="38" y="284">CI 门禁：每次 push 和 PR 都在干净机器上跑一遍</text>
+
+  <rect class="step-b" x="38" y="296" width="70" height="38" rx="6"/>
+  <text class="lbl" x="73" y="312" text-anchor="middle">触发</text>
+  <text class="mono" x="73" y="326" text-anchor="middle">push / PR</text>
+  <line class="e" x1="109" y1="315" x2="125" y2="315" marker-end="url(#ar)"/>
+
+  <rect class="step" x="126" y="296" width="120" height="38" rx="6"/>
+  <text class="lbl" x="186" y="312" text-anchor="middle">按锁文件装依赖</text>
+  <text class="mono" x="186" y="326" text-anchor="middle">uv sync --locked</text>
+  <line class="e" x1="247" y1="315" x2="263" y2="315" marker-end="url(#ar)"/>
+
+  <rect class="step" x="264" y="296" width="140" height="38" rx="6"/>
+  <text class="lbl" x="334" y="312" text-anchor="middle">格式检查</text>
+  <text class="mono" x="334" y="326" text-anchor="middle">ruff format --check</text>
+  <line class="e" x1="405" y1="315" x2="421" y2="315" marker-end="url(#ar)"/>
+
+  <rect class="step" x="422" y="296" width="112" height="38" rx="6"/>
+  <text class="lbl" x="478" y="312" text-anchor="middle">静态检查</text>
+  <text class="mono" x="478" y="326" text-anchor="middle">ruff check .</text>
+  <line class="e" x1="535" y1="315" x2="551" y2="315" marker-end="url(#ar)"/>
+
+  <rect class="step" x="552" y="296" width="110" height="38" rx="6"/>
+  <text class="lbl" x="607" y="312" text-anchor="middle">跑测试</text>
+  <text class="mono" x="607" y="326" text-anchor="middle">pytest -q</text>
+
+  <rect class="ok" x="38" y="350" width="206" height="26" rx="13"/>
+  <text class="okt" x="141" y="367" text-anchor="middle">全绿：PR 才能合并进主干</text>
+  <rect class="bad" x="258" y="350" width="236" height="26" rx="13"/>
+  <text class="badt" x="376" y="367" text-anchor="middle">任一步退出码非 0：红叉，拦住合并</text>
+  <text class="sub" x="510" y="367">本地 hook 可跳过，CI 不能</text>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" width="720" height="402">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .sec { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .card-w { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .card-o { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.3; }
+      .card-r { fill: #fef2f2; stroke: #f87171; stroke-width: 1.3; }
+      .card-g { fill: #f0fdf4; stroke: #4ade80; stroke-width: 1.3; }
+      .card-b { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.3; }
+      .h-s { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .h-o { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-r { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .h-g { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-b { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .warn { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .arr { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#ag); }
+      .pill-b { fill: #dbeafe; stroke: #93c5fd; stroke-width: 1; }
+      .pill-o { fill: #ffedd5; stroke: #fdba74; stroke-width: 1; }
+      .pill-tb { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e40af; }
+      .pill-to { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #9a3412; }
+    </style>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="401" rx="10"/>
+  <text class="title" x="24" y="29">Gated DeltaNet 三步状态更新与 3:1 混合层结构</text>
+  <text class="sub" x="24" y="47">先整体衰减旧状态，再按方向扣除旧值并写入新值；每 3 层线性配 1 层全注意力</text>
+
+  <!-- TOP PANEL: GDN 3-step update -->
+  <rect class="panel" x="24" y="60" width="672" height="168" rx="8"/>
+  <text class="sec" x="38" y="81">单步状态更新公式：S_t = α_t · S_{t-1} (I - β_t k_t k_tᵀ) + β_t v_t k_tᵀ</text>
+
+  <!-- Step 0: Previous state -->
+  <rect class="card-w" x="38" y="96" width="104" height="94" rx="6"/>
+  <text class="h-s" x="90" y="118" text-anchor="middle">旧状态 S_{t-1}</text>
+  <text class="mono" x="90" y="142" text-anchor="middle">d × d 矩阵</text>
+  <text class="body" x="90" y="166" text-anchor="middle">压缩历史键值</text>
+
+  <line class="arr" x1="142" y1="143" x2="166" y2="143"/>
+
+  <!-- Step 1: Global forget gate -->
+  <rect class="card-o" x="170" y="96" width="144" height="94" rx="6"/>
+  <text class="h-o" x="242" y="118" text-anchor="middle">1. 全局遗忘衰减</text>
+  <text class="mono" x="242" y="142" text-anchor="middle">乘 α_t ∈ (0, 1)</text>
+  <text class="body" x="242" y="162" text-anchor="middle">话题切换时缩小 α_t</text>
+  <text class="body" x="242" y="179" text-anchor="middle">快速淡化过时历史</text>
+
+  <line class="arr" x1="314" y1="143" x2="338" y2="143"/>
+
+  <!-- Step 2: Erase old value along k_t -->
+  <rect class="card-r" x="342" y="96" width="156" height="94" rx="6"/>
+  <text class="h-r" x="420" y="118" text-anchor="middle">2. 擦除 k_t 方向旧值</text>
+  <text class="mono" x="420" y="142" text-anchor="middle">乘 (I - β_t k_t k_tᵀ)</text>
+  <text class="body" x="420" y="162" text-anchor="middle">先查旧预测 S_{t-1} k_t</text>
+  <text class="body" x="420" y="179" text-anchor="middle">只清空当前键的旧记录</text>
+
+  <line class="arr" x1="498" y1="143" x2="522" y2="143"/>
+
+  <!-- Step 3: Write new value & query -->
+  <rect class="card-g" x="526" y="96" width="156" height="94" rx="6"/>
+  <text class="h-g" x="604" y="118" text-anchor="middle">3. 写入新值并输出</text>
+  <text class="mono" x="604" y="142" text-anchor="middle">+ β_t v_t k_tᵀ → S_t</text>
+  <text class="body" x="604" y="162" text-anchor="middle">精准覆盖键 k_t 的值</text>
+  <text class="body" x="604" y="179" text-anchor="middle">查询输出 o_t = S_t q_t</text>
+
+  <text class="warn" x="38" y="213">稳定性红线：k_t 必须先做 L2 归一化（‖k_t‖₂ = 1），否则特征值超出 (-1, 1] 会导致长序列状态发散</text>
+
+  <!-- BOTTOM PANEL: 3:1 Hybrid Architecture -->
+  <rect class="panel" x="24" y="242" width="672" height="144" rx="8"/>
+  <text class="sec" x="38" y="263">3:1 混合层排布（如 Qwen3-Next、Kimi Linear：按 4 层一组循环堆叠）</text>
+
+  <!-- Layer 1 -->
+  <rect class="card-b" x="38" y="276" width="112" height="58" rx="6"/>
+  <text class="h-b" x="94" y="299" text-anchor="middle">Layer 1 · GDN</text>
+  <text class="mono" x="94" y="320" text-anchor="middle">固定状态 O(1)</text>
+
+  <line class="arr" x1="150" y1="305" x2="168" y2="305"/>
+
+  <!-- Layer 2 -->
+  <rect class="card-b" x="172" y="276" width="112" height="58" rx="6"/>
+  <text class="h-b" x="228" y="299" text-anchor="middle">Layer 2 · GDN</text>
+  <text class="mono" x="228" y="320" text-anchor="middle">固定状态 O(1)</text>
+
+  <line class="arr" x1="284" y1="305" x2="302" y2="305"/>
+
+  <!-- Layer 3 -->
+  <rect class="card-b" x="306" y="276" width="112" height="58" rx="6"/>
+  <text class="h-b" x="362" y="299" text-anchor="middle">Layer 3 · GDN</text>
+  <text class="mono" x="362" y="320" text-anchor="middle">固定状态 O(1)</text>
+
+  <line class="arr" x1="418" y1="305" x2="436" y2="305"/>
+
+  <!-- Layer 4: Full Attention / MLA -->
+  <rect class="card-o" x="440" y="276" width="160" height="58" rx="6"/>
+  <text class="h-o" x="520" y="299" text-anchor="middle">Layer 4 · 全注意力 / MLA</text>
+  <text class="mono" x="520" y="320" text-anchor="middle">保留逐词 KV 缓存</text>
+
+  <line class="arr" x1="600" y1="305" x2="618" y2="305"/>
+
+  <!-- Repeat chip -->
+  <rect class="card-w" x="622" y="286" width="60" height="38" rx="6"/>
+  <text class="h-s" x="652" y="309" text-anchor="middle">× N 组</text>
+
+  <!-- Summary pills -->
+  <rect class="pill-b" x="38" y="346" width="380" height="28" rx="6"/>
+  <text class="pill-tb" x="228" y="364" text-anchor="middle">75% 线性层：整网 KV 显存与 Decode 带宽砍掉约 3/4</text>
+
+  <rect class="pill-o" x="440" y="346" width="242" height="28" rx="6"/>
+  <text class="pill-to" x="561" y="364" text-anchor="middle">25% 全注意力：兜底精确检索与原样复制</text>
+</svg>

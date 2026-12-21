@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.4; }
+      .card-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.4; }
+      .card-slate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-slate { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .badge-blue { fill: #2563eb; }
+      .badge-orange { fill: #ea580c; }
+      .badge-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .chip { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .kv-box { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.1; }
+      .w-box { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .arrow { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="339" rx="10"/>
+  <text class="title" x="24" y="30">Decode 合并批次（Batch = 4）：模型权重共享 vs KV 缓存独立</text>
+  <text class="sub" x="24" y="48">同一 Transformer 层内两类数据在显存搬运上的完全相反表现</text>
+
+  <!-- Input column -->
+  <rect class="card-slate" x="24" y="72" width="112" height="236" rx="8"/>
+  <text class="h-slate" x="80" y="95" text-anchor="middle">输入：4 条请求</text>
+  <text class="sub" x="80" y="112" text-anchor="middle">拼成 [4 × d] 矩阵</text>
+  <rect class="chip" x="38" y="130" width="84" height="30" rx="5"/>
+  <text class="mono" x="80" y="149" text-anchor="middle">Req 1 (1×d)</text>
+  <rect class="chip" x="38" y="170" width="84" height="30" rx="5"/>
+  <text class="mono" x="80" y="189" text-anchor="middle">Req 2 (1×d)</text>
+  <rect class="chip" x="38" y="210" width="84" height="30" rx="5"/>
+  <text class="mono" x="80" y="229" text-anchor="middle">Req 3 (1×d)</text>
+  <rect class="chip" x="38" y="250" width="84" height="30" rx="5"/>
+  <text class="mono" x="80" y="269" text-anchor="middle">Req 4 (1×d)</text>
+
+  <line class="arrow" x1="136" y1="190" x2="162" y2="190"/>
+
+  <!-- Stage 1: QKV Projection -->
+  <rect class="card-blue" x="166" y="72" width="154" height="236" rx="8"/>
+  <text class="h-blue" x="243" y="96" text-anchor="middle">1. Q / K / V 投影</text>
+  <rect class="w-box" x="186" y="118" width="114" height="72" rx="6"/>
+  <text class="h-blue" x="243" y="148" text-anchor="middle">模型权重 W</text>
+  <text class="sub" x="243" y="168" text-anchor="middle">4 条请求共用 1 份</text>
+  <rect class="badge-blue" x="184" y="210" width="118" height="24" rx="12"/>
+  <text class="badge-txt" x="243" y="226" text-anchor="middle">显存只搬 1 次</text>
+  <text class="body" x="243" y="258" text-anchor="middle">算术强度近似 × 4</text>
+  <text class="sub" x="243" y="276" text-anchor="middle">推向 Compute-Bound</text>
+
+  <line class="arrow" x1="320" y1="190" x2="346" y2="190"/>
+
+  <!-- Stage 2: Attention KV Cache -->
+  <rect class="card-orange" x="350" y="72" width="174" height="236" rx="8"/>
+  <text class="h-orange" x="437" y="96" text-anchor="middle">2. Attention 计算</text>
+  <rect class="kv-box" x="368" y="112" width="138" height="20" rx="4"/>
+  <text class="mono" x="437" y="126" text-anchor="middle">读 Req 1 历史 KV</text>
+  <rect class="kv-box" x="368" y="137" width="138" height="20" rx="4"/>
+  <text class="mono" x="437" y="151" text-anchor="middle">读 Req 2 历史 KV</text>
+  <rect class="kv-box" x="368" y="162" width="138" height="20" rx="4"/>
+  <text class="mono" x="437" y="176" text-anchor="middle">读 Req 3 历史 KV</text>
+  <rect class="kv-box" x="368" y="187" width="138" height="20" rx="4"/>
+  <text class="mono" x="437" y="201" text-anchor="middle">读 Req 4 历史 KV</text>
+  <rect class="badge-orange" x="372" y="220" width="130" height="24" rx="12"/>
+  <text class="badge-txt" x="437" y="236" text-anchor="middle">显存必须搬 4 份</text>
+  <text class="body" x="437" y="264" text-anchor="middle">算术强度保持不变</text>
+  <text class="sub" x="437" y="282" text-anchor="middle">仍为 Memory-Bound</text>
+
+  <line class="arrow" x1="524" y1="190" x2="550" y2="190"/>
+
+  <!-- Stage 3: O Proj + MLP -->
+  <rect class="card-blue" x="554" y="72" width="142" height="236" rx="8"/>
+  <text class="h-blue" x="625" y="96" text-anchor="middle">3. O 投影 + MLP</text>
+  <rect class="w-box" x="570" y="118" width="110" height="72" rx="6"/>
+  <text class="h-blue" x="625" y="148" text-anchor="middle">模型权重 W</text>
+  <text class="sub" x="625" y="168" text-anchor="middle">4 条请求共用 1 份</text>
+  <rect class="badge-blue" x="568" y="210" width="114" height="24" rx="12"/>
+  <text class="badge-txt" x="625" y="226" text-anchor="middle">显存只搬 1 次</text>
+  <text class="body" x="625" y="258" text-anchor="middle">算术强度近似 × 4</text>
+  <text class="sub" x="625" y="276" text-anchor="middle">推向 Compute-Bound</text>
+</svg>

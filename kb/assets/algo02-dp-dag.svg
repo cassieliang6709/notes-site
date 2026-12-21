@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .sec-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .sec-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .panel-old { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .panel-new { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .node-root { fill: #ffffff; stroke: #64748b; stroke-width: 1.2; }
+      .node-dup3 { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .node-dup2 { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; }
+      .node-base { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; }
+      .node-dag { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .node-ans { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.4; }
+      .edge { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .arr-b { stroke: #2563eb; stroke-width: 1.5; fill: none; marker-end: url(#ab); }
+      .arr-arc { stroke: #64748b; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; marker-end: url(#as); }
+      .txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-b { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .txt-m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .txt-m-sub { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .note-red { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .note-blue { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .cell-h { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+      .cell-v { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .cell-ans { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">朴素递归树 vs 动态规划 DAG 记忆化查表（以 fib(5) 为例）</text>
+  <text class="sub" x="24" y="48">合并重叠子问题后，每个状态只算 1 次，总调用量从指数级 O(2^n) 压成线性 O(n)</text>
+
+  <!-- LEFT PANEL: Naive Recursion Tree -->
+  <rect class="panel-old" x="24" y="62" width="338" height="306" rx="8"/>
+  <text class="sec-red" x="38" y="84">朴素递归：重复展开同一子问题</text>
+  <text class="sub" x="38" y="101">fib(5) 共展开 15 个节点，越往下重复越多</text>
+
+  <!-- Tree Edges -->
+  <!-- L0 f(5)(205,128) to L1 f(4)(120,170), f(3)(290,170) -->
+  <line class="edge" x1="194" y1="139" x2="130" y2="159"/>
+  <line class="edge" x1="216" y1="139" x2="280" y2="159"/>
+  <!-- L1 f(4)(120,170) to L2 f(3)(75,214), f(2)(165,214) -->
+  <line class="edge" x1="112" y1="181" x2="82" y2="203"/>
+  <line class="edge" x1="128" y1="181" x2="158" y2="203"/>
+  <!-- L1 f(3)(290,170) to L2 f(2)(255,214), f(1)(326,214) -->
+  <line class="edge" x1="283" y1="181" x2="262" y2="203"/>
+  <line class="edge" x1="297" y1="181" x2="320" y2="203"/>
+  <!-- L2 f(3)(75,214) to L3 f(2)(54,258), f(1)(96,258) -->
+  <line class="edge" x1="70" y1="225" x2="58" y2="247"/>
+  <line class="edge" x1="80" y1="225" x2="92" y2="247"/>
+  <!-- L2 f(2)(165,214) to L3 f(1)(144,258), f(0)(186,258) -->
+  <line class="edge" x1="160" y1="225" x2="148" y2="247"/>
+  <line class="edge" x1="170" y1="225" x2="182" y2="247"/>
+  <!-- L2 f(2)(255,214) to L3 f(1)(234,258), f(0)(276,258) -->
+  <line class="edge" x1="250" y1="225" x2="238" y2="247"/>
+  <line class="edge" x1="260" y1="225" x2="272" y2="247"/>
+  <!-- L3 f(2)(54,258) to L4 f(1)(48,302), f(0)(88,302) -->
+  <line class="edge" x1="52" y1="269" x2="49" y2="291"/>
+  <line class="edge" x1="60" y1="269" x2="82" y2="291"/>
+
+  <!-- Tree Nodes (34x22 pills) -->
+  <!-- L0 -->
+  <rect class="node-root" x="188" y="117" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="205" y="132" text-anchor="middle">f(5)</text>
+
+  <!-- L1 -->
+  <rect class="node-root" x="103" y="159" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="120" y="174" text-anchor="middle">f(4)</text>
+  <rect class="node-dup3" x="273" y="159" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="290" y="174" text-anchor="middle">f(3)</text>
+
+  <!-- L2 -->
+  <rect class="node-dup3" x="58" y="203" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="75" y="218" text-anchor="middle">f(3)</text>
+  <rect class="node-dup2" x="148" y="203" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="165" y="218" text-anchor="middle">f(2)</text>
+  <rect class="node-dup2" x="238" y="203" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="255" y="218" text-anchor="middle">f(2)</text>
+  <rect class="node-base" x="309" y="203" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="326" y="218" text-anchor="middle">f(1)</text>
+
+  <!-- L3 -->
+  <rect class="node-dup2" x="37" y="247" width="34" height="22" rx="5"/>
+  <text class="txt-m" x="54" y="262" text-anchor="middle">f(2)</text>
+  <rect class="node-base" x="79" y="247" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="96" y="262" text-anchor="middle">f(1)</text>
+  <rect class="node-base" x="127" y="247" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="144" y="262" text-anchor="middle">f(1)</text>
+  <rect class="node-base" x="169" y="247" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="186" y="262" text-anchor="middle">f(0)</text>
+  <rect class="node-base" x="217" y="247" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="234" y="262" text-anchor="middle">f(1)</text>
+  <rect class="node-base" x="259" y="247" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="276" y="262" text-anchor="middle">f(0)</text>
+
+  <!-- L4 -->
+  <rect class="node-base" x="31" y="291" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="48" y="306" text-anchor="middle">f(1)</text>
+  <rect class="node-base" x="71" y="291" width="34" height="22" rx="5"/>
+  <text class="txt-m-sub" x="88" y="306" text-anchor="middle">f(0)</text>
+
+  <!-- Legend / Callout in Left Panel -->
+  <rect fill="#ffffff" stroke="#fecaca" stroke-width="1" x="38" y="328" width="310" height="28" rx="6"/>
+  <rect class="node-dup3" x="48" y="335" width="14" height="14" rx="3"/>
+  <text class="note-red" x="67" y="346">f(3) 算 2 次</text>
+  <rect class="node-dup2" x="140" y="335" width="14" height="14" rx="3"/>
+  <text class="note-red" x="159" y="346">f(2) 算 3 次</text>
+  <text class="note-red" x="238" y="346">合计 15 次调用</text>
+
+  <!-- RIGHT PANEL: DP DAG + Memo Table -->
+  <rect class="panel-new" x="378" y="62" width="318" height="306" rx="8"/>
+  <text class="sec-blue" x="392" y="84">动态规划：压成有向无环图（DAG）</text>
+  <text class="sub" x="392" y="101">每个状态只保留 1 个节点，按拓扑序填表复用</text>
+
+  <!-- DAG 2-step curved edges (alternating above and below: zero crossings) -->
+  <!-- Above: f(0)->f(2) and f(2)->f(4), peak y ~ 142 -->
+  <path class="arr-arc" d="M414 159 Q463 128 508 156"/>
+  <path class="arr-arc" d="M512 159 Q561 128 606 156"/>
+  <!-- Below: f(1)->f(3) and f(3)->f(5), peak y ~ 202 -->
+  <path class="arr-arc" d="M463 185 Q512 216 557 188"/>
+  <path class="arr-arc" d="M561 185 Q610 216 655 188"/>
+
+  <!-- Clear legend pills outside arc envelopes -->
+  <rect class="pill" x="424" y="112" width="228" height="20" rx="10"/>
+  <text class="sub" x="538" y="126" text-anchor="middle">拓扑序从左向右推进，每节点仅算 1 次</text>
+  <rect class="pill" x="410" y="212" width="256" height="20" rx="10"/>
+  <text class="sub" x="538" y="226" text-anchor="middle">蓝实线：f(i-1)→f(i)  ·  灰虚线：f(i-2)→f(i)</text>
+
+  <!-- DAG 1-step horizontal arrows -->
+  <line class="arr-b" x1="431" y1="172" x2="443" y2="172"/>
+  <line class="arr-b" x1="480" y1="172" x2="492" y2="172"/>
+  <line class="arr-b" x1="529" y1="172" x2="541" y2="172"/>
+  <line class="arr-b" x1="578" y1="172" x2="590" y2="172"/>
+  <line class="arr-b" x1="627" y1="172" x2="639" y2="172"/>
+
+  <!-- DAG 6 unique nodes (34x26 at y=159..185) -->
+  <rect class="node-base" x="397" y="159" width="34" height="26" rx="5"/>
+  <text class="txt-m" x="414" y="176" text-anchor="middle">f(0)</text>
+
+  <rect class="node-base" x="446" y="159" width="34" height="26" rx="5"/>
+  <text class="txt-m" x="463" y="176" text-anchor="middle">f(1)</text>
+
+  <rect class="node-dag" x="495" y="159" width="34" height="26" rx="5"/>
+  <text class="txt-m" x="512" y="176" text-anchor="middle">f(2)</text>
+
+  <rect class="node-dag" x="544" y="159" width="34" height="26" rx="5"/>
+  <text class="txt-m" x="561" y="176" text-anchor="middle">f(3)</text>
+
+  <rect class="node-dag" x="593" y="159" width="34" height="26" rx="5"/>
+  <text class="txt-m" x="610" y="176" text-anchor="middle">f(4)</text>
+
+  <rect class="node-ans" x="642" y="159" width="34" height="26" rx="5"/>
+  <text class="txt-m" x="659" y="176" text-anchor="middle">f(5)</text>
+
+  <!-- Memoization / DP Table aligned below -->
+  <text class="txt-b" x="392" y="253">记忆化 / DP 查表（从左向右 O(1) 填格）</text>
+
+  <!-- Table header row (y=263..285) -->
+  <rect class="cell-h" x="392" y="263" width="48" height="22"/>
+  <rect class="cell-h" x="440" y="263" width="48" height="22"/>
+  <rect class="cell-h" x="488" y="263" width="48" height="22"/>
+  <rect class="cell-h" x="536" y="263" width="48" height="22"/>
+  <rect class="cell-h" x="584" y="263" width="48" height="22"/>
+  <rect class="cell-h" x="632" y="263" width="48" height="22"/>
+
+  <text class="txt-m-sub" x="416" y="278" text-anchor="middle">dp[0]</text>
+  <text class="txt-m-sub" x="464" y="278" text-anchor="middle">dp[1]</text>
+  <text class="txt-m-sub" x="512" y="278" text-anchor="middle">dp[2]</text>
+  <text class="txt-m-sub" x="560" y="278" text-anchor="middle">dp[3]</text>
+  <text class="txt-m-sub" x="608" y="278" text-anchor="middle">dp[4]</text>
+  <text class="txt-m-sub" x="656" y="278" text-anchor="middle">dp[5]</text>
+
+  <!-- Table value row (y=285..311) -->
+  <rect class="cell-v" x="392" y="285" width="48" height="26"/>
+  <rect class="cell-v" x="440" y="285" width="48" height="26"/>
+  <rect class="cell-v" x="488" y="285" width="48" height="26"/>
+  <rect class="cell-v" x="536" y="285" width="48" height="26"/>
+  <rect class="cell-v" x="584" y="285" width="48" height="26"/>
+  <rect class="cell-ans" x="632" y="285" width="48" height="26"/>
+
+  <text class="txt-m" x="416" y="302" text-anchor="middle">0</text>
+  <text class="txt-m" x="464" y="302" text-anchor="middle">1</text>
+  <text class="txt-m" x="512" y="302" text-anchor="middle">1</text>
+  <text class="txt-m" x="560" y="302" text-anchor="middle">2</text>
+  <text class="txt-m" x="608" y="302" text-anchor="middle">3</text>
+  <text class="txt-m" x="656" y="302" text-anchor="middle">5</text>
+
+  <!-- Summary Footer in Right Panel -->
+  <rect fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" x="392" y="328" width="288" height="28" rx="6"/>
+  <text class="note-blue" x="536" y="346" text-anchor="middle">总耗时 = 状态数 (n+1) × 单次合并 O(1) = O(n)</text>
+</svg>

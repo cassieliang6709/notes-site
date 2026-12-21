@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 376" width="700" height="376">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #64748b; }
+      .axis-label { font: 500 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .tick { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis { stroke: #475569; stroke-width: 1.4; }
+      .curve { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .c-exp { stroke: #b91c1c; }
+      .c-quad { stroke: #ea580c; }
+      .c-nlogn { stroke: #7c3aed; }
+      .c-lin { stroke: #2563eb; }
+      .c-log { stroke: #0d9488; }
+      .c-const { stroke: #16a34a; }
+      .pill { fill: #ffffff; stroke-width: 1.1; }
+      .lbl { font: 600 11px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; }
+      .callout-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .callout-title { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .callout-body { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="699" height="375" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="28" y="29">常见时间复杂度增长对比（n = 1 到 32）</text>
+  <text class="subtitle" x="28" y="47">纵轴为对数刻度（1 到 10,000 次操作），展示 6 个增长阶如何迅速拉开数量级</text>
+
+  <!-- Plot Area: x0=76, x1=536 (w=460); y0=70 (10^4), y1=318 (0.5), h=248 -->
+  <rect x="76" y="70" width="460" height="248" fill="#f8fafc" opacity="0.5"/>
+
+  <!-- Horizontal log grid -->
+  <line class="grid" x1="76" y1="300.6" x2="536" y2="300.6"/>
+  <line class="grid" x1="76" y1="243.0" x2="536" y2="243.0"/>
+  <line class="grid" x1="76" y1="185.3" x2="536" y2="185.3"/>
+  <line class="grid" x1="76" y1="127.7" x2="536" y2="127.7"/>
+  <line class="grid" x1="76" y1="70.0" x2="536" y2="70.0"/>
+
+  <!-- Vertical grid -->
+  <line class="grid" x1="179.9" y1="70" x2="179.9" y2="318"/>
+  <line class="grid" x1="298.6" y1="70" x2="298.6" y2="318"/>
+  <line class="grid" x1="417.3" y1="70" x2="417.3" y2="318"/>
+  <line class="grid" x1="536.0" y1="70" x2="536.0" y2="318"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="76" y1="318" x2="536" y2="318"/>
+  <line class="axis" x1="76" y1="70" x2="76" y2="318"/>
+
+  <!-- Y ticks -->
+  <text class="tick" x="68" y="304.6" text-anchor="end">1</text>
+  <text class="tick" x="68" y="247.0" text-anchor="end">10</text>
+  <text class="tick" x="68" y="189.3" text-anchor="end">100</text>
+  <text class="tick" x="68" y="131.7" text-anchor="end">1,000</text>
+  <text class="tick" x="68" y="74.0" text-anchor="end">10,000</text>
+
+  <!-- X ticks -->
+  <text class="tick" x="76.0" y="335" text-anchor="middle">1</text>
+  <text class="tick" x="179.9" y="335" text-anchor="middle">8</text>
+  <text class="tick" x="298.6" y="335" text-anchor="middle">16</text>
+  <text class="tick" x="417.3" y="335" text-anchor="middle">24</text>
+  <text class="tick" x="536.0" y="335" text-anchor="middle">32</text>
+
+  <!-- Axis titles -->
+  <text class="axis-label" x="306" y="358" text-anchor="middle">输入规模 n</text>
+  <text class="axis-label" x="20" y="194" text-anchor="middle" transform="rotate(-90 20 194)">操作次数（对数刻度）</text>
+
+  <!-- Complexity curves -->
+  <polyline class="curve c-const" points="76.0,300.6 536.0,300.6"/>
+  <polyline class="curve c-log" points="90.8,300.6 105.7,289.1 120.5,283.3 135.4,279.5 150.2,276.9 179.9,273.1 209.5,270.6 239.2,268.7 298.6,265.9 357.9,264.0 417.3,262.5 476.6,261.3 536.0,260.3"/>
+  <polyline class="curve c-lin" points="76.0,300.6 90.8,283.3 105.7,273.1 120.5,265.9 150.2,255.8 179.9,248.6 209.5,243.0 239.2,238.4 298.6,231.2 357.9,225.6 417.3,221.1 476.6,217.2 536.0,213.9"/>
+  <polyline class="curve c-nlogn" points="90.8,283.3 105.7,261.6 120.5,248.6 135.4,239.2 150.2,232.0 179.9,221.1 209.5,212.9 239.2,206.4 298.6,196.5 357.9,189.0 417.3,182.9 476.6,177.9 536.0,173.6"/>
+  <polyline class="curve c-quad" points="76.0,300.6 90.8,265.9 105.7,245.6 120.5,231.2 135.4,220.0 150.2,210.9 179.9,196.5 209.5,185.3 239.2,176.2 298.6,161.8 357.9,150.6 417.3,141.5 476.6,133.8 536.0,127.1"/>
+  <polyline class="curve c-exp" points="76.0,283.3 90.8,265.9 105.7,248.6 120.5,231.2 150.2,196.5 179.9,161.8 209.5,127.1 239.2,92.4 254.1,75.0 258.3,70.0"/>
+
+  <!-- End-point markers -->
+  <circle cx="258.3" cy="70.0" r="3.8" fill="#b91c1c"/>
+  <circle cx="536.0" cy="127.1" r="3.8" fill="#ea580c"/>
+  <circle cx="536.0" cy="173.6" r="3.8" fill="#7c3aed"/>
+  <circle cx="536.0" cy="213.9" r="3.8" fill="#2563eb"/>
+  <circle cx="536.0" cy="260.3" r="3.8" fill="#0d9488"/>
+  <circle cx="536.0" cy="300.6" r="3.8" fill="#16a34a"/>
+
+  <!-- O(2^n) pill near ceiling -->
+  <rect class="pill" x="268" y="74" width="152" height="22" rx="11" stroke="#fca5a5"/>
+  <text class="lbl" x="344" y="89" text-anchor="middle" fill="#b91c1c">O(2ⁿ)｜n=13 已破万</text>
+
+  <!-- Scale callout in top-right empty space -->
+  <rect class="callout-box" x="444" y="72" width="232" height="40" rx="6"/>
+  <text class="callout-title" x="454" y="87">n = 10⁶ 时的操作量级</text>
+  <text class="callout-body" x="454" y="103">n log n ≈ 2×10⁷ ｜ n² = 10¹²</text>
+
+  <!-- Right-side legend pills aligned to curve endpoints (x=546..676, width=130) -->
+  <rect class="pill" x="546" y="116" width="130" height="22" rx="6" stroke="#fdba74"/>
+  <text class="lbl" x="611" y="131" text-anchor="middle" fill="#ea580c">O(n²) = 1024</text>
+
+  <rect class="pill" x="546" y="162.5" width="130" height="22" rx="6" stroke="#c4b5fd"/>
+  <text class="lbl" x="611" y="177.5" text-anchor="middle" fill="#7c3aed">O(n log n) = 160</text>
+
+  <rect class="pill" x="546" y="203" width="130" height="22" rx="6" stroke="#93c5fd"/>
+  <text class="lbl" x="611" y="218" text-anchor="middle" fill="#2563eb">O(n) = 32</text>
+
+  <rect class="pill" x="546" y="249" width="130" height="22" rx="6" stroke="#99f6e4"/>
+  <text class="lbl" x="611" y="264" text-anchor="middle" fill="#0d9488">O(log n) = 5</text>
+
+  <rect class="pill" x="546" y="289.5" width="130" height="22" rx="6" stroke="#86efac"/>
+  <text class="lbl" x="611" y="304.5" text-anchor="middle" fill="#16a34a">O(1) = 1</text>
+</svg>

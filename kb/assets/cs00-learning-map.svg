@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img" aria-label="五层依赖路线图">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="0.5" y="0.5" width="699" height="399" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="24" y="24" width="652" height="54" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="40" y="47" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#2563eb">1. 编程与数学</text>
+<text x="40" y="67" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">本库 01–03</text>
+<text x="190" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#0f172a">CS61A · 18.06 · Stat 110 · CS161 · CS61B</text>
+<text x="190" y="67" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">6–8 周起，数学并行</text>
+<line x1="150" y1="79" x2="150" y2="96" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="164" y="92" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#64748b">没写过 C 与指针，CSAPP 的 Lab 无从下手</text>
+<rect x="24" y="98" width="652" height="54" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+<text x="40" y="121" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#ea580c">2. 计算机系统</text>
+<text x="40" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">本库 04</text>
+<text x="190" y="121" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#0f172a">CSAPP · 6.1810 · CS144</text>
+<text x="190" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">4–5 个月</text>
+<line x1="150" y1="153" x2="150" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="164" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#64748b">系统与 ML 两条线在第二年可交错</text>
+<rect x="24" y="172" width="652" height="54" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="40" y="195" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#16a34a">3. 机器学习</text>
+<text x="40" y="215" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">本库 05</text>
+<text x="190" y="195" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#0f172a">Ng · CS231n · CS224n · Karpathy GPT</text>
+<text x="190" y="215" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">各 1 周到 2 个月</text>
+<line x1="150" y1="227" x2="150" y2="244" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="164" y="240" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#64748b">没有反向传播的直觉，GPT 视频会看得吃力</text>
+<rect x="24" y="246" width="652" height="54" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+<text x="40" y="269" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#7c3aed">4. 大语言模型</text>
+<text x="40" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">本库 06</text>
+<text x="190" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#0f172a">Stanford CS336 · llm.c</text>
+<text x="190" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">一学期</text>
+<line x1="150" y1="301" x2="150" y2="318" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="164" y="314" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#64748b">KV 缓存、分页、显存带宽在推理系统里汇合</text>
+<rect x="24" y="320" width="652" height="54" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="40" y="343" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#b91c1c">5. AI Infra 专题</text>
+<text x="40" y="363" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">本库 07 · NudgeCode</text>
+<text x="190" y="343" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#0f172a">MLA · GDN · NVFP4 · Ascend C · RL Infra</text>
+<text x="190" y="363" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#64748b">读完 8 篇再做题</text>
+</svg>

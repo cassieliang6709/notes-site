@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .card-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .card-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .badge-orange { fill: #ea580c; }
+      .badge-blue { fill: #2563eb; }
+      .badge-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .enc-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .enc-last { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.8; }
+      .enc-hi { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .dec-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.2; }
+      .dec-hi { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.8; }
+      .ctx-box { fill: #ffffff; stroke: #2563eb; stroke-width: 1.5; }
+      .bottleneck-box { fill: #ffffff; stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 4 2; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .mono-o { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .mono-b { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .word { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .word-hi { font: 700 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .small { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .arr-s { fill: none; stroke: #64748b; stroke-width: 1.4; marker-end: url(#arr-slate); }
+      .arr-o { fill: none; stroke: #ea580c; stroke-width: 2.2; marker-end: url(#arr-orange); }
+      .arr-b { fill: none; stroke: #2563eb; stroke-width: 1.8; marker-end: url(#arr-blue); }
+      .arr-q { fill: none; stroke: #64748b; stroke-width: 1.3; stroke-dasharray: 4 3; marker-end: url(#arr-slate); }
+      .w-weak { fill: none; stroke: #94a3b8; stroke-width: 1.1; stroke-dasharray: 3 3; }
+      .w-mid { fill: none; stroke: #60a5fa; stroke-width: 1.7; }
+      .w-strong { fill: none; stroke: #2563eb; stroke-width: 3; }
+      .pill-w { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .pill-b { fill: #2563eb; }
+      .pill-lbl { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .pill-lbl-w { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .pill-q { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .pill-c { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; }
+      .pill-cn-s { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .pill-cn-b { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="389" rx="10"/>
+  <text class="title" x="24" y="30">Seq2Seq 单向量瓶颈 vs Bahdanau 注意力按需回看</text>
+  <text class="sub" x="24" y="48">同样是编码器到解码器翻译，信息通道从「挤进最后 1 个隐状态」变成「每步动态加权读取全句」</text>
+
+  <!-- TOP CARD: Seq2Seq bottleneck -->
+  <rect class="card-orange" x="24" y="64" width="672" height="134" rx="8"/>
+  <text class="h-orange" x="38" y="86">1. 原始 Seq2Seq（2014）：整句压缩进 1 个固定向量 h_T</text>
+  <rect class="badge-orange" x="524" y="71" width="158" height="20" rx="10"/>
+  <text class="badge-txt" x="603" y="85" text-anchor="middle">固定长度瓶颈 · 句首易遗忘</text>
+
+  <!-- Seq2Seq Encoder -->
+  <rect class="enc-box" x="40" y="106" width="50" height="30" rx="5"/>
+  <text class="mono" x="65" y="125" text-anchor="middle">h₁</text>
+  <text class="word" x="65" y="153" text-anchor="middle">The</text>
+
+  <line class="arr-s" x1="90" y1="121" x2="105" y2="121"/>
+
+  <rect class="enc-box" x="108" y="106" width="50" height="30" rx="5"/>
+  <text class="mono" x="133" y="125" text-anchor="middle">h₂</text>
+  <text class="word" x="133" y="153" text-anchor="middle">black</text>
+
+  <line class="arr-s" x1="158" y1="121" x2="173" y2="121"/>
+
+  <rect class="enc-box" x="176" y="106" width="50" height="30" rx="5"/>
+  <text class="mono" x="201" y="125" text-anchor="middle">h₃</text>
+  <text class="word" x="201" y="153" text-anchor="middle">cat</text>
+
+  <line class="arr-s" x1="226" y1="121" x2="241" y2="121"/>
+
+  <rect class="enc-last" x="244" y="106" width="52" height="30" rx="5"/>
+  <text class="mono-o" x="270" y="125" text-anchor="middle">h₄</text>
+  <text class="word" x="270" y="153" text-anchor="middle">sat</text>
+
+  <!-- Bottleneck link -->
+  <line class="arr-o" x1="296" y1="121" x2="314" y2="121"/>
+  <rect class="bottleneck-box" x="318" y="103" width="82" height="36" rx="6"/>
+  <text class="mono-o" x="359" y="118" text-anchor="middle">仅传 h_T</text>
+  <text class="small" x="359" y="133" text-anchor="middle">固定维向量</text>
+  <line class="arr-o" x1="400" y1="121" x2="418" y2="121"/>
+
+  <!-- Seq2Seq Decoder -->
+  <rect class="dec-box" x="422" y="106" width="52" height="30" rx="5"/>
+  <text class="mono" x="448" y="125" text-anchor="middle">s₁</text>
+  <text class="word" x="448" y="153" text-anchor="middle">黑</text>
+
+  <line class="arr-s" x1="474" y1="121" x2="492" y2="121"/>
+
+  <rect class="dec-box" x="496" y="106" width="52" height="30" rx="5"/>
+  <text class="mono" x="522" y="125" text-anchor="middle">s₂</text>
+  <text class="word" x="522" y="153" text-anchor="middle">猫</text>
+
+  <line class="arr-s" x1="548" y1="121" x2="566" y2="121"/>
+
+  <rect class="dec-box" x="570" y="106" width="52" height="30" rx="5"/>
+  <text class="mono" x="596" y="125" text-anchor="middle">s₃</text>
+  <text class="word" x="596" y="153" text-anchor="middle">坐下</text>
+
+  <line class="arr-s" x1="622" y1="121" x2="638" y2="121"/>
+  <rect class="pill-w" x="642" y="110" width="40" height="22" rx="4"/>
+  <text class="pill-lbl" x="662" y="125" text-anchor="middle">EOS</text>
+
+  <text class="small" x="38" y="182">无论源句 5 词还是 50 词，解码器全程只能靠起点的 h_T 记住全句，翻译质量随句长下降</text>
+
+  <!-- BOTTOM CARD: Bahdanau Attention -->
+  <rect class="card-blue" x="24" y="210" width="672" height="164" rx="8"/>
+  <text class="h-blue" x="38" y="232">2. Bahdanau 注意力（2014）：保留全部 h₁…h_T，每步按需回看</text>
+  <rect class="badge-blue" x="536" y="217" width="146" height="20" rx="10"/>
+  <text class="badge-txt" x="609" y="231" text-anchor="middle">每步重算权重 · 消除瓶颈</text>
+
+  <!-- Attention weight curves from h1..h4 into Context box -->
+  <path class="w-weak" d="M 65 308 C 65 262, 130 262, 322 262"/>
+  <path class="w-mid" d="M 133 308 C 133 272, 190 272, 322 272"/>
+  <path class="w-strong" d="M 201 308 C 201 282, 245 282, 322 282"/>
+  <path class="w-weak" d="M 270 308 C 270 294, 294 294, 322 294"/>
+
+  <!-- Weight pills (horizontally disjoint, centered on curves) -->
+  <rect class="pill-w" x="66" y="254" width="36" height="17" rx="8"/>
+  <text class="pill-lbl" x="84" y="266" text-anchor="middle">0.05</text>
+
+  <rect class="pill-w" x="128" y="264" width="36" height="17" rx="8"/>
+  <text class="pill-lbl" x="146" y="276" text-anchor="middle">0.14</text>
+
+  <rect class="pill-b" x="192" y="274" width="38" height="18" rx="9"/>
+  <text class="pill-lbl-w" x="211" y="287" text-anchor="middle">0.76</text>
+
+  <rect class="pill-w" x="256" y="285" width="36" height="17" rx="8"/>
+  <text class="pill-lbl" x="274" y="297" text-anchor="middle">0.05</text>
+
+  <!-- Attention Encoder -->
+  <rect class="enc-box" x="40" y="308" width="50" height="30" rx="5"/>
+  <text class="mono" x="65" y="327" text-anchor="middle">h₁</text>
+  <text class="word" x="65" y="356" text-anchor="middle">The</text>
+
+  <line class="arr-s" x1="90" y1="323" x2="105" y2="323"/>
+
+  <rect class="enc-box" x="108" y="308" width="50" height="30" rx="5"/>
+  <text class="mono" x="133" y="327" text-anchor="middle">h₂</text>
+  <text class="word" x="133" y="356" text-anchor="middle">black</text>
+
+  <line class="arr-s" x1="158" y1="323" x2="173" y2="323"/>
+
+  <rect class="enc-hi" x="176" y="308" width="50" height="30" rx="5"/>
+  <text class="mono-b" x="201" y="327" text-anchor="middle">h₃</text>
+  <text class="word-hi" x="201" y="356" text-anchor="middle">cat</text>
+
+  <line class="arr-s" x1="226" y1="323" x2="241" y2="323"/>
+
+  <rect class="enc-box" x="244" y="308" width="52" height="30" rx="5"/>
+  <text class="mono" x="270" y="327" text-anchor="middle">h₄</text>
+  <text class="word" x="270" y="356" text-anchor="middle">sat</text>
+
+  <!-- Context vector computation card -->
+  <rect class="ctx-box" x="322" y="248" width="188" height="60" rx="7"/>
+  <text class="mono-b" x="416" y="266" text-anchor="middle">ctx = Σ α_t · h_t</text>
+  <text class="word" x="416" y="284" text-anchor="middle">生成「猫」时聚焦 h₃（cat）</text>
+  <text class="small" x="416" y="300" text-anchor="middle">输出维度恒为 H，与源句长度无关</text>
+
+  <!-- Query and Context arrows between ctx and s2 (zero crossing) -->
+  <path class="arr-q" d="M 664 308 L 664 260 L 513 260"/>
+  <rect class="pill-q" x="536" y="251" width="76" height="18" rx="9"/>
+  <text class="pill-cn-s" x="574" y="264" text-anchor="middle">Query s 打分</text>
+
+  <path class="arr-b" d="M 510 288 L 636 288 L 636 305"/>
+  <rect class="pill-c" x="536" y="279" width="76" height="18" rx="9"/>
+  <text class="pill-cn-b" x="574" y="292" text-anchor="middle">专属 ctx 喂入</text>
+
+  <!-- Attention Decoder -->
+  <rect class="dec-box" x="540" y="308" width="54" height="30" rx="5"/>
+  <text class="mono" x="567" y="327" text-anchor="middle">s₁</text>
+  <text class="word" x="567" y="356" text-anchor="middle">黑</text>
+
+  <line class="arr-s" x1="594" y1="323" x2="617" y2="323"/>
+
+  <rect class="dec-hi" x="620" y="308" width="60" height="30" rx="5"/>
+  <text class="mono-b" x="650" y="327" text-anchor="middle">s₂</text>
+  <text class="word-hi" x="650" y="356" text-anchor="middle">猫</text>
+</svg>

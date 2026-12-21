@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .box-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .sec { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .h-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-orange { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-dark { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .h-green { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-red { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .body { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 500 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .mono-w { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; marker-end: url(#a-axis); }
+      .cut { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .op-w { fill: #2563eb; }
+      .op-wo { fill: #ea580c; }
+      .op-ok { fill: #16a34a; }
+      .op-old { fill: #dc2626; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .ring-base { fill: none; stroke: #94a3b8; stroke-width: 2.4; }
+      .ring-move { fill: none; stroke: #ea580c; stroke-width: 5; stroke-linecap: round; }
+      .node-old { fill: #2563eb; stroke: #ffffff; stroke-width: 2; }
+      .node-new { fill: #ea580c; stroke: #ffffff; stroke-width: 2; }
+      .key-move { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.4; }
+      .key-stay { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.4; }
+    </style>
+    <marker id="a-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="a-cw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="379" rx="10"/>
+  <text class="title" x="24" y="29">一致性模型时间线与一致性哈希分片环</text>
+  <text class="sub" x="24" y="47">左：线性一致性要求写入返回后全网立即可见；右：哈希环扩容只需搬迁新节点相邻那一小段</text>
+
+  <!-- LEFT PANEL: Consistency Timelines -->
+  <rect class="panel" x="24" y="62" width="376" height="294" rx="8"/>
+  <text class="sec" x="38" y="82">1. 线性一致性 vs 最终一致性（初值 x = 0）</text>
+
+  <!-- Subpanel A: Linearizability -->
+  <rect class="box-blue" x="36" y="92" width="352" height="120" rx="6"/>
+  <text class="h-blue" x="48" y="109">线性一致性（强一致，如 Raft 过半确认读）</text>
+
+  <!-- Timelines -->
+  <text class="small" x="48" y="143">写者 W</text>
+  <line class="axis" x1="92" y1="139" x2="374" y2="139"/>
+  <rect class="op-w" x="104" y="129" width="84" height="20" rx="4"/>
+  <text class="mono-w" x="146" y="143" text-anchor="middle">Write(x=1)</text>
+
+  <text class="small" x="48" y="171">读者 R1</text>
+  <line class="axis" x1="92" y1="167" x2="374" y2="167"/>
+  <rect class="op-ok" x="204" y="157" width="72" height="20" rx="4"/>
+  <text class="mono-w" x="240" y="171" text-anchor="middle">Read → 1</text>
+
+  <text class="small" x="48" y="199">读者 R2</text>
+  <line class="axis" x1="92" y1="195" x2="374" y2="195"/>
+  <rect class="op-ok" x="288" y="185" width="72" height="20" rx="4"/>
+  <text class="mono-w" x="324" y="199" text-anchor="middle">Read → 1</text>
+
+  <!-- Return line -->
+  <line class="cut" x1="188" y1="115" x2="188" y2="207"/>
+  <rect class="pill" x="196" y="114" width="118" height="16" rx="4"/>
+  <text class="h-blue" x="255" y="126" text-anchor="middle">写返回后所有读必见 1</text>
+
+  <!-- Subpanel B: Eventual Consistency -->
+  <rect class="box-orange" x="36" y="220" width="352" height="126" rx="6"/>
+  <text class="h-orange" x="48" y="237">最终一致性（弱一致，如异步副本 / DNS）</text>
+
+  <text class="small" x="48" y="269">写者 W</text>
+  <line class="axis" x1="92" y1="265" x2="374" y2="265"/>
+  <rect class="op-wo" x="104" y="255" width="84" height="20" rx="4"/>
+  <text class="mono-w" x="146" y="269" text-anchor="middle">Write(x=1)</text>
+
+  <text class="small" x="48" y="295">读者 R1</text>
+  <line class="axis" x1="92" y1="291" x2="374" y2="291"/>
+  <rect class="op-old" x="200" y="281" width="70" height="20" rx="4"/>
+  <text class="mono-w" x="235" y="295" text-anchor="middle">Read → 0</text>
+
+  <text class="small" x="48" y="321">读者 R2</text>
+  <line class="axis" x1="92" y1="317" x2="374" y2="317"/>
+  <rect class="op-ok" x="292" y="307" width="72" height="20" rx="4"/>
+  <text class="mono-w" x="328" y="321" text-anchor="middle">Read → 1</text>
+
+  <line class="cut" x1="280" y1="242" x2="280" y2="328"/>
+  <rect class="pill" x="196" y="242" width="76" height="16" rx="4"/>
+  <text class="h-red" x="234" y="254" text-anchor="middle">延迟读旧值</text>
+  <rect class="pill" x="288" y="242" width="84" height="16" rx="4"/>
+  <text class="h-green" x="330" y="254" text-anchor="middle">异步同步收敛</text>
+  <text class="small" x="48" y="340">同步窗口内副本状态不同，停止写入后最终一致</text>
+
+  <!-- RIGHT PANEL: Consistent Hashing Ring -->
+  <rect class="panel" x="416" y="62" width="280" height="294" rx="8"/>
+  <text class="sec" x="430" y="82">2. 一致性哈希分片环（4 → 5 节点）</text>
+
+  <!-- Base ring -->
+  <circle class="ring-base" cx="556" cy="198" r="74"/>
+  <!-- Highlighted migrated arc: N0 (-90 deg: 556,124) clockwise to N4 (-45 deg: 608.3,145.7) -->
+  <path class="ring-move" d="M 556 124 A 74 74 0 0 1 608.3 145.7"/>
+
+  <!-- Clockwise direction hint arc -->
+  <path fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#a-cw)" d="M 642 224 A 90 90 0 0 1 620 264"/>
+  <text class="small" x="652" y="256" text-anchor="middle">顺时针</text>
+  <text class="small" x="652" y="270" text-anchor="middle">找节点</text>
+
+  <!-- Center stats -->
+  <text class="body" x="556" y="185" text-anchor="middle">key 按哈希落环</text>
+  <text class="h-orange" x="556" y="203" text-anchor="middle">4→5 仅迁 21%</text>
+  <text class="small" x="556" y="220" text-anchor="middle">（取模需迁 80%）</text>
+
+  <!-- Existing 4 nodes -->
+  <circle class="node-old" cx="556" cy="124" r="6.5"/>
+  <text class="mono" x="556" y="110" text-anchor="middle">N0</text>
+
+  <circle class="node-old" cx="630" cy="198" r="6.5"/>
+  <text class="mono" x="646" y="202">N1</text>
+
+  <circle class="node-old" cx="556" cy="272" r="6.5"/>
+  <text class="mono" x="556" y="291" text-anchor="middle">N2</text>
+
+  <circle class="node-old" cx="482" cy="198" r="6.5"/>
+  <text class="mono" x="466" y="202" text-anchor="end">N3</text>
+
+  <!-- New node N4 -->
+  <circle class="node-new" cx="608.3" cy="145.7" r="7"/>
+  <rect class="pill" x="620" y="128" width="64" height="19" rx="4"/>
+  <text class="h-orange" x="652" y="141" text-anchor="middle">+N4 新增</text>
+
+  <!-- Key k1 on migrated arc (-68 deg: 583.7, 129.4) -->
+  <rect class="key-move" x="578" y="124" width="11" height="11" rx="2"/>
+  <text class="h-orange" x="593" y="118">k1→N4</text>
+
+  <!-- Key k2 on untouched arc (135 deg: 503.7, 250.3) -->
+  <rect class="key-stay" x="498" y="245" width="11" height="11" rx="2"/>
+  <text class="h-green" x="458" y="264">k2 仍归 N3</text>
+
+  <!-- Legend / bottom notes -->
+  <rect class="pill" x="428" y="302" width="256" height="44" rx="6"/>
+  <line stroke="#ea580c" stroke-width="4" stroke-linecap="round" x1="440" y1="316" x2="460" y2="316"/>
+  <text class="small" x="468" y="320">仅 N0→N4 弧段迁移，其余 79% 不动</text>
+  <circle fill="#2563eb" cx="450" cy="334" r="4"/>
+  <text class="small" x="468" y="338">每台机器配多组虚拟节点，均匀分摊热点</text>
+</svg>

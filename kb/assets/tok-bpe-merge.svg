@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" width="720" height="406">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .stage { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .stage-final { fill: #f0f9ff; stroke: #bae6fd; stroke-width: 1.2; }
+      .lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .tok-byte { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .tok-hi { fill: #ffedd5; stroke: #ea580c; stroke-width: 1.2; }
+      .tok-b { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.2; }
+      .tok-g { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .tok-p { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.2; }
+      .ch { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .ch-hi { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9a3412; }
+      .ch-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .ch-g { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #15803d; }
+      .ch-p { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6d28d9; }
+      .id-b { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2563eb; }
+      .id-g { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #16a34a; }
+      .id-p { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #7c3aed; }
+      .rule-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .rule-h { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .rule-m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .arr { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#ad); }
+    </style>
+    <marker id="ad" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="405" rx="10"/>
+  <text class="title" x="24" y="28">BPE 从字节序列逐步合并高频相邻对的演进</text>
+  <text class="sub" x="24" y="46">示例「the cat in the hat sat on the mat」（起始 33 字节，5 轮合并压缩到 17 个 token，␣ 表示空格）</text>
+
+  <!-- Stage 0: 33 single bytes -->
+  <rect class="stage" x="24" y="58" width="672" height="58" rx="8"/>
+  <text class="lbl" x="36" y="75">初始序列（33 tokens）：每字节占 1 格，橙框为出现最多的相邻对 a + t（4 次）</text>
+  <g transform="translate(0,83)">
+    <rect class="tok-byte" x="36" y="0" width="18" height="24" rx="3"/><text class="ch" x="45" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="55.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="64.5" y="16" text-anchor="middle">h</text>
+    <rect class="tok-byte" x="75" y="0" width="18" height="24" rx="3"/><text class="ch" x="84" y="16" text-anchor="middle">e</text>
+    <rect class="tok-byte" x="94.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="103.5" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="114" y="0" width="18" height="24" rx="3"/><text class="ch" x="123" y="16" text-anchor="middle">c</text>
+    <rect class="tok-hi" x="133.5" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="142.5" y="16" text-anchor="middle">a</text>
+    <rect class="tok-hi" x="153" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="162" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="172.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="181.5" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="192" y="0" width="18" height="24" rx="3"/><text class="ch" x="201" y="16" text-anchor="middle">i</text>
+    <rect class="tok-byte" x="211.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="220.5" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="231" y="0" width="18" height="24" rx="3"/><text class="ch" x="240" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="250.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="259.5" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="270" y="0" width="18" height="24" rx="3"/><text class="ch" x="279" y="16" text-anchor="middle">h</text>
+    <rect class="tok-byte" x="289.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="298.5" y="16" text-anchor="middle">e</text>
+    <rect class="tok-byte" x="309" y="0" width="18" height="24" rx="3"/><text class="ch" x="318" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="328.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="337.5" y="16" text-anchor="middle">h</text>
+    <rect class="tok-hi" x="348" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="357" y="16" text-anchor="middle">a</text>
+    <rect class="tok-hi" x="367.5" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="376.5" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="387" y="0" width="18" height="24" rx="3"/><text class="ch" x="396" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="406.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="415.5" y="16" text-anchor="middle">s</text>
+    <rect class="tok-hi" x="426" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="435" y="16" text-anchor="middle">a</text>
+    <rect class="tok-hi" x="445.5" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="454.5" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="465" y="0" width="18" height="24" rx="3"/><text class="ch" x="474" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="484.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="493.5" y="16" text-anchor="middle">o</text>
+    <rect class="tok-byte" x="504" y="0" width="18" height="24" rx="3"/><text class="ch" x="513" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="523.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="532.5" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="543" y="0" width="18" height="24" rx="3"/><text class="ch" x="552" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="562.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="571.5" y="16" text-anchor="middle">h</text>
+    <rect class="tok-byte" x="582" y="0" width="18" height="24" rx="3"/><text class="ch" x="591" y="16" text-anchor="middle">e</text>
+    <rect class="tok-byte" x="601.5" y="0" width="18" height="24" rx="3"/><text class="ch" x="610.5" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="621" y="0" width="18" height="24" rx="3"/><text class="ch" x="630" y="16" text-anchor="middle">m</text>
+    <rect class="tok-hi" x="640.5" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="649.5" y="16" text-anchor="middle">a</text>
+    <rect class="tok-hi" x="660" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="669" y="16" text-anchor="middle">t</text>
+  </g>
+
+  <line class="arr" x1="360" y1="116" x2="360" y2="127"/>
+
+  <!-- Stage 1: 29 tokens -->
+  <rect class="stage" x="24" y="128" width="672" height="58" rx="8"/>
+  <text class="lbl" x="36" y="145">第 1 轮合并后（29 tokens）：a + t → 256「at」；下一轮合并 at + ␣（橙框，3 次）</text>
+  <g transform="translate(0,153)">
+    <rect class="tok-byte" x="36" y="0" width="18" height="24" rx="3"/><text class="ch" x="45" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="56" y="0" width="18" height="24" rx="3"/><text class="ch" x="65" y="16" text-anchor="middle">h</text>
+    <rect class="tok-byte" x="76" y="0" width="18" height="24" rx="3"/><text class="ch" x="85" y="16" text-anchor="middle">e</text>
+    <rect class="tok-byte" x="96" y="0" width="18" height="24" rx="3"/><text class="ch" x="105" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="116" y="0" width="18" height="24" rx="3"/><text class="ch" x="125" y="16" text-anchor="middle">c</text>
+    <rect class="tok-b" x="136" y="0" width="30" height="24" rx="4"/><text class="ch-b" x="151" y="16" text-anchor="middle">at</text>
+    <rect class="tok-hi" x="168" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="177" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="188" y="0" width="18" height="24" rx="3"/><text class="ch" x="197" y="16" text-anchor="middle">i</text>
+    <rect class="tok-byte" x="208" y="0" width="18" height="24" rx="3"/><text class="ch" x="217" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="228" y="0" width="18" height="24" rx="3"/><text class="ch" x="237" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="248" y="0" width="18" height="24" rx="3"/><text class="ch" x="257" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="268" y="0" width="18" height="24" rx="3"/><text class="ch" x="277" y="16" text-anchor="middle">h</text>
+    <rect class="tok-byte" x="288" y="0" width="18" height="24" rx="3"/><text class="ch" x="297" y="16" text-anchor="middle">e</text>
+    <rect class="tok-byte" x="308" y="0" width="18" height="24" rx="3"/><text class="ch" x="317" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="328" y="0" width="18" height="24" rx="3"/><text class="ch" x="337" y="16" text-anchor="middle">h</text>
+    <rect class="tok-b" x="348" y="0" width="30" height="24" rx="4"/><text class="ch-b" x="363" y="16" text-anchor="middle">at</text>
+    <rect class="tok-hi" x="380" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="389" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="400" y="0" width="18" height="24" rx="3"/><text class="ch" x="409" y="16" text-anchor="middle">s</text>
+    <rect class="tok-b" x="420" y="0" width="30" height="24" rx="4"/><text class="ch-b" x="435" y="16" text-anchor="middle">at</text>
+    <rect class="tok-hi" x="452" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="461" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="472" y="0" width="18" height="24" rx="3"/><text class="ch" x="481" y="16" text-anchor="middle">o</text>
+    <rect class="tok-byte" x="492" y="0" width="18" height="24" rx="3"/><text class="ch" x="501" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="512" y="0" width="18" height="24" rx="3"/><text class="ch" x="521" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="532" y="0" width="18" height="24" rx="3"/><text class="ch" x="541" y="16" text-anchor="middle">t</text>
+    <rect class="tok-byte" x="552" y="0" width="18" height="24" rx="3"/><text class="ch" x="561" y="16" text-anchor="middle">h</text>
+    <rect class="tok-byte" x="572" y="0" width="18" height="24" rx="3"/><text class="ch" x="581" y="16" text-anchor="middle">e</text>
+    <rect class="tok-byte" x="592" y="0" width="18" height="24" rx="3"/><text class="ch" x="601" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="612" y="0" width="18" height="24" rx="3"/><text class="ch" x="621" y="16" text-anchor="middle">m</text>
+    <rect class="tok-b" x="632" y="0" width="30" height="24" rx="4"/><text class="ch-b" x="647" y="16" text-anchor="middle">at</text>
+  </g>
+
+  <line class="arr" x1="360" y1="186" x2="360" y2="197"/>
+
+  <!-- Stage 2: 26 tokens -->
+  <rect class="stage" x="24" y="198" width="672" height="58" rx="8"/>
+  <text class="lbl" x="36" y="215">第 2 轮合并后（26 tokens）：at + ␣ → 257「at␣」；后续 3 轮将橙框逐层合为「the␣」</text>
+  <g transform="translate(0,223)">
+    <rect class="tok-hi" x="36" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="45" y="16" text-anchor="middle">t</text>
+    <rect class="tok-hi" x="56" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="65" y="16" text-anchor="middle">h</text>
+    <rect class="tok-hi" x="76" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="85" y="16" text-anchor="middle">e</text>
+    <rect class="tok-hi" x="96" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="105" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="116" y="0" width="18" height="24" rx="3"/><text class="ch" x="125" y="16" text-anchor="middle">c</text>
+    <rect class="tok-g" x="136" y="0" width="38" height="24" rx="4"/><text class="ch-g" x="155" y="16" text-anchor="middle">at␣</text>
+    <rect class="tok-byte" x="176" y="0" width="18" height="24" rx="3"/><text class="ch" x="185" y="16" text-anchor="middle">i</text>
+    <rect class="tok-byte" x="196" y="0" width="18" height="24" rx="3"/><text class="ch" x="205" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="216" y="0" width="18" height="24" rx="3"/><text class="ch" x="225" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-hi" x="236" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="245" y="16" text-anchor="middle">t</text>
+    <rect class="tok-hi" x="256" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="265" y="16" text-anchor="middle">h</text>
+    <rect class="tok-hi" x="276" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="285" y="16" text-anchor="middle">e</text>
+    <rect class="tok-hi" x="296" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="305" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="316" y="0" width="18" height="24" rx="3"/><text class="ch" x="325" y="16" text-anchor="middle">h</text>
+    <rect class="tok-g" x="336" y="0" width="38" height="24" rx="4"/><text class="ch-g" x="355" y="16" text-anchor="middle">at␣</text>
+    <rect class="tok-byte" x="376" y="0" width="18" height="24" rx="3"/><text class="ch" x="385" y="16" text-anchor="middle">s</text>
+    <rect class="tok-g" x="396" y="0" width="38" height="24" rx="4"/><text class="ch-g" x="415" y="16" text-anchor="middle">at␣</text>
+    <rect class="tok-byte" x="436" y="0" width="18" height="24" rx="3"/><text class="ch" x="445" y="16" text-anchor="middle">o</text>
+    <rect class="tok-byte" x="456" y="0" width="18" height="24" rx="3"/><text class="ch" x="465" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="476" y="0" width="18" height="24" rx="3"/><text class="ch" x="485" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-hi" x="496" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="505" y="16" text-anchor="middle">t</text>
+    <rect class="tok-hi" x="516" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="525" y="16" text-anchor="middle">h</text>
+    <rect class="tok-hi" x="536" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="545" y="16" text-anchor="middle">e</text>
+    <rect class="tok-hi" x="556" y="0" width="18" height="24" rx="3"/><text class="ch-hi" x="565" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-byte" x="576" y="0" width="18" height="24" rx="3"/><text class="ch" x="585" y="16" text-anchor="middle">m</text>
+    <rect class="tok-b" x="596" y="0" width="30" height="24" rx="4"/><text class="ch-b" x="611" y="16" text-anchor="middle">at</text>
+  </g>
+
+  <line class="arr" x1="360" y1="256" x2="360" y2="267"/>
+
+  <!-- Stage 3: 17 tokens after merge 4 -->
+  <rect class="stage-final" x="24" y="268" width="672" height="72" rx="8"/>
+  <text class="lbl" x="36" y="285">第 5 轮合并后（17 tokens）：长度由 33 压至 17，编码新句子必须按下方顺序重放</text>
+  <g transform="translate(0,293)">
+    <rect class="tok-p" x="36" y="0" width="50" height="24" rx="4"/><text class="ch-p" x="61" y="16" text-anchor="middle">the␣</text><text class="id-p" x="61" y="38" text-anchor="middle">260</text>
+    <rect class="tok-byte" x="90" y="0" width="24" height="24" rx="4"/><text class="ch" x="102" y="16" text-anchor="middle">c</text>
+    <rect class="tok-g" x="118" y="0" width="42" height="24" rx="4"/><text class="ch-g" x="139" y="16" text-anchor="middle">at␣</text><text class="id-g" x="139" y="38" text-anchor="middle">257</text>
+    <rect class="tok-byte" x="164" y="0" width="24" height="24" rx="4"/><text class="ch" x="176" y="16" text-anchor="middle">i</text>
+    <rect class="tok-byte" x="192" y="0" width="24" height="24" rx="4"/><text class="ch" x="204" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="220" y="0" width="24" height="24" rx="4"/><text class="ch" x="232" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-p" x="248" y="0" width="50" height="24" rx="4"/><text class="ch-p" x="273" y="16" text-anchor="middle">the␣</text><text class="id-p" x="273" y="38" text-anchor="middle">260</text>
+    <rect class="tok-byte" x="302" y="0" width="24" height="24" rx="4"/><text class="ch" x="314" y="16" text-anchor="middle">h</text>
+    <rect class="tok-g" x="330" y="0" width="42" height="24" rx="4"/><text class="ch-g" x="351" y="16" text-anchor="middle">at␣</text><text class="id-g" x="351" y="38" text-anchor="middle">257</text>
+    <rect class="tok-byte" x="376" y="0" width="24" height="24" rx="4"/><text class="ch" x="388" y="16" text-anchor="middle">s</text>
+    <rect class="tok-g" x="404" y="0" width="42" height="24" rx="4"/><text class="ch-g" x="425" y="16" text-anchor="middle">at␣</text><text class="id-g" x="425" y="38" text-anchor="middle">257</text>
+    <rect class="tok-byte" x="450" y="0" width="24" height="24" rx="4"/><text class="ch" x="462" y="16" text-anchor="middle">o</text>
+    <rect class="tok-byte" x="478" y="0" width="24" height="24" rx="4"/><text class="ch" x="490" y="16" text-anchor="middle">n</text>
+    <rect class="tok-byte" x="506" y="0" width="24" height="24" rx="4"/><text class="ch" x="518" y="16" text-anchor="middle">␣</text>
+    <rect class="tok-p" x="534" y="0" width="50" height="24" rx="4"/><text class="ch-p" x="559" y="16" text-anchor="middle">the␣</text><text class="id-p" x="559" y="38" text-anchor="middle">260</text>
+    <rect class="tok-byte" x="588" y="0" width="24" height="24" rx="4"/><text class="ch" x="600" y="16" text-anchor="middle">m</text>
+    <rect class="tok-b" x="616" y="0" width="34" height="24" rx="4"/><text class="ch-b" x="633" y="16" text-anchor="middle">at</text><text class="id-b" x="633" y="38" text-anchor="middle">256</text>
+  </g>
+
+  <!-- Bottom: 5 ordered merge rules -->
+  <g transform="translate(0,350)">
+    <rect class="rule-card" x="24" y="0" width="128" height="42" rx="6"/>
+    <text class="id-b" x="88" y="16" text-anchor="middle">规则 0 · 256 (×4)</text>
+    <text class="rule-m" x="88" y="33" text-anchor="middle">a + t → at</text>
+
+    <rect class="rule-card" x="160" y="0" width="128" height="42" rx="6"/>
+    <text class="id-g" x="224" y="16" text-anchor="middle">规则 1 · 257 (×3)</text>
+    <text class="rule-m" x="224" y="33" text-anchor="middle">at + ␣ → at␣</text>
+
+    <rect class="rule-card" x="296" y="0" width="128" height="42" rx="6"/>
+    <text class="id-p" x="360" y="16" text-anchor="middle">规则 2 · 258 (×3)</text>
+    <text class="rule-m" x="360" y="33" text-anchor="middle">t + h → th</text>
+
+    <rect class="rule-card" x="432" y="0" width="128" height="42" rx="6"/>
+    <text class="id-p" x="496" y="16" text-anchor="middle">规则 3 · 259 (×3)</text>
+    <text class="rule-m" x="496" y="33" text-anchor="middle">th + e → the</text>
+
+    <rect class="rule-card" x="568" y="0" width="128" height="42" rx="6"/>
+    <text class="id-p" x="632" y="16" text-anchor="middle">规则 4 · 260 (×3)</text>
+    <text class="rule-m" x="632" y="33" text-anchor="middle">the + ␣ → the␣</text>
+  </g>
+</svg>

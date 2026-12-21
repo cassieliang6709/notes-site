@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .lbl { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .val { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .bar-keep { fill: #2563eb; }
+      .bar-extra { fill: #ea580c; }
+      .bar-drop { fill: #cbd5e1; }
+      .cut-k { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .cut-p { stroke: #ea580c; stroke-width: 1.8; }
+      .pill-k { fill: #e2e8f0; }
+      .pill-p { fill: #ffedd5; }
+      .tag-k { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .tag-p { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="359" rx="10"/>
+  <text class="title" x="24" y="30">Top-k（固定 k=3）vs Top-p（动态累积 p=0.9）候选池对比</text>
+  <text class="sub" x="24" y="48">Top-k 永远死板取前 3 个词；Top-p 根据分布集中度自动收缩或放宽候选数量</text>
+
+  <!-- LEFT PANEL: Scenario A (Peaked) -->
+  <rect class="panel" x="24" y="64" width="328" height="276" rx="8"/>
+  <text class="h" x="38" y="88">场景 A：模型高度确定（「太阳从东边…」）</text>
+
+  <text class="lbl" x="76" y="118" text-anchor="end">升起</text>
+  <rect class="bar-keep" x="84" y="105" width="166" height="17" rx="3"/>
+  <text class="val" x="256" y="118">0.92</text>
+
+  <!-- Cut P in dedicated band y=132..152 -->
+  <line class="cut-p" x1="38" y1="140" x2="338" y2="140"/>
+  <rect class="pill-p" x="200" y="130" width="138" height="19" rx="9"/>
+  <text class="tag-p" x="269" y="143" text-anchor="middle">Top-p 止步（仅留 1 词）</text>
+
+  <text class="lbl" x="76" y="172" text-anchor="end">出来</text>
+  <rect class="bar-drop" x="84" y="159" width="12" height="17" rx="3"/>
+  <text class="val" x="102" y="172">0.05</text>
+
+  <text class="lbl" x="76" y="198" text-anchor="end">落下</text>
+  <rect class="bar-drop" x="84" y="185" width="5" height="17" rx="2"/>
+  <text class="val" x="95" y="198">0.01（错误词）</text>
+
+  <!-- Cut K in dedicated band y=212..232 -->
+  <line class="cut-k" x1="38" y1="220" x2="338" y2="220"/>
+  <rect class="pill-k" x="218" y="210" width="120" height="19" rx="9"/>
+  <text class="tag-k" x="278" y="223" text-anchor="middle">Top-k 硬留前 3 词</text>
+
+  <text class="lbl" x="76" y="252" text-anchor="end">吃饭</text>
+  <rect class="bar-drop" x="84" y="239" width="5" height="17" rx="2"/>
+  <text class="val" x="95" y="252">0.01</text>
+
+  <text class="sub" x="38" y="294">• Top-p：累积已达 0.92，自动收缩只留「升起」</text>
+  <text class="sub" x="38" y="314">• Top-k：仍把 1% 的「落下」放进候选池</text>
+
+  <!-- RIGHT PANEL: Scenario B (Flat) -->
+  <rect class="panel" x="368" y="64" width="328" height="276" rx="8"/>
+  <text class="h" x="382" y="88">场景 B：模型很发散（「我今天想吃…」）</text>
+
+  <text class="lbl" x="420" y="114" text-anchor="end">火锅</text>
+  <rect class="bar-keep" x="428" y="102" width="140" height="15" rx="3"/>
+  <text class="val" x="574" y="114">0.25</text>
+
+  <text class="lbl" x="420" y="136" text-anchor="end">烧烤</text>
+  <rect class="bar-keep" x="428" y="124" width="112" height="15" rx="3"/>
+  <text class="val" x="546" y="136">0.20</text>
+
+  <text class="lbl" x="420" y="158" text-anchor="end">面条</text>
+  <rect class="bar-keep" x="428" y="146" width="112" height="15" rx="3"/>
+  <text class="val" x="546" y="158">0.20</text>
+
+  <!-- Cut K in dedicated band y=170..190 -->
+  <line class="cut-k" x1="382" y1="180" x2="682" y2="180"/>
+  <rect class="pill-k" x="518" y="170" width="164" height="19" rx="9"/>
+  <text class="tag-k" x="600" y="183" text-anchor="middle">Top-k 截断（砍掉寿司、汉堡）</text>
+
+  <text class="lbl" x="420" y="210" text-anchor="end">寿司</text>
+  <rect class="bar-extra" x="428" y="198" width="84" height="15" rx="3"/>
+  <text class="val" x="518" y="210">0.15</text>
+
+  <text class="lbl" x="420" y="232" text-anchor="end">汉堡</text>
+  <rect class="bar-extra" x="428" y="220" width="67" height="15" rx="3"/>
+  <text class="val" x="501" y="232">0.12（累积 0.92）</text>
+
+  <!-- Cut P in dedicated band y=244..264 -->
+  <line class="cut-p" x1="382" y1="254" x2="682" y2="254"/>
+  <rect class="pill-p" x="544" y="244" width="138" height="19" rx="9"/>
+  <text class="tag-p" x="613" y="257" text-anchor="middle">Top-p 自动放宽至 5 词</text>
+
+  <text class="lbl" x="420" y="284" text-anchor="end">石头</text>
+  <rect class="bar-drop" x="428" y="272" width="4" height="15" rx="2"/>
+  <text class="val" x="438" y="284">0.001（踢出）</text>
+
+  <text class="sub" x="382" y="314">• 橙色词由 Top-p 动态保留，兼顾多样性与排除尾部词</text>
+</svg>

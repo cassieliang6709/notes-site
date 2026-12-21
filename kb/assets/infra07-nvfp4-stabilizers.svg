@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .c-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+      .c-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+      .c-orange { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .c-slate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; }
+      .h-blue { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .h-green { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .h-orange { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .h-slate { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .b-blue { fill: #2563eb; }
+      .b-green { fill: #16a34a; }
+      .b-orange { fill: #ea580c; }
+      .b-slate { fill: #475569; }
+      .b-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #ffffff; }
+      .tag-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .tag-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .div { stroke: #e2e8f0; stroke-width: 1; }
+      .foot-bg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+      .foot-txt { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="24" y="29">NVFP4 预训练稳训四大支柱（各自对准一类 4 比特失效根因）</text>
+  <text class="sub" x="24" y="47">四个机制分工固定且存在明确红线，套在错误张量上反而会拉高量化方差或破坏收敛</text>
+
+  <!-- Card 1: 2D Block Scaling -->
+  <rect class="c-blue" x="24" y="64" width="328" height="138" rx="8"/>
+  <text class="h-blue" x="38" y="88">1. 权重 16×16 二维块缩放</text>
+  <rect class="b-blue" x="250" y="73" width="90" height="20" rx="10"/>
+  <text class="b-txt" x="295" y="87" text-anchor="middle">仅用于权重 W</text>
+  <line class="div" x1="38" y1="99" x2="338" y2="99"/>
+  <rect class="tag-bg" x="38" y="108" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="55" y="121" text-anchor="middle">痛点</text>
+  <text class="body" x="80" y="121">前向按行点积、反向转置按列点积，一维切块</text>
+  <text class="body" x="80" y="138">会让同一权重前后向数值不等，破坏链式法则</text>
+  <rect class="tag-bg" x="38" y="152" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="55" y="165" text-anchor="middle">对策</text>
+  <text class="body" x="80" y="165">权重按 16×16 方块共用缩放因子，转置零重算</text>
+  <text class="body" x="80" y="182">保持一致；激活与梯度继续留更细的 1×16 缩放</text>
+
+  <!-- Card 2: Stochastic Rounding -->
+  <rect class="c-green" x="368" y="64" width="328" height="138" rx="8"/>
+  <text class="h-green" x="382" y="88">2. 随机舍入（SR）</text>
+  <rect class="b-green" x="580" y="73" width="104" height="20" rx="10"/>
+  <text class="b-txt" x="632" y="87" text-anchor="middle">仅用于反向梯度</text>
+  <line class="div" x1="382" y1="99" x2="682" y2="99"/>
+  <rect class="tag-bg" x="382" y="108" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="399" y="121" text-anchor="middle">痛点</text>
+  <text class="body" x="424" y="121">E2M1 在 0 与 0.5 间全空，常规就近舍入会把</text>
+  <text class="body" x="424" y="138">海量微弱梯度系统性清零，导致长程训练停滞</text>
+  <rect class="tag-bg" x="382" y="152" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="399" y="165" text-anchor="middle">对策</text>
+  <text class="body" x="424" y="165">按到相邻刻度距离概率取整，长期期望无偏；</text>
+  <text class="body" x="424" y="182">禁用于前向激活和权重，否则方差过高直接发散</text>
+
+  <!-- Card 3: Random Hadamard Transform -->
+  <rect class="c-orange" x="24" y="216" width="328" height="138" rx="8"/>
+  <text class="h-orange" x="38" y="240">3. 随机 Hadamard 变换</text>
+  <rect class="b-orange" x="236" y="225" width="104" height="20" rx="10"/>
+  <text class="b-txt" x="288" y="239" text-anchor="middle">仅用于 WGRAD</text>
+  <line class="div" x1="38" y1="251" x2="338" y2="251"/>
+  <rect class="tag-bg" x="38" y="260" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="55" y="273" text-anchor="middle">痛点</text>
+  <text class="body" x="80" y="273">即使缩到 16 元素一块，单个尖峰仍会把缩放拉高</text>
+  <text class="body" x="80" y="290">同块小于峰值 4.2% 的正常数值全部下溢归零</text>
+  <rect class="tag-bg" x="38" y="304" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="55" y="317" text-anchor="middle">对策</text>
+  <text class="body" x="80" y="317">利用正交阵 (AH)(HᵀB)=AB 把尖峰摊平且内积</text>
+  <text class="body" x="80" y="334">守恒；块尺寸 d=16、全网单一种子即可稳训</text>
+
+  <!-- Card 4: Selective High Precision -->
+  <rect class="c-slate" x="368" y="216" width="328" height="138" rx="8"/>
+  <text class="h-slate" x="382" y="240">4. 高灵敏层保留 BF16</text>
+  <rect class="b-slate" x="576" y="225" width="108" height="20" rx="10"/>
+  <text class="b-txt" x="630" y="239" text-anchor="middle">约 15% 关键层</text>
+  <line class="div" x1="382" y1="251" x2="682" y2="251"/>
+  <rect class="tag-bg" x="382" y="260" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="399" y="273" text-anchor="middle">痛点</text>
+  <text class="body" x="424" y="273">靠近输出端的最后几个模块梯度量化误差最大，</text>
+  <text class="body" x="424" y="290">全网 100% 线性层强压 NVFP4 会直接训崩</text>
+  <rect class="tag-bg" x="382" y="304" width="34" height="18" rx="4"/>
+  <text class="tag-txt" x="399" y="317" text-anchor="middle">对策</text>
+  <text class="body" x="424" y="317">末尾 4–8 模块、Embedding、输出头、Norm、</text>
+  <text class="body" x="424" y="334">Attention 与 FP32 主权重和优化器保留高精度</text>
+
+  <!-- Footer bar -->
+  <rect class="foot-bg" x="24" y="366" width="672" height="24" rx="5"/>
+  <text class="foot-txt" x="360" y="382" text-anchor="middle">12B × 10T 消融结论：拿掉任一项均掉点，破坏力排序为 去随机舍入 &gt; 去 RHT &gt; 去权重 2D 缩放</text>
+</svg>

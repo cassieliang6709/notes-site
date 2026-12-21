@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+      .dp-wrap { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .dp-title { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .node { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .node-h { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .gpu { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.1; }
+      .gpu-t { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e3a8a; }
+      .gpu-s { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2563eb; }
+      .nvlink { fill: #2563eb; }
+      .nv-lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .pp-arr { stroke: #ea580c; stroke-width: 2.2; fill: none; marker-end: url(#ao); }
+      .pp-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .pp-sub { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+      .dp-arr { stroke: #16a34a; stroke-width: 2; fill: none; marker-start: url(#ags); marker-end: url(#age); }
+      .dp-pill { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.1; }
+      .dp-ptxt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .dp-side { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #15803d; }
+      .leg-t { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="age" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8 5L0 9Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ags" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10 1L2 5L10 9Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="399" rx="10"/>
+  <text class="title" x="24" y="29">3D 并行硬件拓扑映射：机内 TP × 跨机 PP × 集群 DP</text>
+  <text class="sub" x="24" y="47">16 张 GPU 拆为 2 路 DP × 2 路 PP × 4 路 TP，按互联带宽从快到慢由内向外逐层映射</text>
+
+  <!-- TOP: DP Replica 0 (y=64..186) -->
+  <rect class="dp-wrap" x="24" y="64" width="672" height="122" rx="9"/>
+  <text class="dp-title" x="36" y="83">DP 副本 0（数据分片 0 · 完整模型一份）</text>
+
+  <!-- Node 0 (PP Stage 0) -->
+  <g transform="translate(36,92)">
+    <rect class="node" width="272" height="84" rx="7"/>
+    <text class="node-h" x="12" y="18">节点 0 · PP Stage 0（前一半层）</text>
+    <rect class="gpu" x="12" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="40" y="41" text-anchor="middle">GPU 0</text>
+    <text class="gpu-s" x="40" y="55" text-anchor="middle">TP 0</text>
+    <rect class="gpu" x="76" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="104" y="41" text-anchor="middle">GPU 1</text>
+    <text class="gpu-s" x="104" y="55" text-anchor="middle">TP 1</text>
+    <rect class="gpu" x="140" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="168" y="41" text-anchor="middle">GPU 2</text>
+    <text class="gpu-s" x="168" y="55" text-anchor="middle">TP 2</text>
+    <rect class="gpu" x="204" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="232" y="41" text-anchor="middle">GPU 3</text>
+    <text class="gpu-s" x="232" y="55" text-anchor="middle">TP 3</text>
+    <rect class="nvlink" x="20" y="66" width="232" height="3" rx="1.5"/>
+    <text class="nv-lbl" x="136" y="80" text-anchor="middle">机内 NVLink 450 GB/s · TP 同步</text>
+  </g>
+
+  <!-- PP Arrow 0 -->
+  <line class="pp-arr" x1="316" y1="134" x2="404" y2="134"/>
+  <text class="pp-txt" x="360" y="122" text-anchor="middle">PP 传激活</text>
+  <text class="pp-sub" x="360" y="151" text-anchor="middle">IB 50 GB/s</text>
+
+  <!-- Node 1 (PP Stage 1) -->
+  <g transform="translate(412,92)">
+    <rect class="node" width="272" height="84" rx="7"/>
+    <text class="node-h" x="12" y="18">节点 1 · PP Stage 1（后一半层）</text>
+    <rect class="gpu" x="12" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="40" y="41" text-anchor="middle">GPU 4</text>
+    <text class="gpu-s" x="40" y="55" text-anchor="middle">TP 0</text>
+    <rect class="gpu" x="76" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="104" y="41" text-anchor="middle">GPU 5</text>
+    <text class="gpu-s" x="104" y="55" text-anchor="middle">TP 1</text>
+    <rect class="gpu" x="140" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="168" y="41" text-anchor="middle">GPU 6</text>
+    <text class="gpu-s" x="168" y="55" text-anchor="middle">TP 2</text>
+    <rect class="gpu" x="204" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="232" y="41" text-anchor="middle">GPU 7</text>
+    <text class="gpu-s" x="232" y="55" text-anchor="middle">TP 3</text>
+    <rect class="nvlink" x="20" y="66" width="232" height="3" rx="1.5"/>
+    <text class="nv-lbl" x="136" y="80" text-anchor="middle">机内 NVLink 450 GB/s · TP 同步</text>
+  </g>
+
+  <!-- MIDDLE: DP Vertical Sync Channel (y=186..242) -->
+  <line class="dp-arr" x1="172" y1="192" x2="172" y2="236"/>
+  <text class="dp-side" x="158" y="218" text-anchor="end">同位卡互连</text>
+  <line class="dp-arr" x1="548" y1="192" x2="548" y2="236"/>
+  <text class="dp-side" x="562" y="218">同位卡互连</text>
+
+  <rect class="dp-pill" x="210" y="201" width="300" height="26" rx="13"/>
+  <text class="dp-ptxt" x="360" y="218" text-anchor="middle">跨机 DP / FSDP 同步梯度（跨节点 IB，与反向重叠）</text>
+
+  <!-- BOTTOM: DP Replica 1 (y=242..364) -->
+  <rect class="dp-wrap" x="24" y="242" width="672" height="122" rx="9"/>
+  <text class="dp-title" x="36" y="261">DP 副本 1（数据分片 1 · 完整模型一份）</text>
+
+  <!-- Node 2 (PP Stage 0) -->
+  <g transform="translate(36,270)">
+    <rect class="node" width="272" height="84" rx="7"/>
+    <text class="node-h" x="12" y="18">节点 2 · PP Stage 0（前一半层）</text>
+    <rect class="gpu" x="12" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="40" y="41" text-anchor="middle">GPU 8</text>
+    <text class="gpu-s" x="40" y="55" text-anchor="middle">TP 0</text>
+    <rect class="gpu" x="76" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="104" y="41" text-anchor="middle">GPU 9</text>
+    <text class="gpu-s" x="104" y="55" text-anchor="middle">TP 1</text>
+    <rect class="gpu" x="140" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="168" y="41" text-anchor="middle">GPU 10</text>
+    <text class="gpu-s" x="168" y="55" text-anchor="middle">TP 2</text>
+    <rect class="gpu" x="204" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="232" y="41" text-anchor="middle">GPU 11</text>
+    <text class="gpu-s" x="232" y="55" text-anchor="middle">TP 3</text>
+    <rect class="nvlink" x="20" y="66" width="232" height="3" rx="1.5"/>
+    <text class="nv-lbl" x="136" y="80" text-anchor="middle">机内 NVLink 450 GB/s · TP 同步</text>
+  </g>
+
+  <!-- PP Arrow 1 -->
+  <line class="pp-arr" x1="316" y1="312" x2="404" y2="312"/>
+  <text class="pp-txt" x="360" y="300" text-anchor="middle">PP 传激活</text>
+  <text class="pp-sub" x="360" y="329" text-anchor="middle">IB 50 GB/s</text>
+
+  <!-- Node 3 (PP Stage 1) -->
+  <g transform="translate(412,270)">
+    <rect class="node" width="272" height="84" rx="7"/>
+    <text class="node-h" x="12" y="18">节点 3 · PP Stage 1（后一半层）</text>
+    <rect class="gpu" x="12" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="40" y="41" text-anchor="middle">GPU 12</text>
+    <text class="gpu-s" x="40" y="55" text-anchor="middle">TP 0</text>
+    <rect class="gpu" x="76" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="104" y="41" text-anchor="middle">GPU 13</text>
+    <text class="gpu-s" x="104" y="55" text-anchor="middle">TP 1</text>
+    <rect class="gpu" x="140" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="168" y="41" text-anchor="middle">GPU 14</text>
+    <text class="gpu-s" x="168" y="55" text-anchor="middle">TP 2</text>
+    <rect class="gpu" x="204" y="26" width="56" height="36" rx="5"/>
+    <text class="gpu-t" x="232" y="41" text-anchor="middle">GPU 15</text>
+    <text class="gpu-s" x="232" y="55" text-anchor="middle">TP 3</text>
+    <rect class="nvlink" x="20" y="66" width="232" height="3" rx="1.5"/>
+    <text class="nv-lbl" x="136" y="80" text-anchor="middle">机内 NVLink 450 GB/s · TP 同步</text>
+  </g>
+
+  <!-- Bottom summary legend -->
+  <circle cx="30" cy="383" r="5" fill="#2563eb"/>
+  <text class="leg-t" x="40" y="387">内层 TP：机内 NVLink（常用 8 卡）</text>
+  <circle cx="268" cy="383" r="5" fill="#ea580c"/>
+  <text class="leg-t" x="278" y="387">中层 PP：跨机传相邻层激活</text>
+  <circle cx="452" cy="383" r="5" fill="#16a34a"/>
+  <text class="leg-t" x="462" y="387">外层 DP/FSDP：跨机异步扩吞吐</text>
+</svg>

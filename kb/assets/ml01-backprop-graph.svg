@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="720" height="382">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #0f172a; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; fill: #64748b; }
+      .legend-f { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; }
+      .legend-b { fill: #fff7ed; stroke: #fdba74; stroke-width: 1; }
+      .legend-ft { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .legend-bt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .node-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; }
+      .node-box-L { fill: #ffffff; stroke: #2563eb; stroke-width: 1.5; }
+      .node-sep { stroke: #e2e8f0; stroke-width: 1; }
+      .val-t { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1d4ed8; }
+      .grad-t { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .op-c { fill: #f1f5f9; stroke: #475569; stroke-width: 1.4; }
+      .op-t { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .op-ts { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .fwd { fill: none; stroke: #2563eb; stroke-width: 1.9; marker-end: url(#af); }
+      .bwd { fill: none; stroke: #ea580c; stroke-width: 1.8; stroke-dasharray: 5 3; marker-end: url(#ab); }
+      .pill { fill: #ffffff; stroke: #fdba74; stroke-width: 1; }
+      .pill-t { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #c2410c; }
+      .pill-m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2410c; }
+      .guide { stroke: #fdba74; stroke-width: 1; stroke-dasharray: 2 2; }
+      .note-bg { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.1; }
+      .note-h { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #9a3412; }
+      .note-t { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .note-m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9a3412; }
+    </style>
+    <marker id="af" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5L8 5L0 8.5Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5L8 5L0 8.5Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="719" height="381" rx="10"/>
+
+  <!-- Header & Legend -->
+  <text class="title" x="24" y="30">计算图：前向求值与反向链式法则回传</text>
+  <text class="sub" x="24" y="48">以 L = tanh(a · b + a) 为例：蓝线从左到右前向计算，橙线从右到左按逆拓扑序累加梯度</text>
+
+  <rect class="legend-f" x="514" y="16" width="84" height="22" rx="5"/>
+  <text class="legend-ft" x="556" y="31" text-anchor="middle">→ 前向求值</text>
+  <rect class="legend-b" x="608" y="16" width="88" height="22" rx="5"/>
+  <text class="legend-bt" x="652" y="31" text-anchor="middle">← 反向梯度</text>
+
+  <!-- ==================== FORWARD ARROWS (BLUE) ==================== -->
+  <path class="fwd" d="M 130 106 Q 250 76 349 148"/>
+  <path class="fwd" d="M 130 134 L 166 206"/>
+  <path class="fwd" d="M 130 248 L 161 230"/>
+  <path class="fwd" d="M 191 218 L 214 218"/>
+  <path class="fwd" d="M 320 214 L 351 176"/>
+  <path class="fwd" d="M 380 156 L 402 156"/>
+  <path class="fwd" d="M 508 156 L 526 156"/>
+  <path class="fwd" d="M 576 156 L 592 156"/>
+
+  <!-- ==================== BACKWARD ARROWS (ORANGE) ==================== -->
+  <path class="bwd" d="M 594 174 L 578 174"/>
+  <path class="bwd" d="M 528 174 L 510 174"/>
+  <path class="bwd" d="M 404 174 L 382 174"/>
+  <path class="bwd" d="M 358 181 L 322 225"/>
+  <path class="bwd" d="M 348 161 Q 248 128 132 121"/>
+  <path class="bwd" d="M 216 232 L 193 232"/>
+  <path class="bwd" d="M 162 215 L 124 150"/>
+  <path class="bwd" d="M 166 238 L 132 262"/>
+
+  <!-- ==================== VALUE NODES ==================== -->
+  <!-- Node a: x=24..130, y=90..150 -->
+  <g>
+    <rect class="node-box" x="24" y="90" width="106" height="60" rx="6"/>
+    <line class="node-sep" x1="25" y1="120" x2="129" y2="120"/>
+    <text class="val-t" x="77" y="110" text-anchor="middle">a = 2.0</text>
+    <text class="grad-t" x="77" y="139" text-anchor="middle">grad = -0.0027</text>
+  </g>
+
+  <!-- Node b: x=24..130, y=224..284 -->
+  <g>
+    <rect class="node-box" x="24" y="224" width="106" height="60" rx="6"/>
+    <line class="node-sep" x1="25" y1="254" x2="129" y2="254"/>
+    <text class="val-t" x="77" y="244" text-anchor="middle">b = -3.0</text>
+    <text class="grad-t" x="77" y="273" text-anchor="middle">grad = +0.0027</text>
+  </g>
+
+  <!-- Node c: x=216..320, y=194..254 -->
+  <g>
+    <rect class="node-box" x="216" y="194" width="104" height="60" rx="6"/>
+    <line class="node-sep" x1="217" y1="224" x2="319" y2="224"/>
+    <text class="val-t" x="268" y="214" text-anchor="middle">c = -6.0</text>
+    <text class="grad-t" x="268" y="243" text-anchor="middle">grad = +0.0013</text>
+  </g>
+
+  <!-- Node d: x=404..508, y=134..194 -->
+  <g>
+    <rect class="node-box" x="404" y="134" width="104" height="60" rx="6"/>
+    <line class="node-sep" x1="405" y1="164" x2="507" y2="164"/>
+    <text class="val-t" x="456" y="154" text-anchor="middle">d = -4.0</text>
+    <text class="grad-t" x="456" y="183" text-anchor="middle">grad = +0.0013</text>
+  </g>
+
+  <!-- Node L: x=594..696, y=134..194 -->
+  <g>
+    <rect class="node-box-L" x="594" y="134" width="102" height="60" rx="6"/>
+    <line class="node-sep" x1="595" y1="164" x2="695" y2="164"/>
+    <text class="val-t" x="645" y="154" text-anchor="middle">L = -0.9993</text>
+    <text class="grad-t" x="645" y="183" text-anchor="middle">grad = 1.0000</text>
+  </g>
+
+  <!-- ==================== OPERATOR NODES ==================== -->
+  <circle class="op-c" cx="176" cy="224" r="15"/>
+  <text class="op-t" x="176" y="229" text-anchor="middle">×</text>
+
+  <circle class="op-c" cx="365" cy="164" r="15"/>
+  <text class="op-t" x="365" y="169" text-anchor="middle">+</text>
+
+  <rect class="op-c" x="528" y="149" width="48" height="30" rx="15"/>
+  <text class="op-ts" x="552" y="168" text-anchor="middle">tanh</text>
+
+  <!-- ==================== LOCAL DERIVATIVE & PATH PILLS ==================== -->
+  <!-- Path 2 pill on orange arc + -> a -->
+  <rect class="pill" x="194" y="122" width="110" height="22" rx="4"/>
+  <text class="pill-t" x="249" y="137" text-anchor="middle">路 2：<tspan class="pill-m">+0.0013</tspan></text>
+
+  <!-- Path 1 pill cleanly in open gap between a and b -->
+  <rect class="pill" x="24" y="176" width="112" height="22" rx="4"/>
+  <text class="pill-t" x="80" y="191" text-anchor="middle">路 1 (×b)：<tspan class="pill-m">-0.0040</tspan></text>
+  <line class="guide" x1="136" y1="187" x2="144" y2="187"/>
+
+  <!-- * -> b local derivative pill -->
+  <rect class="pill" x="152" y="266" width="114" height="22" rx="4"/>
+  <text class="pill-t" x="209" y="281" text-anchor="middle">×a：<tspan class="pill-m">+0.0027</tspan></text>
+  <line class="guide" x1="152" y1="274" x2="148" y2="253"/>
+
+  <!-- + local rule pill -->
+  <rect class="pill" x="348" y="222" width="102" height="22" rx="4"/>
+  <text class="pill-t" x="399" y="237" text-anchor="middle">加法原样分发 ×1</text>
+  <line class="guide" x1="378" y1="222" x2="369" y2="180"/>
+
+  <!-- tanh local derivative pill -->
+  <line class="guide" x1="552" y1="181" x2="552" y2="210"/>
+  <rect class="pill" x="500" y="210" width="104" height="36" rx="5"/>
+  <text class="pill-m" x="552" y="225" text-anchor="middle">× (1 - L²)</text>
+  <text class="pill-m" x="552" y="240" text-anchor="middle">= +0.0013</text>
+
+  <!-- ==================== SUMMARY BOX ==================== -->
+  <rect class="note-bg" x="24" y="306" width="672" height="58" rx="7"/>
+  <text class="note-h" x="40" y="328">多路径必须累加（+=）：<tspan class="note-m">a.grad = (-0.0040) + (+0.0013) = -0.0027</tspan></text>
+  <text class="note-t" x="40" y="350">a 同时流向乘法和加法；误写成赋值（=）会覆盖先写入的梯度，每次反向前也必须清零梯度。</text>
+</svg>
