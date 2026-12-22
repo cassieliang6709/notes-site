@@ -337,7 +337,7 @@ flowchart LR
 ## 延伸阅读
 
 - [Stanford CS336 Lecture 5–6（GPU、TPU 与 Triton Kernel 课件与代码）](https://github.com/stanford-cs336/lectures)
-- [NVIDIA H100 Tensor Core GPU Architecture 白皮书与 CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
+- [NVIDIA H100 Tensor Core GPU Architecture 白皮书与 CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/)
 - [Triton 官方教程（vector add、fused softmax、matmul）](https://triton-lang.org/main/getting-started/tutorials/)
 - [Horace He, Making Deep Learning Go Brrrr From First Principles](https://horace.io/brrr_intro.html)
 - [How to Scale Your Model（JAX 团队）：GPU 与 TPU 章节](https://jax-ml.github.io/scaling-book/)

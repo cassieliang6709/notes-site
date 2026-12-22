@@ -357,7 +357,7 @@ py-spy dump --pid 12345                    # 打印此刻各线程调用栈，�
 - Python 文档：[threading](https://docs.python.org/3/library/threading.html)、[multiprocessing](https://docs.python.org/3/library/multiprocessing.html)、[asyncio](https://docs.python.org/3/library/asyncio.html)
 - Python 文档：[The Python Profilers（cProfile / pstats）](https://docs.python.org/3/library/profile.html)
 - [py-spy](https://github.com/benfred/py-spy)、[line_profiler](https://github.com/pyutils/line_profiler)
-- David Beazley, [Understanding the Python GIL](https://www.dabeaz.com/GIL/)
+- David Beazley, [Understanding the Python GIL](https://web.archive.org/web/20260618130444/https://www.dabeaz.com/python/UnderstandingGIL.pdf)
 - [PEP 703 – Making the Global Interpreter Lock Optional](https://peps.python.org/pep-0703/)
 
 <details class="course-glossary">
