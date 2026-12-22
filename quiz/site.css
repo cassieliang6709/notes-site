@@ -51,6 +51,11 @@ body .page > #quartz-body {
   body .page > #quartz-body .page-header { margin-top: 2.5rem; }
 }
 
+/* 404 等 minimal 页面没有侧栏：单栏居中 */
+body .page[data-frame="minimal"] > #quartz-body { grid-template-columns: minmax(0, 1fr); padding: 4rem 1.5rem 2rem; }
+body .page[data-frame="minimal"] > #quartz-body .center.minimal,
+body .page[data-frame="minimal"] > #quartz-body footer { width: 100%; min-width: 0; max-width: 760px; margin: 0 auto; }
+
 /* 正文：直接放在页面上，不套卡片 */
 body .page > #quartz-body .center > article {
   background: none;
